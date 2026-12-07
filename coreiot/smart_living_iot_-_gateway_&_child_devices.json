@@ -1,0 +1,2982 @@
+{
+  "title": "Smart Living IoT - Gateway & Child Devices",
+  "name": "Smart Living IoT - Gateway & Child Devices",
+  "image": null,
+  "mobileHide": false,
+  "mobileOrder": null,
+  "configuration": {
+    "description": "",
+    "widgets": {
+      "33333333-4941-4000-8000-000000000001": {
+        "id": "33333333-4941-4000-8000-000000000001",
+        "typeFullFqn": "system.coreiot_smart_home.picture_card",
+        "type": "latest",
+        "sizeX": 24,
+        "sizeY": 7,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "11111111-4941-4000-8000-000000000005",
+              "dataKeys": [
+                {
+                  "name": "temperature_c",
+                  "type": "timeseries",
+                  "label": "Nhiệt độ (°C)",
+                  "color": "#ef6c00",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "°C",
+                  "decimals": 1
+                },
+                {
+                  "name": "humidity_c",
+                  "type": "timeseries",
+                  "label": "Độ ẩm không khí (%)",
+                  "color": "#0288d1",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "%",
+                  "decimals": 0
+                },
+                {
+                  "name": "soil_percent",
+                  "type": "timeseries",
+                  "label": "Độ ẩm đất (%)",
+                  "color": "#2e7d32",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "%",
+                  "decimals": 0
+                },
+                {
+                  "name": "distance_cm",
+                  "type": "timeseries",
+                  "label": "Khoảng cách (cm)",
+                  "color": "#5e35b1",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "cm",
+                  "decimals": 1
+                },
+                {
+                  "name": "soil_threshold",
+                  "type": "attribute",
+                  "label": "Ngưỡng đất khô (%)",
+                  "color": "#43a047",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "%",
+                  "decimals": null
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDYwMCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzlhZDBmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2VhZjZmZiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9IndhbGwiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmY4ZWYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmY2U4Y2YiLz48L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ3YXRlciIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRmYzNmNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAyNzdiZCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImxlZEdsb3ciIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZlMDY2IiBzdG9wLW9wYWNpdHk9IjAuOSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZTA2NiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNjAwIiBmaWxsPSJ1cmwoI3NreSkiLz4KICA8Y2lyY2xlIGN4PSIxMDkwIiBjeT0iODUiIHI9IjQyIiBmaWxsPSIjZmZkNTRmIi8+CiAgPGcgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC45Ij48ZWxsaXBzZSBjeD0iMjEwIiBjeT0iNzgiIHJ4PSI2OCIgcnk9IjIwIi8+PGVsbGlwc2UgY3g9IjI2MCIgY3k9IjY1IiByeD0iNDUiIHJ5PSIyMiIvPjxlbGxpcHNlIGN4PSI3NjAiIGN5PSI3MCIgcng9IjU4IiByeT0iMTgiLz48L2c+CiAgPHBhdGggZD0iTTAgNTMwIEgxMjAwIFY2MDAgSDAgWiIgZmlsbD0iIzgxYzc4NCIvPgoKICA8IS0tIFNtYXJ0IEhvdXNlIC0tPgogIDxwYXRoIGQ9Ik04MCAyMzAgTDM0MCA4MCBMNjAwIDIzMCBaIiBmaWxsPSIjZTU1MzRiIi8+CiAgPHBhdGggZD0iTTU1IDI0MCBMMzQwIDY4IEw2MjUgMjQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNiNzFjMWMiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxyZWN0IHg9IjExNSIgeT0iMjMwIiB3aWR0aD0iNDUwIiBoZWlnaHQ9IjMwMCIgZmlsbD0idXJsKCN3YWxsKSIgc3Ryb2tlPSIjZDdjY2M4IiBzdHJva2Utd2lkdGg9IjQiLz4KICA8cmVjdCB4PSIxMTUiIHk9IjUxMiIgd2lkdGg9IjQ1MCIgaGVpZ2h0PSIxOCIgZmlsbD0iI2JjYWFhNCIvPgoKICA8IS0tIFdpRmkgR2F0ZXdheSBJY29uIG9uIFJvb2YgLS0+CiAgPHBhdGggZD0iTTM0MCAxNTUgbDAgLTIyIE0zMjQgMTI2IGEyMiAyMiAwIDAgMSAzMiAwIE0zMTIgMTE0IGEzOCAzOCAwIDAgMSA1NiAwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CgogIDwhLS0gMyBDZWlsaW5nIExFRHMgKyBXYXJtIEdsb3cgLS0+CiAgPGNpcmNsZSBjeD0iMjIwIiBjeT0iMjkwIiByPSI1NSIgZmlsbD0idXJsKCNsZWRHbG93KSIvPgogIDxjaXJjbGUgY3g9IjM0MCIgY3k9IjI5MCIgcj0iNTUiIGZpbGw9InVybCgjbGVkR2xvdykiLz4KICA8Y2lyY2xlIGN4PSI0NjAiIGN5PSIyOTAiIHI9IjU1IiBmaWxsPSJ1cmwoI2xlZEdsb3cpIi8+CiAgPGNpcmNsZSBjeD0iMjIwIiBjeT0iMjYyIiByPSIxMSIgZmlsbD0iI2ZmY2EyOCIgc3Ryb2tlPSIjZjU3ZjE3IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8Y2lyY2xlIGN4PSIzNDAiIGN5PSIyNjIiIHI9IjExIiBmaWxsPSIjZmZjYTI4IiBzdHJva2U9IiNmNTdmMTciIHN0cm9rZS13aWR0aD0iMyIvPgogIDxjaXJjbGUgY3g9IjQ2MCIgY3k9IjI2MiIgcj0iMTEiIGZpbGw9IiNmZmNhMjgiIHN0cm9rZT0iI2Y1N2YxNyIgc3Ryb2tlLXdpZHRoPSIzIi8+CgogIDwhLS0gTGl2aW5nIFJvb20gV2luZG93IC0tPgogIDxyZWN0IHg9IjE0NSIgeT0iMzIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEwNSIgcng9IjgiIGZpbGw9IiNiM2U1ZmMiIHN0cm9rZT0iIzhkNmU2MyIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPHBhdGggZD0iTTIwNSAzMjAgVjQyNSBNMTQ1IDM3MiBIMjY1IiBzdHJva2U9IiM4ZDZlNjMiIHN0cm9rZS13aWR0aD0iNCIvPgoKICA8IS0tIFNtYXJ0IERvb3IgKyBSRklEICsgS2V5cGFkICsgVWx0cmFzb25pYyBIQy1TUjA0IC0tPgogIDxyZWN0IHg9IjMwMCIgeT0iMzQwIiB3aWR0aD0iOTUiIGhlaWdodD0iMTcyIiByeD0iNiIgZmlsbD0iIzc5NTU0OCIgc3Ryb2tlPSIjNGUzNDJlIiBzdHJva2Utd2lkdGg9IjUiLz4KICA8Y2lyY2xlIGN4PSIzODAiIGN5PSI0MzAiIHI9IjYiIGZpbGw9IiNmZmQ1NGYiLz4KICA8IS0tIEhDLVNSMDQgVWx0cmFzb25pYyBhYm92ZSBEb29yIC0tPgogIDxyZWN0IHg9IjMxOCIgeT0iMzA1IiB3aWR0aD0iNTgiIGhlaWdodD0iMjQiIHJ4PSI1IiBmaWxsPSIjMWU4OGU1Ii8+CiAgPGNpcmNsZSBjeD0iMzM0IiBjeT0iMzE3IiByPSI3IiBmaWxsPSIjZWNlZmYxIiBzdHJva2U9IiMzNzQ3NGYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxjaXJjbGUgY3g9IjM2MCIgY3k9IjMxNyIgcj0iNyIgZmlsbD0iI2VjZWZmMSIgc3Ryb2tlPSIjMzc0NzRmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8IS0tIFJGSUQgKyBLZXlwYWQgYmVzaWRlIGRvb3IgLS0+CiAgPHJlY3QgeD0iMjY4IiB5PSIzNjUiIHdpZHRoPSIyNCIgaGVpZ2h0PSIzNiIgcng9IjQiIGZpbGw9IiMyNjMyMzgiLz4KICA8cmVjdCB4PSIyNzIiIHk9IjM3MCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjEwIiByeD0iMiIgZmlsbD0iIzRmYzNmNyIvPgogIDwhLS0gTjE2UjggVEZUIFRvdWNoIFNjcmVlbiBQYW5lbCAtLT4KICA8cmVjdCB4PSI0MjUiIHk9IjMyNSIgd2lkdGg9IjExMCIgaGVpZ2h0PSI4MiIgcng9IjEwIiBmaWxsPSIjMjYzMjM4IiBzdHJva2U9IiM0NTVhNjQiIHN0cm9rZS13aWR0aD0iNCIvPgogIDxyZWN0IHg9IjQzMyIgeT0iMzMzIiB3aWR0aD0iOTQiIGhlaWdodD0iNjYiIHJ4PSI2IiBmaWxsPSIjMGQ0N2ExIi8+CiAgPHJlY3QgeD0iNDQxIiB5PSIzNDEiIHdpZHRoPSIzOCIgaGVpZ2h0PSIyMiIgcng9IjMiIGZpbGw9IiM0MmE1ZjUiLz4KICA8cmVjdCB4PSI0ODQiIHk9IjM0MSIgd2lkdGg9IjM1IiBoZWlnaHQ9IjIyIiByeD0iMyIgZmlsbD0iIzY2YmI2YSIvPgogIDxyZWN0IHg9IjQ0MSIgeT0iMzY5IiB3aWR0aD0iNzgiIGhlaWdodD0iMjIiIHJ4PSIzIiBmaWxsPSIjZmZhNzI2Ii8+CgogIDwhLS0gR2FyZGVuIEFyZWE6IFNvaWwgUG90cyArIFdhdGVyIFRhbmsgKyBQdW1wIC0tPgogIDxwYXRoIGQ9Ik02MjAgNDUwIEg3MTAgTDcwMCA1MzAgSDYzMCBaIiBmaWxsPSIjOGQ2ZTYzIi8+CiAgPHBhdGggZD0iTTcyNSA0NTAgSDgxNSBMODA1IDUzMCBINzM1IFoiIGZpbGw9IiM2ZDRjNDEiLz4KICA8ZyBmaWxsPSIjNDNhMDQ3Ij4KICAgIDxlbGxpcHNlIGN4PSI2NjUiIGN5PSI0MTgiIHJ4PSIyNiIgcnk9IjMwIi8+PGVsbGlwc2UgY3g9IjY0NSIgY3k9IjQzMCIgcng9IjE2IiByeT0iMTgiLz48ZWxsaXBzZSBjeD0iNjg1IiBjeT0iNDMwIiByeD0iMTYiIHJ5PSIxOCIvPgogICAgPGVsbGlwc2UgY3g9Ijc3MCIgY3k9IjQxOCIgcng9IjI2IiByeT0iMzAiLz48ZWxsaXBzZSBjeD0iNzUwIiBjeT0iNDMwIiByeD0iMTYiIHJ5PSIxOCIvPjxlbGxpcHNlIGN4PSI3OTAiIGN5PSI0MzAiIHJ4PSIxNiIgcnk9IjE4Ii8+CiAgPC9nPgogIDwhLS0gU29pbCBTZW5zb3IgUHJvYmUgLS0+CiAgPHJlY3QgeD0iNjYyIiB5PSI0MjUiIHdpZHRoPSI2IiBoZWlnaHQ9IjQwIiByeD0iMiIgZmlsbD0iIzI2MzIzOCIvPgogIDwhLS0gV2F0ZXIgVGFuayArIFB1bXAgLS0+CiAgPHJlY3QgeD0iODM1IiB5PSIzNzUiIHdpZHRoPSI3NCIgaGVpZ2h0PSIxMTUiIHJ4PSIxMiIgZmlsbD0iI2NmZDhkYyIgc3Ryb2tlPSIjNjA3ZDhiIiBzdHJva2Utd2lkdGg9IjQiLz4KICA8cmVjdCB4PSI4NDMiIHk9IjQxMCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjcyIiByeD0iNiIgZmlsbD0iIzRmYzNmNyIgb3BhY2l0eT0iMC44NSIvPgogIDxyZWN0IHg9Ijg1MCIgeT0iNDk1IiB3aWR0aD0iNDQiIGhlaWdodD0iMzQiIHJ4PSI2IiBmaWxsPSIjMTk3NmQyIi8+CiAgPHBhdGggZD0iTTg1MCA1MTIgSDc3MCBWNDQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiMyOWI2ZjYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CgogIDwhLS0gRmlzaCBUYW5rICsgQm90dGxlIFNlcnZvIEZlZWRlciAtLT4KICA8cmVjdCB4PSI5NDAiIHk9IjM2NSIgd2lkdGg9IjIxNSIgaGVpZ2h0PSIxNjUiIHJ4PSIxMiIgZmlsbD0idXJsKCN3YXRlcikiIHN0cm9rZT0iIzkwYTRhZSIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPHBhdGggZD0iTTk0NiAzOTIgUTEwMDAgMzgyIDEwNTAgMzkyIFQxMTQ5IDM5MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjNlNWZjIiBzdHJva2Utd2lkdGg9IjQiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDI1LDQ1NSkiPjxlbGxpcHNlIHJ4PSIyNCIgcnk9IjEzIiBmaWxsPSIjZmY5ODAwIi8+PHBhdGggZD0iTTIyIDAgTDM4IC0xMiBMMzQgMCBMMzggMTIgWiIgZmlsbD0iI2ZmOTgwMCIvPjxjaXJjbGUgY3g9Ii0xNCIgY3k9Ii0zIiByPSIzIiBmaWxsPSIjMjYzMjM4Ii8+PC9nPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwOTUsNDMwKSBzY2FsZSgtMC44LDAuOCkiPjxlbGxpcHNlIHJ4PSIyNCIgcnk9IjEzIiBmaWxsPSIjZWY1MzUwIi8+PHBhdGggZD0iTTIyIDAgTDM4IC0xMiBMMzQgMCBMMzggMTIgWiIgZmlsbD0iI2VmNTM1MCIvPjxjaXJjbGUgY3g9Ii0xNCIgY3k9Ii0zIiByPSIzIiBmaWxsPSIjMjYzMjM4Ii8+PC9nPgogIDwhLS0gRmlzaCBGZWVkZXIgQm90dGxlICsgU2Vydm8gRGlzayAtLT4KICA8cmVjdCB4PSIxMDIwIiB5PSIyNTUiIHdpZHRoPSI1NCIgaGVpZ2h0PSI3MiIgcng9IjEwIiBmaWxsPSIjZmZlMDgyIiBzdHJva2U9IiNmZmIzMDAiIHN0cm9rZS13aWR0aD0iNCIvPgogIDxyZWN0IHg9IjEwMzIiIHk9IjMyNyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjE0IiBmaWxsPSIjNDU1YTY0Ii8+CiAgPGVsbGlwc2UgY3g9IjEwNDciIGN5PSIzNDUiIHJ4PSIyOCIgcnk9IjgiIGZpbGw9IiM3ODkwOWMiLz4KICA8Y2lyY2xlIGN4PSIxMDQyIiBjeT0iMzYwIiByPSIzIiBmaWxsPSIjZmZiMzAwIi8+PGNpcmNsZSBjeD0iMTA1MiIgY3k9IjM3MCIgcj0iMyIgZmlsbD0iI2ZmYjMwMCIvPgo8L3N2Zz4=",
+            "fit": "contain",
+            "title": "SMART LIVING IoT — Nhà thông minh · Tưới cây · Cho cá ăn",
+            "subtitle": "Đồng bộ 2 chiều YoloUNO ↔ N16R8 Gateway ↔ 4 Thiết bị con trên CoreIOT",
+            "titlePosition": "top-left",
+            "badges": [
+              {
+                "entity": "SmartLiving_Garden",
+                "key": "temperature_c",
+                "label": "Nhiệt độ",
+                "unit": "°C",
+                "decimals": 1,
+                "icon": "thermostat",
+                "x": 18,
+                "y": 42,
+                "warnBelow": null,
+                "warnAbove": null,
+                "color": "#ef6c00",
+                "_node": {}
+              },
+              {
+                "entity": "SmartLiving_Garden",
+                "key": "humidity_c",
+                "label": "Độ ẩm KK",
+                "unit": "%",
+                "decimals": 0,
+                "icon": "water_drop",
+                "x": 18,
+                "y": 68,
+                "warnBelow": null,
+                "warnAbove": null,
+                "color": "#0288d1",
+                "_node": {}
+              },
+              {
+                "entity": "SmartLiving_Door_Security",
+                "key": "distance_cm",
+                "label": "Ultrasonic",
+                "unit": "cm",
+                "decimals": 1,
+                "icon": "radar",
+                "x": 30,
+                "y": 44,
+                "warnBelow": 30,
+                "warnAbove": null,
+                "color": "#5e35b1",
+                "_node": {}
+              },
+              {
+                "entity": "SmartLiving_Garden",
+                "key": "soil_percent",
+                "label": "Độ ẩm đất",
+                "unit": "%",
+                "decimals": 0,
+                "icon": "grass",
+                "x": 58,
+                "y": 66,
+                "warnBelow": null,
+                "warnAbove": null,
+                "color": "#2e7d32",
+                "_node": {}
+              },
+              {
+                "entity": "SmartLiving_Garden",
+                "key": "soil_threshold",
+                "label": "Ngưỡng tưới",
+                "unit": "%",
+                "decimals": 0,
+                "icon": "tune",
+                "x": 72,
+                "y": 52,
+                "warnBelow": null,
+                "warnAbove": null,
+                "color": "#1976d2",
+                "_node": {}
+              }
+            ]
+          },
+          "title": "Mô hình Smart Living IoT",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "borderRadius": "16px",
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "pageSize": 1024
+        }
+      },
+      "33333333-4941-4000-8000-000000000016": {
+        "id": "33333333-4941-4000-8000-000000000016",
+        "typeFullFqn": "system.alarm_widgets.alarms_table",
+        "type": "alarm",
+        "sizeX": 6,
+        "sizeY": 7,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "timewindow": {
+            "selectedTab": 0,
+            "realtime": {
+              "realtimeType": 0,
+              "timewindowMs": 2592000000
+            }
+          },
+          "showTitle": true,
+          "backgroundColor": "rgb(255, 255, 255)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "4px",
+          "settings": {
+            "enableSelection": false,
+            "enableSearch": false,
+            "displayDetails": true,
+            "allowAcknowledgment": true,
+            "allowClear": true,
+            "allowAssign": true,
+            "displayActivity": true,
+            "displayPagination": true,
+            "defaultPageSize": 5,
+            "defaultSortOrder": "-createdTime",
+            "enableSelectColumnDisplay": false,
+            "enableStickyAction": false,
+            "enableFilter": false,
+            "entitiesTitle": null,
+            "alarmsTitle": "Cảnh báo"
+          },
+          "title": "Cảnh báo hệ thống",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "borderRadius": "16px",
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 500,
+            "padding": "8px 12px"
+          },
+          "useDashboardTimewindow": false,
+          "showLegend": false,
+          "alarmSource": {
+            "type": "entity",
+            "entityAliasId": "11111111-4941-4000-8000-000000000005",
+            "dataKeys": [
+              {
+                "name": "createdTime",
+                "type": "alarm",
+                "label": "Thời gian",
+                "color": "#2196f3",
+                "settings": {}
+              },
+              {
+                "name": "originatorDisplayName",
+                "type": "alarm",
+                "label": "Thiết bị",
+                "color": "#4caf50",
+                "settings": {}
+              },
+              {
+                "name": "type",
+                "type": "alarm",
+                "label": "Loại",
+                "color": "#f44336",
+                "settings": {}
+              },
+              {
+                "name": "severity",
+                "type": "alarm",
+                "label": "Mức độ",
+                "color": "#ffc107",
+                "settings": {}
+              },
+              {
+                "name": "status",
+                "type": "alarm",
+                "label": "Trạng thái",
+                "color": "#607d8b",
+                "settings": {}
+              }
+            ]
+          },
+          "alarmsPollingInterval": 5,
+          "showTitleIcon": false,
+          "titleIcon": "warning",
+          "iconColor": "rgba(0, 0, 0, 0.87)",
+          "iconSize": "24px",
+          "titleTooltip": "",
+          "widgetStyle": {},
+          "displayTimewindow": false,
+          "actions": {},
+          "configMode": "basic",
+          "alarmFilterConfig": {
+            "statusList": [],
+            "severityList": [],
+            "typeList": [],
+            "searchPropagatedAlarms": false
+          },
+          "datasources": []
+        }
+      },
+      "33333333-4941-4000-8000-000000000013": {
+        "id": "33333333-4941-4000-8000-000000000013",
+        "typeFullFqn": "system.coreiot_smart_home.device_grid",
+        "type": "latest",
+        "sizeX": 6,
+        "sizeY": 9,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "11111111-4941-4000-8000-000000000005",
+              "dataKeys": [
+                {
+                  "name": "active",
+                  "type": "attribute",
+                  "label": "active",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                },
+                {
+                  "name": "espnow_connected",
+                  "type": "attribute",
+                  "label": "ESP-NOW",
+                  "color": "#546e7a",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                },
+                {
+                  "name": "wifi_connected",
+                  "type": "attribute",
+                  "label": "Wi-Fi",
+                  "color": "#546e7a",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                },
+                {
+                  "name": "system_status",
+                  "type": "attribute",
+                  "label": "Trạng thái hệ thống",
+                  "color": "#546e7a",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "title": "Gateway & 4 Thiết bị con",
+            "accent": "#1e88e5",
+            "icon": "router",
+            "onlineKey": "active",
+            "valueKey": "",
+            "unit": "",
+            "decimals": 0,
+            "toggleKey": "",
+            "toggleVia": "rpc",
+            "toggleMethod": "setValue",
+            "toggleParams": "$value"
+          },
+          "title": "Kết nối Gateway",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "borderRadius": "16px",
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "pageSize": 1024
+        }
+      },
+      "33333333-4941-4000-8000-000000000006": {
+        "id": "33333333-4941-4000-8000-000000000006",
+        "typeFullFqn": "system.coreiot_smart_home.smart_light",
+        "type": "latest",
+        "sizeX": 6,
+        "sizeY": 4,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "11111111-4941-4000-8000-000000000002",
+              "dataKeys": [
+                {
+                  "name": "light_on",
+                  "type": "attribute",
+                  "label": "Đèn 3 LED",
+                  "color": "#ffb300",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "title": "[UC2] Đèn trong nhà (3 LED)",
+            "accent": "#ffb300",
+            "powerKey": "light_on",
+            "powerVia": "rpc",
+            "powerMethod": "setLight",
+            "powerParams": "$value",
+            "showBrightness": false,
+            "brightnessKey": "",
+            "brightnessMax": 100,
+            "brightnessVia": "rpc",
+            "brightnessMethod": "setBrightness",
+            "brightnessParams": "$value",
+            "showColor": false,
+            "colorKey": "",
+            "colorVia": "rpc",
+            "colorMethod": "setColor",
+            "colorParams": "$value"
+          },
+          "title": "Đèn 3 LED",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "borderRadius": "16px",
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "pageSize": 1024,
+          "actions": {
+            "widgetHeaderButton": [
+              {
+                "id": "a1111111-4941-4000-8000-000000000101",
+                "name": "Bật 3 LED",
+                "icon": "lightbulb",
+                "type": "customPretty",
+                "customHtml": "<form (ngSubmit)=\"send()\" class=\"rpc-confirm-form\"><mat-toolbar color=\"primary\" class=\"flex flex-row\"><h2>Turn lights ON</h2><span class=\"flex-1\"></span><button mat-icon-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\"><mat-icon class=\"material-icons\">close</mat-icon></button></mat-toolbar><div mat-dialog-content class=\"flex flex-col\"><p>Bật đồng bộ cả ba đèn LED.</p><p class=\"config-error\" *ngIf=\"errorMessage\">{{errorMessage}}</p></div><div mat-dialog-actions class=\"flex flex-row items-center justify-end\"><button mat-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\">Hủy</button><button mat-raised-button color=\"primary\" type=\"submit\" [disabled]=\"isSubmitting\">{{isSubmitting ? \"Đang gửi...\" : \"Xác nhận\"}}</button></div></form>",
+                "customCss": ".rpc-confirm-form{min-width:300px!important;max-width:90vw}.config-error{color:#b91c1c}",
+                "customFunction": "let $injector=widgetContext.$scope.$injector;let customDialog=$injector.get(widgetContext.servicesMap.get('customDialog'));let deviceService=$injector.get(widgetContext.servicesMap.get('deviceService'));customDialog.customDialog(htmlTemplate,Controller).subscribe();function Controller(instance){const vm=instance;vm.errorMessage='';vm.isSubmitting=false;vm.cancel=function(){if(!vm.isSubmitting)vm.dialogRef.close(null);};vm.send=function(){if(vm.isSubmitting)return;if(!entityId||!entityId.id){vm.errorMessage='Không tìm thấy thiết bị đích.';return;}vm.isSubmitting=true;deviceService.sendTwoWayRpcCommand(entityId.id,{method:\"setLight\",params:{\"state\":\"ON\"}}).subscribe(function(response){vm.isSubmitting=false;const body=response&&response.result!==undefined?response.result:response;const result=typeof body==='string'?body:body&&body.result;if(result&&result!=='ACK'){vm.errorMessage=(body&&body.reason)||'Gateway từ chối lệnh.';widgetContext.detectChanges();return;}vm.dialogRef.close(null);widgetContext.showSuccessToast('Gateway đã nhận lệnh; trạng thái sẽ cập nhật sau phản hồi của thiết bị.',3500,'top');},function(error){vm.isSubmitting=false;vm.errorMessage=(error&&(error.error&&error.error.message||error.message))||'Không gửi được lệnh.';widgetContext.detectChanges();});};}",
+                "customResources": []
+              },
+              {
+                "id": "a1111111-4941-4000-8000-000000000102",
+                "name": "Tắt 3 LED",
+                "icon": "lightbulb_outline",
+                "type": "customPretty",
+                "customHtml": "<form (ngSubmit)=\"send()\" class=\"rpc-confirm-form\"><mat-toolbar color=\"primary\" class=\"flex flex-row\"><h2>Turn lights OFF</h2><span class=\"flex-1\"></span><button mat-icon-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\"><mat-icon class=\"material-icons\">close</mat-icon></button></mat-toolbar><div mat-dialog-content class=\"flex flex-col\"><p>Tắt đồng bộ cả ba đèn LED.</p><p class=\"config-error\" *ngIf=\"errorMessage\">{{errorMessage}}</p></div><div mat-dialog-actions class=\"flex flex-row items-center justify-end\"><button mat-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\">Hủy</button><button mat-raised-button color=\"primary\" type=\"submit\" [disabled]=\"isSubmitting\">{{isSubmitting ? \"Đang gửi...\" : \"Xác nhận\"}}</button></div></form>",
+                "customCss": ".rpc-confirm-form{min-width:300px!important;max-width:90vw}.config-error{color:#b91c1c}",
+                "customFunction": "let $injector=widgetContext.$scope.$injector;let customDialog=$injector.get(widgetContext.servicesMap.get('customDialog'));let deviceService=$injector.get(widgetContext.servicesMap.get('deviceService'));customDialog.customDialog(htmlTemplate,Controller).subscribe();function Controller(instance){const vm=instance;vm.errorMessage='';vm.isSubmitting=false;vm.cancel=function(){if(!vm.isSubmitting)vm.dialogRef.close(null);};vm.send=function(){if(vm.isSubmitting)return;if(!entityId||!entityId.id){vm.errorMessage='Không tìm thấy thiết bị đích.';return;}vm.isSubmitting=true;deviceService.sendTwoWayRpcCommand(entityId.id,{method:\"setLight\",params:{\"state\":\"OFF\"}}).subscribe(function(response){vm.isSubmitting=false;const body=response&&response.result!==undefined?response.result:response;const result=typeof body==='string'?body:body&&body.result;if(result&&result!=='ACK'){vm.errorMessage=(body&&body.reason)||'Gateway từ chối lệnh.';widgetContext.detectChanges();return;}vm.dialogRef.close(null);widgetContext.showSuccessToast('Gateway đã nhận lệnh; trạng thái sẽ cập nhật sau phản hồi của thiết bị.',3500,'top');},function(error){vm.isSubmitting=false;vm.errorMessage=(error&&(error.error&&error.error.message||error.message))||'Không gửi được lệnh.';widgetContext.detectChanges();});};}",
+                "customResources": []
+              }
+            ]
+          }
+        }
+      },
+      "33333333-4941-4000-8000-000000000007": {
+        "id": "33333333-4941-4000-8000-000000000007",
+        "typeFullFqn": "system.coreiot_smart_home.door_lock",
+        "type": "latest",
+        "sizeX": 5,
+        "sizeY": 4,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "11111111-4941-4000-8000-000000000001",
+              "dataKeys": [
+                {
+                  "name": "door_locked",
+                  "type": "attribute",
+                  "label": "Cửa chính đang khóa",
+                  "color": "#6d4c41",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "title": "[UC1] Khoá cửa chính",
+            "holdMs": 800,
+            "batteryKey": "",
+            "lockKey": "door_locked",
+            "lockVia": "rpc",
+            "lockMethod": "setDoorLocked",
+            "lockParams": "$value"
+          },
+          "title": "Khoá cửa chính",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "borderRadius": "16px",
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "pageSize": 1024,
+          "actions": {
+            "widgetHeaderButton": [
+              {
+                "name": "Unlock door",
+                "icon": "lock_open",
+                "type": "customPretty",
+                "customHtml": "<form (ngSubmit)=\"unlock()\" class=\"door-unlock-form\">\n  <mat-toolbar color=\"primary\" class=\"flex flex-row\">\n    <h2>Remote door unlock</h2>\n    <span class=\"flex-1\"></span>\n    <button mat-icon-button type=\"button\" (click)=\"cancel()\"><mat-icon class=\"material-icons\">close</mat-icon></button>\n  </mat-toolbar>\n  <div mat-dialog-content class=\"flex flex-col\">\n    <p>Unlock the door with your signed-in CORE IoT account?</p>\n    <p class=\"unlock-error\" *ngIf=\"errorMessage\">{{errorMessage}}</p>\n  </div>\n  <div mat-dialog-actions class=\"flex flex-row items-center justify-end\">\n    <button mat-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\">Cancel</button>\n    <button mat-raised-button color=\"primary\" type=\"submit\" [disabled]=\"isSubmitting\">{{isSubmitting ? \"Sending...\" : \"Unlock\"}}</button>\n  </div>\n</form>",
+                "customCss": ".door-unlock-form { min-width: 320px !important; } .unlock-error { color: #b91c1c; }",
+                "customFunction": "let $injector = widgetContext.$scope.$injector;\nlet customDialog = $injector.get(widgetContext.servicesMap.get('customDialog'));\nlet deviceService = $injector.get(widgetContext.servicesMap.get('deviceService'));\n\ncustomDialog.customDialog(htmlTemplate, UnlockDoorDialogController).subscribe();\n\nfunction UnlockDoorDialogController(instance) {\n  let vm = instance;\n  vm.errorMessage = '';\n  vm.isSubmitting = false;\n\n  vm.cancel = function() {\n    if (!vm.isSubmitting) vm.dialogRef.close(null);\n  };\n\n  vm.unlock = function() {\n    if (vm.isSubmitting) return;\n    if (!entityId || !entityId.id) {\n      vm.errorMessage = 'Door device is unavailable.';\n      return;\n    }\n\n    vm.isSubmitting = true;\n    vm.errorMessage = '';\n    deviceService.sendTwoWayRpcCommand(entityId.id, { method: 'unlockDoor', params: {} }).subscribe(\n      function(response) {\n        vm.isSubmitting = false;\n        if (response && response.result && response.result !== 'ACK') {\n          vm.errorMessage = response.reason || 'Door unlock request failed.';\n          widgetContext.detectChanges();\n          return;\n        }\n        vm.dialogRef.close(null);\n        widgetContext.showSuccessToast('Door unlock request accepted.', 3000, 'top');\n      },\n      function(error) {\n        vm.isSubmitting = false;\n        vm.errorMessage = (error && (error.error && error.error.message || error.message)) || 'Door unlock request failed.';\n        widgetContext.detectChanges();\n      }\n    );\n  };\n}",
+                "customResources": [],
+                "id": "d4f35cd7-51e5-49bd-904f-67c51d90c2ec"
+              }
+            ]
+          }
+        }
+      },
+      "33333333-4941-4000-8000-000000000008": {
+        "id": "33333333-4941-4000-8000-000000000008",
+        "typeFullFqn": "system.coreiot_smart_home.switch_panel",
+        "type": "latest",
+        "sizeX": 7,
+        "sizeY": 4,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "7b902a81-4941-20fb-0874-49ab0c4954ef",
+              "dataKeys": [
+                {
+                  "name": "light_on",
+                  "type": "attribute",
+                  "label": "Đèn 3 LED",
+                  "color": "#ffb300",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                },
+                {
+                  "name": "watering_auto",
+                  "type": "attribute",
+                  "label": "Tưới tự động (AUTO)",
+                  "color": "#43a047",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                },
+                {
+                  "name": "pump_on",
+                  "type": "attribute",
+                  "label": "Bơm tưới (s)",
+                  "color": "#0288d1",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null,
+                  "funcBody": null,
+                  "usePostProcessing": null,
+                  "postFuncBody": null
+                },
+                {
+                  "name": "feeder_auto",
+                  "type": "attribute",
+                  "label": "Cho cá ăn (AUTO)",
+                  "color": "#1e88e5",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                }
+              ],
+              "alarmFilterConfig": {
+                "statusList": [
+                  "ACTIVE"
+                ]
+              }
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "title": "Chế độ & Điều khiển Gateway",
+            "accent": "#1e88e5",
+            "icon": "tune",
+            "showHeader": true,
+            "channelVia": "rpc",
+            "channelMethod": "setPanelSwitch",
+            "channelParams": "{\"key\": \"$key\", \"value\": \"$value\"}"
+          },
+          "title": "Bảng công tắc tổng hợp",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "borderRadius": "16px",
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "pageSize": 1024
+        }
+      },
+      "33333333-4941-4000-8000-000000000009": {
+        "id": "33333333-4941-4000-8000-000000000009",
+        "typeFullFqn": "system.coreiot_smart_home.scenes",
+        "type": "latest",
+        "sizeX": 6,
+        "sizeY": 4,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "7b902a81-4941-20fb-0874-49ab0c4954ef",
+              "dataKeys": [
+                {
+                  "name": "scene",
+                  "type": "attribute",
+                  "label": "Cảnh nhanh",
+                  "color": "#3f51b5",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "title": "Thao tác nhanh",
+            "accent": "#3f51b5",
+            "activeKey": "scene",
+            "via": "rpc",
+            "method": "triggerScene",
+            "key": "scene",
+            "scenes": [
+              {
+                "name": "Tưới ngay",
+                "icon": "water_drop",
+                "value": "water_now",
+                "color": "#43a047"
+              },
+              {
+                "name": "Cho cá ăn",
+                "icon": "set_meal",
+                "value": "feed_now",
+                "color": "#1e88e5"
+              },
+              {
+                "name": "Chế độ AUTO",
+                "icon": "autorenew",
+                "value": "all_auto",
+                "color": "#5e35b1"
+              }
+            ]
+          },
+          "title": "Thao tác nhanh",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "borderRadius": "16px",
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "pageSize": 1024
+        }
+      },
+      "33333333-4941-4000-8000-000000000010": {
+        "id": "33333333-4941-4000-8000-000000000010",
+        "typeFullFqn": "system.vertical_cylinder_tank",
+        "type": "latest",
+        "sizeX": 5,
+        "sizeY": 6,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "11111111-4941-4000-8000-000000000003",
+              "dataKeys": [
+                {
+                  "name": "soil_percent",
+                  "type": "timeseries",
+                  "label": "Độ ẩm đất (%)",
+                  "color": "#2e7d32",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "%",
+                  "decimals": 0
+                }
+              ],
+              "alarmFilterConfig": {
+                "statusList": [
+                  "ACTIVE"
+                ]
+              }
+            }
+          ],
+          "showTitle": true,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "tankSelectionType": "static",
+            "selectedShape": "Vertical Cylinder",
+            "shapeAttributeName": "tankShape",
+            "tankColor": {
+              "type": "range",
+              "color": "#2e7d32",
+              "rangeList": [
+                {
+                  "from": null,
+                  "to": null,
+                  "color": "#2e7d32"
+                }
+              ],
+              "colorFunction": "return '#2e7d32';"
+            },
+            "datasourceUnits": "%",
+            "layout": "percentage",
+            "volumeSource": "static",
+            "volumeConstant": 100,
+            "volumeAttributeName": "volume",
+            "volumeUnits": "%",
+            "volumeFont": {
+              "family": "Roboto",
+              "size": 14,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "500",
+              "lineHeight": "100%"
+            },
+            "volumeColor": "rgba(0, 0, 0, 0.18)",
+            "units": "%",
+            "widgetUnitsSource": "static",
+            "widgetUnitsAttributeName": "units",
+            "liquidColor": {
+              "type": "range",
+              "color": "#66bb6a",
+              "rangeList": [
+                {
+                  "from": null,
+                  "to": null,
+                  "color": "#66bb6a"
+                }
+              ],
+              "colorFunction": "return '#66bb6a';"
+            },
+            "valueFont": {
+              "family": "Roboto",
+              "size": 24,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "500",
+              "lineHeight": "100%"
+            },
+            "valueColor": {
+              "type": "constant",
+              "color": "#000000DE"
+            },
+            "showBackgroundOverlay": true,
+            "backgroundOverlayColor": {
+              "type": "constant",
+              "color": "rgba(255, 255, 255, 0.76)"
+            },
+            "showTooltip": true,
+            "showTooltipLevel": true,
+            "tooltipUnits": "%",
+            "tooltipLevelDecimals": 0,
+            "tooltipLevelFont": {
+              "family": "Roboto",
+              "size": 13,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "500",
+              "lineHeight": "100%"
+            },
+            "tooltipLevelColor": {
+              "type": "constant",
+              "color": "rgba(0, 0, 0, 0.76)"
+            },
+            "showTooltipDate": true,
+            "tooltipDateFormat": {
+              "format": null,
+              "lastUpdateAgo": true,
+              "custom": false
+            },
+            "tooltipDateFont": {
+              "family": "Roboto",
+              "size": 13,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "500",
+              "lineHeight": "100%"
+            },
+            "tooltipDateColor": "rgba(0, 0, 0, 0.76)",
+            "tooltipBackgroundColor": "rgba(255, 255, 255, 0.76)",
+            "tooltipBackgroundBlur": 3,
+            "background": {
+              "type": "color",
+              "color": "#fff",
+              "overlay": {
+                "enabled": false,
+                "color": "rgba(255,255,255,0.72)",
+                "blur": 3
+              }
+            },
+            "volumeUnitsSource": "static",
+            "volumeUnitsAttributeName": "volumeUnits",
+            "padding": "12px"
+          },
+          "title": "Vườn cây: độ ẩm đất",
+          "configMode": "basic",
+          "titleFont": {
+            "family": "Roboto",
+            "size": 16,
+            "sizeUnit": "px",
+            "style": "normal",
+            "weight": "500",
+            "lineHeight": "1.5"
+          },
+          "titleColor": "rgba(0, 0, 0, 0.87)",
+          "showTitleIcon": false,
+          "titleIcon": "grass",
+          "iconColor": "#2e7d32",
+          "decimals": 0,
+          "enableDataExport": false,
+          "enableFullscreen": false,
+          "borderRadius": "16px",
+          "actions": {
+            "widgetHeaderButton": [
+              {
+                "id": "a1111111-4941-4000-8000-000000000103",
+                "name": "Tưới AUTO",
+                "icon": "autorenew",
+                "type": "customPretty",
+                "customHtml": "<form (ngSubmit)=\"send()\" class=\"rpc-confirm-form\"><mat-toolbar color=\"primary\" class=\"flex flex-row\"><h2>Watering AUTO</h2><span class=\"flex-1\"></span><button mat-icon-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\"><mat-icon class=\"material-icons\">close</mat-icon></button></mat-toolbar><div mat-dialog-content class=\"flex flex-col\"><p>Bật tưới tự động theo độ ẩm và lịch.</p><p class=\"config-error\" *ngIf=\"errorMessage\">{{errorMessage}}</p></div><div mat-dialog-actions class=\"flex flex-row items-center justify-end\"><button mat-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\">Hủy</button><button mat-raised-button color=\"primary\" type=\"submit\" [disabled]=\"isSubmitting\">{{isSubmitting ? \"Đang gửi...\" : \"Xác nhận\"}}</button></div></form>",
+                "customCss": ".rpc-confirm-form{min-width:300px!important;max-width:90vw}.config-error{color:#b91c1c}",
+                "customFunction": "let $injector=widgetContext.$scope.$injector;let customDialog=$injector.get(widgetContext.servicesMap.get('customDialog'));let deviceService=$injector.get(widgetContext.servicesMap.get('deviceService'));customDialog.customDialog(htmlTemplate,Controller).subscribe();function Controller(instance){const vm=instance;vm.errorMessage='';vm.isSubmitting=false;vm.cancel=function(){if(!vm.isSubmitting)vm.dialogRef.close(null);};vm.send=function(){if(vm.isSubmitting)return;if(!entityId||!entityId.id){vm.errorMessage='Không tìm thấy thiết bị đích.';return;}vm.isSubmitting=true;deviceService.sendTwoWayRpcCommand(entityId.id,{method:\"setWateringMode\",params:{\"mode\":\"AUTO\"}}).subscribe(function(response){vm.isSubmitting=false;const body=response&&response.result!==undefined?response.result:response;const result=typeof body==='string'?body:body&&body.result;if(result&&result!=='ACK'){vm.errorMessage=(body&&body.reason)||'Gateway từ chối lệnh.';widgetContext.detectChanges();return;}vm.dialogRef.close(null);widgetContext.showSuccessToast('Gateway đã nhận lệnh; trạng thái sẽ cập nhật sau phản hồi của thiết bị.',3500,'top');},function(error){vm.isSubmitting=false;vm.errorMessage=(error&&(error.error&&error.error.message||error.message))||'Không gửi được lệnh.';widgetContext.detectChanges();});};}",
+                "customResources": []
+              },
+              {
+                "id": "a1111111-4941-4000-8000-000000000104",
+                "name": "Tưới MANUAL",
+                "icon": "touch_app",
+                "type": "customPretty",
+                "customHtml": "<form (ngSubmit)=\"send()\" class=\"rpc-confirm-form\"><mat-toolbar color=\"primary\" class=\"flex flex-row\"><h2>Watering MANUAL</h2><span class=\"flex-1\"></span><button mat-icon-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\"><mat-icon class=\"material-icons\">close</mat-icon></button></mat-toolbar><div mat-dialog-content class=\"flex flex-col\"><p>Chuyển sang chế độ tưới thủ công.</p><p class=\"config-error\" *ngIf=\"errorMessage\">{{errorMessage}}</p></div><div mat-dialog-actions class=\"flex flex-row items-center justify-end\"><button mat-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\">Hủy</button><button mat-raised-button color=\"primary\" type=\"submit\" [disabled]=\"isSubmitting\">{{isSubmitting ? \"Đang gửi...\" : \"Xác nhận\"}}</button></div></form>",
+                "customCss": ".rpc-confirm-form{min-width:300px!important;max-width:90vw}.config-error{color:#b91c1c}",
+                "customFunction": "let $injector=widgetContext.$scope.$injector;let customDialog=$injector.get(widgetContext.servicesMap.get('customDialog'));let deviceService=$injector.get(widgetContext.servicesMap.get('deviceService'));customDialog.customDialog(htmlTemplate,Controller).subscribe();function Controller(instance){const vm=instance;vm.errorMessage='';vm.isSubmitting=false;vm.cancel=function(){if(!vm.isSubmitting)vm.dialogRef.close(null);};vm.send=function(){if(vm.isSubmitting)return;if(!entityId||!entityId.id){vm.errorMessage='Không tìm thấy thiết bị đích.';return;}vm.isSubmitting=true;deviceService.sendTwoWayRpcCommand(entityId.id,{method:\"setWateringMode\",params:{\"mode\":\"MANUAL\"}}).subscribe(function(response){vm.isSubmitting=false;const body=response&&response.result!==undefined?response.result:response;const result=typeof body==='string'?body:body&&body.result;if(result&&result!=='ACK'){vm.errorMessage=(body&&body.reason)||'Gateway từ chối lệnh.';widgetContext.detectChanges();return;}vm.dialogRef.close(null);widgetContext.showSuccessToast('Gateway đã nhận lệnh; trạng thái sẽ cập nhật sau phản hồi của thiết bị.',3500,'top');},function(error){vm.isSubmitting=false;vm.errorMessage=(error&&(error.error&&error.error.message||error.message))||'Không gửi được lệnh.';widgetContext.detectChanges();});};}",
+                "customResources": []
+              },
+              {
+                "id": "a1111111-4941-4000-8000-000000000105",
+                "name": "Tưới ngay",
+                "icon": "water_drop",
+                "type": "customPretty",
+                "customHtml": "<form (ngSubmit)=\"send()\" class=\"rpc-confirm-form\"><mat-toolbar color=\"primary\" class=\"flex flex-row\"><h2>Water now</h2><span class=\"flex-1\"></span><button mat-icon-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\"><mat-icon class=\"material-icons\">close</mat-icon></button></mat-toolbar><div mat-dialog-content class=\"flex flex-col\"><p>Chạy một đợt tưới theo thời lượng bơm đã cài.</p><p class=\"config-error\" *ngIf=\"errorMessage\">{{errorMessage}}</p></div><div mat-dialog-actions class=\"flex flex-row items-center justify-end\"><button mat-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\">Hủy</button><button mat-raised-button color=\"primary\" type=\"submit\" [disabled]=\"isSubmitting\">{{isSubmitting ? \"Đang gửi...\" : \"Xác nhận\"}}</button></div></form>",
+                "customCss": ".rpc-confirm-form{min-width:300px!important;max-width:90vw}.config-error{color:#b91c1c}",
+                "customFunction": "let $injector=widgetContext.$scope.$injector;let customDialog=$injector.get(widgetContext.servicesMap.get('customDialog'));let deviceService=$injector.get(widgetContext.servicesMap.get('deviceService'));customDialog.customDialog(htmlTemplate,Controller).subscribe();function Controller(instance){const vm=instance;vm.errorMessage='';vm.isSubmitting=false;vm.cancel=function(){if(!vm.isSubmitting)vm.dialogRef.close(null);};vm.send=function(){if(vm.isSubmitting)return;if(!entityId||!entityId.id){vm.errorMessage='Không tìm thấy thiết bị đích.';return;}vm.isSubmitting=true;deviceService.sendTwoWayRpcCommand(entityId.id,{method:\"waterNow\",params:{}}).subscribe(function(response){vm.isSubmitting=false;const body=response&&response.result!==undefined?response.result:response;const result=typeof body==='string'?body:body&&body.result;if(result&&result!=='ACK'){vm.errorMessage=(body&&body.reason)||'Gateway từ chối lệnh.';widgetContext.detectChanges();return;}vm.dialogRef.close(null);widgetContext.showSuccessToast('Gateway đã nhận lệnh; trạng thái sẽ cập nhật sau phản hồi của thiết bị.',3500,'top');},function(error){vm.isSubmitting=false;vm.errorMessage=(error&&(error.error&&error.error.message||error.message))||'Không gửi được lệnh.';widgetContext.detectChanges();});};}",
+                "customResources": []
+              },
+              {
+                "id": "a1111111-4941-4000-8000-000000000112",
+                "name": "Đặt ngưỡng",
+                "icon": "tune",
+                "type": "customPretty",
+                "customHtml": "<form [formGroup]=\"thresholdForm\" (ngSubmit)=\"save()\" class=\"config-form\"><mat-toolbar color=\"primary\"><h2>Ngưỡng đất khô</h2></mat-toolbar><div mat-dialog-content><p>Bơm tưới tự chạy khi độ ẩm đất thấp hơn ngưỡng này.</p><mat-form-field appearance=\"outline\"><mat-label>Ngưỡng (%)</mat-label><input matInput type=\"number\" min=\"1\" max=\"100\" step=\"1\" formControlName=\"value\" /></mat-form-field><p class=\"config-error\" *ngIf=\"errorMessage\">{{errorMessage}}</p></div><div mat-dialog-actions><button mat-button type=\"button\" (click)=\"cancel()\">Hủy</button><button mat-raised-button color=\"primary\" type=\"submit\" [disabled]=\"isSubmitting\">Lưu ngưỡng</button></div></form>",
+                "customCss": ".config-form{min-width:300px!important;max-width:90vw}.config-error{color:#b91c1c}",
+                "customFunction": "let $injector=widgetContext.$scope.$injector;let customDialog=$injector.get(widgetContext.servicesMap.get('customDialog'));let deviceService=$injector.get(widgetContext.servicesMap.get('deviceService'));function read(){const item=(widgetContext.$scope.data||[]).find(function(x){return x.dataKey&&x.dataKey.name==='soil_threshold';});const rows=item&&item.data||[];return rows.length?Number(rows[rows.length-1][1]):35;}const current=read();customDialog.customDialog(htmlTemplate,Controller).subscribe();function Controller(instance){const vm=instance;vm.thresholdForm=vm.fb.group({value:[current]});vm.errorMessage='';vm.isSubmitting=false;vm.cancel=function(){if(!vm.isSubmitting)vm.dialogRef.close(null);};vm.save=function(){const value=Number(vm.thresholdForm.value.value);if(!entityId||!entityId.id){vm.errorMessage='Không tìm thấy thiết bị đích.';return;}if(!Number.isInteger(value)||value<1||value>100){vm.errorMessage='Nhập số nguyên từ 1 đến 100.';return;}vm.isSubmitting=true;deviceService.sendTwoWayRpcCommand(entityId.id,{method:'updateConfig',params:{soil_threshold:value}}).subscribe(function(response){vm.isSubmitting=false;const body=response&&response.result!==undefined?response.result:response;const result=typeof body==='string'?body:body&&body.result;if(result&&result!=='ACK'){vm.errorMessage=(body&&body.reason)||'Gateway từ chối ngưỡng.';widgetContext.detectChanges();return;}vm.dialogRef.close(null);widgetContext.showSuccessToast('Gateway đã nhận cập nhật ngưỡng.',3500,'top');},function(error){vm.isSubmitting=false;vm.errorMessage=(error&&error.message)||'Không cập nhật được ngưỡng.';widgetContext.detectChanges();});};}",
+                "customResources": []
+              }
+            ]
+          },
+          "iconSize": "24px",
+          "titleTooltip": "",
+          "dropShadow": true,
+          "margin": "0px",
+          "widgetStyle": {},
+          "widgetCss": "",
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "pageSize": 1024,
+          "noDataDisplayMessage": ""
+        }
+      },
+      "33333333-4941-4000-8000-000000000011": {
+        "id": "33333333-4941-4000-8000-000000000011",
+        "typeFullFqn": "system.coreiot_smart_home.sensor_status",
+        "type": "latest",
+        "sizeX": 7,
+        "sizeY": 6,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "11111111-4941-4000-8000-000000000001",
+              "dataKeys": [
+                {
+                  "name": "door",
+                  "type": "timeseries",
+                  "label": "Cửa mở",
+                  "color": "#6d4c41",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": 0
+                },
+                {
+                  "name": "motion",
+                  "type": "timeseries",
+                  "label": "Phát hiện khách (HC-SR04)",
+                  "color": "#e53935",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": 0
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "title": "An ninh & Cảm biến cửa",
+            "sensorType": "auto",
+            "invert": false,
+            "showDevice": true
+          },
+          "title": "Cảm biến an ninh",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "borderRadius": "16px",
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "pageSize": 1024
+        }
+      },
+      "33333333-4941-4000-8000-000000000012": {
+        "id": "33333333-4941-4000-8000-000000000012",
+        "typeFullFqn": "system.coreiot_smart_home.room_climate",
+        "type": "latest",
+        "sizeX": 6,
+        "sizeY": 6,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "11111111-4941-4000-8000-000000000003",
+              "dataKeys": [
+                {
+                  "name": "temperature_c",
+                  "type": "timeseries",
+                  "label": "Nhiệt độ (°C)",
+                  "color": "#ef6c00",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "°C",
+                  "decimals": 1
+                },
+                {
+                  "name": "humidity_c",
+                  "type": "timeseries",
+                  "label": "Độ ẩm không khí (%)",
+                  "color": "#0288d1",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "%",
+                  "decimals": 0
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "#ffffff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "title": "Khí hậu trong nhà (DHT20)",
+            "tempKey": "temperature_c",
+            "humKey": "humidity_c",
+            "co2Key": "",
+            "pmKey": "",
+            "comfortMin": 22,
+            "comfortMax": 32,
+            "unit": "°C"
+          },
+          "title": "Khí hậu phòng",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "borderRadius": "16px",
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "pageSize": 1024,
+          "actions": {
+            "widgetHeaderButton": []
+          }
+        }
+      },
+      "33333333-4941-4000-8000-000000000014": {
+        "id": "33333333-4941-4000-8000-000000000014",
+        "typeFullFqn": "system.time_series_chart",
+        "type": "timeseries",
+        "sizeX": 10,
+        "sizeY": 6,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "11111111-4941-4000-8000-000000000003",
+              "dataKeys": [
+                {
+                  "name": "temperature_c",
+                  "type": "timeseries",
+                  "label": "Nhiệt độ (°C)",
+                  "color": "#ef6c00",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "°C",
+                  "decimals": 1
+                },
+                {
+                  "name": "humidity_c",
+                  "type": "timeseries",
+                  "label": "Độ ẩm không khí (%)",
+                  "color": "#0288d1",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "%",
+                  "decimals": 0
+                },
+                {
+                  "name": "soil_percent",
+                  "type": "timeseries",
+                  "label": "Độ ẩm đất (%)",
+                  "color": "#2e7d32",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "%",
+                  "decimals": 0
+                },
+                {
+                  "name": "soil_threshold",
+                  "type": "timeseries",
+                  "label": "Ng??ng ??t kh? (%)",
+                  "color": "#ef4444",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "%",
+                  "decimals": 0
+                }
+              ]
+            },
+            {
+              "type": "entity",
+              "entityAliasId": "11111111-4941-4000-8000-000000000001",
+              "dataKeys": [
+                {
+                  "name": "distance_cm",
+                  "type": "timeseries",
+                  "label": "Khoảng cách (cm)",
+                  "color": "#5e35b1",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "cm",
+                  "decimals": 1
+                }
+              ]
+            }
+          ],
+          "showTitle": true,
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "showLegend": true,
+            "legendConfig": {
+              "direction": "column",
+              "position": "top",
+              "sortDataKeys": false,
+              "showMin": false,
+              "showMax": false,
+              "showAvg": true,
+              "showTotal": false,
+              "showLatest": true
+            },
+            "thresholds": [],
+            "dataZoom": true,
+            "stack": false,
+            "yAxis": {
+              "show": true,
+              "label": "",
+              "labelFont": {
+                "family": "Roboto",
+                "size": 12,
+                "sizeUnit": "px",
+                "style": "normal",
+                "weight": "600",
+                "lineHeight": "1"
+              },
+              "labelColor": "rgba(0, 0, 0, 0.54)",
+              "position": "left",
+              "showTickLabels": true,
+              "tickLabelFont": {
+                "family": "Roboto",
+                "size": 12,
+                "sizeUnit": "px",
+                "style": "normal",
+                "weight": "400",
+                "lineHeight": "1"
+              },
+              "tickLabelColor": "rgba(0, 0, 0, 0.54)",
+              "showTicks": true,
+              "ticksColor": "rgba(0, 0, 0, 0.54)",
+              "showLine": true,
+              "lineColor": "rgba(0, 0, 0, 0.54)",
+              "showSplitLines": true,
+              "splitLinesColor": "rgba(0, 0, 0, 0.12)"
+            },
+            "xAxis": {
+              "show": true,
+              "label": "",
+              "labelFont": {
+                "family": "Roboto",
+                "size": 12,
+                "sizeUnit": "px",
+                "style": "normal",
+                "weight": "600",
+                "lineHeight": "1"
+              },
+              "labelColor": "rgba(0, 0, 0, 0.54)",
+              "position": "bottom",
+              "showTickLabels": true,
+              "tickLabelFont": {
+                "family": "Roboto",
+                "size": 10,
+                "sizeUnit": "px",
+                "style": "normal",
+                "weight": "400",
+                "lineHeight": "1"
+              },
+              "tickLabelColor": "rgba(0, 0, 0, 0.54)",
+              "ticksFormat": {},
+              "showTicks": true,
+              "ticksColor": "rgba(0, 0, 0, 0.54)",
+              "showLine": true,
+              "lineColor": "rgba(0, 0, 0, 0.54)",
+              "showSplitLines": true,
+              "splitLinesColor": "rgba(0, 0, 0, 0.12)"
+            },
+            "legendLabelFont": {
+              "family": "Roboto",
+              "size": 12,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "16px"
+            },
+            "legendLabelColor": "rgba(0, 0, 0, 0.76)",
+            "showTooltip": true,
+            "tooltipTrigger": "axis",
+            "tooltipValueFont": {
+              "family": "Roboto",
+              "size": 12,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "500",
+              "lineHeight": "16px"
+            },
+            "tooltipValueColor": "rgba(0, 0, 0, 0.76)",
+            "tooltipShowDate": true,
+            "tooltipDateFormat": {
+              "format": null,
+              "lastUpdateAgo": false,
+              "custom": false,
+              "auto": true,
+              "autoDateFormatSettings": {}
+            },
+            "tooltipDateFont": {
+              "family": "Roboto",
+              "size": 11,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "16px"
+            },
+            "tooltipDateColor": "rgba(0, 0, 0, 0.76)",
+            "tooltipDateInterval": true,
+            "tooltipBackgroundColor": "rgba(255, 255, 255, 0.76)",
+            "tooltipBackgroundBlur": 4,
+            "background": {
+              "type": "color",
+              "color": "#fff",
+              "overlay": {
+                "enabled": false,
+                "color": "rgba(255,255,255,0.72)",
+                "blur": 3
+              }
+            },
+            "yAxes": {
+              "default": {
+                "units": null,
+                "decimals": 0,
+                "show": true,
+                "label": "",
+                "labelFont": {
+                  "family": "Roboto",
+                  "size": 12,
+                  "sizeUnit": "px",
+                  "style": "normal",
+                  "weight": "600",
+                  "lineHeight": "1"
+                },
+                "labelColor": "rgba(0, 0, 0, 0.54)",
+                "position": "left",
+                "showTickLabels": true,
+                "tickLabelFont": {
+                  "family": "Roboto",
+                  "size": 12,
+                  "sizeUnit": "px",
+                  "style": "normal",
+                  "weight": "400",
+                  "lineHeight": "1"
+                },
+                "tickLabelColor": "rgba(0, 0, 0, 0.54)",
+                "ticksFormatter": null,
+                "showTicks": true,
+                "ticksColor": "rgba(0, 0, 0, 0.54)",
+                "showLine": true,
+                "lineColor": "rgba(0, 0, 0, 0.54)",
+                "showSplitLines": true,
+                "splitLinesColor": "rgba(0, 0, 0, 0.12)",
+                "id": "default",
+                "order": 0
+              }
+            },
+            "animation": {
+              "animation": true,
+              "animationThreshold": 2000,
+              "animationDuration": 500,
+              "animationEasing": "cubicOut",
+              "animationDelay": 0,
+              "animationDurationUpdate": 300,
+              "animationEasingUpdate": "cubicOut",
+              "animationDelayUpdate": 0
+            },
+            "padding": "12px"
+          },
+          "title": "Biểu đồ Cảm biến (Nhiệt độ · Độ ẩm · Đất · Ultrasonic)",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": null,
+          "mobileHeight": null,
+          "configMode": "basic",
+          "actions": {},
+          "showTitleIcon": false,
+          "titleIcon": "thermostat",
+          "iconColor": "#1F6BDD",
+          "useDashboardTimewindow": true,
+          "titleFont": {
+            "size": 16,
+            "sizeUnit": "px",
+            "family": "Roboto",
+            "weight": "500",
+            "style": "normal",
+            "lineHeight": "24px"
+          },
+          "titleColor": "rgba(0, 0, 0, 0.87)",
+          "titleTooltip": "",
+          "widgetStyle": {},
+          "widgetCss": "",
+          "pageSize": 1024,
+          "units": "",
+          "decimals": null,
+          "noDataDisplayMessage": "",
+          "margin": "0px",
+          "borderRadius": "16px",
+          "iconSize": "0px"
+        }
+      },
+      "33333333-4941-4000-8000-000000000017": {
+        "typeFullFqn": "system.label_value_card",
+        "type": "latest",
+        "sizeX": 4.5,
+        "sizeY": 1,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": "",
+              "entityAliasId": "11111111-4941-4000-8000-000000000002",
+              "dataKeys": [
+                {
+                  "name": "light_schedule",
+                  "type": "attribute",
+                  "label": "Lịch bật/tắt đèn",
+                  "color": "#f9a825",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                },
+                {
+                  "name": "light_schedule_enabled",
+                  "type": "attribute",
+                  "label": "Lịch bật",
+                  "color": "#546e7a",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                },
+                {
+                  "name": "light_on_time",
+                  "type": "attribute",
+                  "label": "Giờ bật",
+                  "color": "#546e7a",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                },
+                {
+                  "name": "light_off_time",
+                  "type": "attribute",
+                  "label": "Giờ tắt",
+                  "color": "#546e7a",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                },
+                {
+                  "name": "light_schedule_days",
+                  "type": "attribute",
+                  "label": "Ngày (1=T2, 7=CN)",
+                  "color": "#546e7a",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                }
+              ],
+              "alarmFilterConfig": {
+                "statusList": [
+                  "ACTIVE"
+                ]
+              }
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "autoScale": true,
+            "showLabel": true,
+            "label": "Lịch Đèn 3 LED",
+            "labelFont": {
+              "family": "Roboto",
+              "size": 13,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "24px"
+            },
+            "labelColor": {
+              "type": "constant",
+              "color": "rgba(0, 0, 0, 0.87)",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "showIcon": true,
+            "iconSize": 20,
+            "iconSizeUnit": "px",
+            "icon": "light_mode",
+            "iconColor": {
+              "type": "constant",
+              "color": "#f9a825",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "valueFont": {
+              "family": "Roboto",
+              "size": 15,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "24px"
+            },
+            "valueColor": {
+              "type": "constant",
+              "color": "#f9a825",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "background": {
+              "type": "color",
+              "color": "#fff",
+              "overlay": {
+                "enabled": false,
+                "color": "rgba(255,255,255,0.72)",
+                "blur": 3
+              }
+            },
+            "padding": "8px 12px"
+          },
+          "title": "Lịch đèn 3 LED",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "units": "",
+          "decimals": 0,
+          "widgetStyle": {},
+          "actions": {
+            "widgetHeaderButton": [
+              {
+                "id": "a1111111-4941-4000-8000-000000000109",
+                "name": "Chỉnh lịch",
+                "icon": "edit",
+                "type": "customPretty",
+                "customHtml": "<form [formGroup]=\"scheduleForm\" (ngSubmit)=\"save()\" class=\"schedule-form\"><mat-toolbar color=\"primary\" class=\"flex flex-row\"><h2>Lighting schedule</h2><span class=\"flex-1\"></span><button mat-icon-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\"><mat-icon class=\"material-icons\">close</mat-icon></button></mat-toolbar><div mat-dialog-content class=\"flex flex-col\"><mat-checkbox formControlName=\"enabled\">Bật lịch</mat-checkbox><div class=\"slot-row\"><mat-form-field appearance=\"outline\"><mat-label>Giờ bật</mat-label><input matInput type=\"time\" formControlName=\"onTime\" /></mat-form-field><mat-form-field appearance=\"outline\"><mat-label>Giờ tắt</mat-label><input matInput type=\"time\" formControlName=\"offTime\" /></mat-form-field></div><div class=\"days-grid\" formArrayName=\"days\"><label *ngFor=\"let day of weekdays; let i=index\"><mat-checkbox [formControlName]=\"i\">{{day}}</mat-checkbox></label></div><p class=\"schedule-help\">Ngày theo giờ Việt Nam; tưới và cho ăn theo lịch cần bật AUTO.</p><p class=\"config-error\" *ngIf=\"errorMessage\">{{errorMessage}}</p></div><div mat-dialog-actions class=\"flex flex-row items-center justify-end\"><button mat-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\">Hủy</button><button mat-raised-button color=\"primary\" type=\"submit\" [disabled]=\"isSubmitting\">{{isSubmitting ? \"Đang lưu...\" : \"Lưu lịch\"}}</button></div></form>",
+                "customCss": ".schedule-form{min-width:320px!important;max-width:90vw}.config-error{color:#b91c1c}.slot-row{display:flex;gap:10px}.slot-row mat-form-field{flex:1}.days-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.schedule-help{color:#64748b;font-size:12px}",
+                "customFunction": "let $injector=widgetContext.$scope.$injector;let customDialog=$injector.get(widgetContext.servicesMap.get('customDialog'));let deviceService=$injector.get(widgetContext.servicesMap.get('deviceService'));function read(key,fallback){const list=widgetContext.$scope.data||[];const item=list.find(function(x){return x.dataKey&&x.dataKey.name===key;});const rows=item&&Array.isArray(item.data)?item.data:[];return rows.length?rows[rows.length-1][1]:fallback;}function parseDays(value){const parsed=String(value||'1,2,3,4,5,6,7').split(',').map(Number).filter(function(x){return Number.isInteger(x)&&x>=1&&x<=7;});return parsed.length?parsed:[1,2,3,4,5,6,7];}const initial={enabled:Boolean(read('light_schedule_enabled',true)),onTime:String(read('light_on_time','18:00')),offTime:String(read('light_off_time','22:30')),days:parseDays(read('light_schedule_days','1,2,3,4,5,6,7'))};customDialog.customDialog(htmlTemplate,Controller).subscribe();function Controller(instance){const vm=instance;vm.weekdays=['T2','T3','T4','T5','T6','T7','CN'];vm.errorMessage='';vm.isSubmitting=false;const controls={enabled:[initial.enabled],days:vm.fb.array(vm.weekdays.map(function(_,i){return vm.fb.control(initial.days.includes(i+1));}))};controls.onTime=[initial.onTime];controls.offTime=[initial.offTime];vm.scheduleForm=vm.fb.group(controls);vm.cancel=function(){if(!vm.isSubmitting)vm.dialogRef.close(null);};vm.save=function(){if(vm.isSubmitting||!entityId||!entityId.id){vm.errorMessage='Không tìm thấy thiết bị đích.';return;}const form=vm.scheduleForm.value;const selectedDays=(form.days||[]).map(function(value,index){return value?index+1:null;}).filter(function(day){return day!==null;});if(form.enabled&&!selectedDays.length){vm.errorMessage='Chọn ít nhất một ngày hoặc tắt lịch.';return;}let config;if(!/^(?:[01]\\d|2[0-3]):[0-5]\\d$/.test(form.onTime)||!/^(?:[01]\\d|2[0-3]):[0-5]\\d$/.test(form.offTime)||form.onTime===form.offTime){vm.errorMessage='Giờ bật và giờ tắt phải hợp lệ và khác nhau.';return;}config={on_time:form.onTime,off_time:form.offTime,days:selectedDays};vm.isSubmitting=true;vm.errorMessage='';deviceService.sendTwoWayRpcCommand(entityId.id,{method:\"setLightSchedule\",params:{enabled:Boolean(form.enabled),config:config}}).subscribe(function(response){vm.isSubmitting=false;const body=response&&response.result!==undefined?response.result:response;const result=typeof body==='string'?body:body&&body.result;if(result&&result!=='ACK'){vm.errorMessage=(body&&body.reason)||'Gateway từ chối cập nhật lịch.';widgetContext.detectChanges();return;}vm.dialogRef.close(null);widgetContext.showSuccessToast('Đã lưu lịch và dùng chung với WebServer.',3500,'top');},function(error){vm.isSubmitting=false;vm.errorMessage=(error&&(error.error&&error.error.message||error.message))||'Không cập nhật được lịch.';widgetContext.detectChanges();});};}",
+                "customResources": []
+              }
+            ]
+          },
+          "configMode": "basic",
+          "margin": "0px",
+          "borderRadius": "16px",
+          "widgetCss": "",
+          "pageSize": 1024,
+          "noDataDisplayMessage": "",
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "titleFont": {
+            "size": 12,
+            "sizeUnit": "px",
+            "family": null,
+            "weight": null,
+            "style": null,
+            "lineHeight": "1.6"
+          },
+          "titleIcon": "",
+          "iconColor": "rgba(0, 0, 0, 0.87)",
+          "iconSize": "14px",
+          "timewindowStyle": {
+            "showIcon": true,
+            "iconSize": "14px",
+            "icon": "query_builder",
+            "iconPosition": "left",
+            "font": {
+              "size": 12,
+              "sizeUnit": "px",
+              "family": null,
+              "weight": null,
+              "style": null,
+              "lineHeight": "1"
+            },
+            "color": null
+          },
+          "enableDataExport": false
+        },
+        "row": 0,
+        "col": 0,
+        "id": "33333333-4941-4000-8000-000000000017"
+      },
+      "33333333-4941-4000-8000-000000000018": {
+        "typeFullFqn": "system.label_value_card",
+        "type": "latest",
+        "sizeX": 4.5,
+        "sizeY": 1,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": "",
+              "entityAliasId": "11111111-4941-4000-8000-000000000003",
+              "dataKeys": [
+                {
+                  "name": "watering_schedule",
+                  "type": "attribute",
+                  "label": "Lịch tưới",
+                  "color": "#2e7d32",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                },
+                {
+                  "name": "watering_schedule_enabled",
+                  "type": "attribute",
+                  "label": "Lịch bật",
+                  "color": "#546e7a",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                },
+                {
+                  "name": "watering_slots",
+                  "type": "attribute",
+                  "label": "Giờ tưới",
+                  "color": "#546e7a",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                },
+                {
+                  "name": "watering_schedule_days",
+                  "type": "attribute",
+                  "label": "Ngày (1=T2, 7=CN)",
+                  "color": "#546e7a",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                }
+              ],
+              "alarmFilterConfig": {
+                "statusList": [
+                  "ACTIVE"
+                ]
+              }
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "autoScale": true,
+            "showLabel": true,
+            "label": "Lịch Tưới Cây",
+            "labelFont": {
+              "family": "Roboto",
+              "size": 13,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "24px"
+            },
+            "labelColor": {
+              "type": "constant",
+              "color": "rgba(0, 0, 0, 0.87)",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "showIcon": true,
+            "iconSize": 20,
+            "iconSizeUnit": "px",
+            "icon": "event_repeat",
+            "iconColor": {
+              "type": "constant",
+              "color": "#2e7d32",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "valueFont": {
+              "family": "Roboto",
+              "size": 15,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "24px"
+            },
+            "valueColor": {
+              "type": "constant",
+              "color": "#2e7d32",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "background": {
+              "type": "color",
+              "color": "#fff",
+              "overlay": {
+                "enabled": false,
+                "color": "rgba(255,255,255,0.72)",
+                "blur": 3
+              }
+            },
+            "padding": "8px 12px"
+          },
+          "title": "Lịch tưới cây",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "units": "",
+          "decimals": 0,
+          "widgetStyle": {},
+          "actions": {
+            "widgetHeaderButton": [
+              {
+                "id": "a1111111-4941-4000-8000-000000000110",
+                "name": "Chỉnh lịch",
+                "icon": "edit",
+                "type": "customPretty",
+                "customHtml": "<form [formGroup]=\"scheduleForm\" (ngSubmit)=\"save()\" class=\"schedule-form\"><mat-toolbar color=\"primary\" class=\"flex flex-row\"><h2>Watering schedule</h2><span class=\"flex-1\"></span><button mat-icon-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\"><mat-icon class=\"material-icons\">close</mat-icon></button></mat-toolbar><div mat-dialog-content class=\"flex flex-col\"><mat-checkbox formControlName=\"enabled\">Bật lịch</mat-checkbox><mat-form-field appearance=\"outline\"><mat-label>Các mốc giờ (HH:MM, phân cách bằng dấu phẩy)</mat-label><input matInput type=\"text\" formControlName=\"slots\" /></mat-form-field><div class=\"days-grid\" formArrayName=\"days\"><label *ngFor=\"let day of weekdays; let i=index\"><mat-checkbox [formControlName]=\"i\">{{day}}</mat-checkbox></label></div><p class=\"schedule-help\">Ngày theo giờ Việt Nam; tưới và cho ăn theo lịch cần bật AUTO.</p><p class=\"config-error\" *ngIf=\"errorMessage\">{{errorMessage}}</p></div><div mat-dialog-actions class=\"flex flex-row items-center justify-end\"><button mat-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\">Hủy</button><button mat-raised-button color=\"primary\" type=\"submit\" [disabled]=\"isSubmitting\">{{isSubmitting ? \"Đang lưu...\" : \"Lưu lịch\"}}</button></div></form>",
+                "customCss": ".schedule-form{min-width:320px!important;max-width:90vw}.config-error{color:#b91c1c}.slot-row{display:flex;gap:10px}.slot-row mat-form-field{flex:1}.days-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.schedule-help{color:#64748b;font-size:12px}",
+                "customFunction": "let $injector=widgetContext.$scope.$injector;let customDialog=$injector.get(widgetContext.servicesMap.get('customDialog'));let deviceService=$injector.get(widgetContext.servicesMap.get('deviceService'));function read(key,fallback){const list=widgetContext.$scope.data||[];const item=list.find(function(x){return x.dataKey&&x.dataKey.name===key;});const rows=item&&Array.isArray(item.data)?item.data:[];return rows.length?rows[rows.length-1][1]:fallback;}function parseDays(value){const parsed=String(value||'1,2,3,4,5,6,7').split(',').map(Number).filter(function(x){return Number.isInteger(x)&&x>=1&&x<=7;});return parsed.length?parsed:[1,2,3,4,5,6,7];}const initial={enabled:Boolean(read('watering_schedule_enabled',true)),slots:String(read('watering_slots','07:00,17:30')),days:parseDays(read('watering_schedule_days','1,2,3,4,5,6,7'))};customDialog.customDialog(htmlTemplate,Controller).subscribe();function Controller(instance){const vm=instance;vm.weekdays=['T2','T3','T4','T5','T6','T7','CN'];vm.errorMessage='';vm.isSubmitting=false;const controls={enabled:[initial.enabled],days:vm.fb.array(vm.weekdays.map(function(_,i){return vm.fb.control(initial.days.includes(i+1));}))};controls.slots=[initial.slots];vm.scheduleForm=vm.fb.group(controls);vm.cancel=function(){if(!vm.isSubmitting)vm.dialogRef.close(null);};vm.save=function(){if(vm.isSubmitting||!entityId||!entityId.id){vm.errorMessage='Không tìm thấy thiết bị đích.';return;}const form=vm.scheduleForm.value;const selectedDays=(form.days||[]).map(function(value,index){return value?index+1:null;}).filter(function(day){return day!==null;});if(form.enabled&&!selectedDays.length){vm.errorMessage='Chọn ít nhất một ngày hoặc tắt lịch.';return;}let config;const slots=String(form.slots||'').split(',').map(function(x){return x.trim();});if(!slots.length||slots.some(function(x){return !/^(?:[01]\\d|2[0-3]):[0-5]\\d$/.test(x);})||new Set(slots).size!==slots.length){vm.errorMessage='Các mốc giờ phải đúng HH:MM và không trùng.';return;}config={slots:slots,days:selectedDays};vm.isSubmitting=true;vm.errorMessage='';deviceService.sendTwoWayRpcCommand(entityId.id,{method:\"setWateringSchedule\",params:{enabled:Boolean(form.enabled),config:config}}).subscribe(function(response){vm.isSubmitting=false;const body=response&&response.result!==undefined?response.result:response;const result=typeof body==='string'?body:body&&body.result;if(result&&result!=='ACK'){vm.errorMessage=(body&&body.reason)||'Gateway từ chối cập nhật lịch.';widgetContext.detectChanges();return;}vm.dialogRef.close(null);widgetContext.showSuccessToast('Đã lưu lịch và dùng chung với WebServer.',3500,'top');},function(error){vm.isSubmitting=false;vm.errorMessage=(error&&(error.error&&error.error.message||error.message))||'Không cập nhật được lịch.';widgetContext.detectChanges();});};}",
+                "customResources": []
+              }
+            ]
+          },
+          "configMode": "basic",
+          "margin": "0px",
+          "borderRadius": "16px",
+          "widgetCss": "",
+          "pageSize": 1024,
+          "noDataDisplayMessage": "",
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "titleFont": {
+            "size": 12,
+            "sizeUnit": "px",
+            "family": null,
+            "weight": null,
+            "style": null,
+            "lineHeight": "1.6"
+          },
+          "titleIcon": "",
+          "iconColor": "rgba(0, 0, 0, 0.87)",
+          "iconSize": "14px",
+          "timewindowStyle": {
+            "showIcon": true,
+            "iconSize": "14px",
+            "icon": "query_builder",
+            "iconPosition": "left",
+            "font": {
+              "size": 12,
+              "sizeUnit": "px",
+              "family": null,
+              "weight": null,
+              "style": null,
+              "lineHeight": "1"
+            },
+            "color": null
+          },
+          "enableDataExport": false
+        },
+        "row": 0,
+        "col": 0,
+        "id": "33333333-4941-4000-8000-000000000018"
+      },
+      "33333333-4941-4000-8000-000000000019": {
+        "typeFullFqn": "system.label_value_card",
+        "type": "latest",
+        "sizeX": 4.5,
+        "sizeY": 1,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": "",
+              "entityAliasId": "11111111-4941-4000-8000-000000000004",
+              "dataKeys": [
+                {
+                  "name": "feed_schedule",
+                  "type": "attribute",
+                  "label": "Lịch cho cá ăn",
+                  "color": "#1e88e5",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                },
+                {
+                  "name": "feed_schedule_enabled",
+                  "type": "attribute",
+                  "label": "Lịch bật",
+                  "color": "#546e7a",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                },
+                {
+                  "name": "feed_slots",
+                  "type": "attribute",
+                  "label": "Giờ cho cá ăn",
+                  "color": "#546e7a",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                },
+                {
+                  "name": "feed_schedule_days",
+                  "type": "attribute",
+                  "label": "Ngày (1=T2, 7=CN)",
+                  "color": "#546e7a",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                },
+                {
+                  "name": "feed_min_interval_min",
+                  "type": "attribute",
+                  "label": "Khoảng nghỉ tối thiểu (phút)",
+                  "color": "#546e7a",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                }
+              ],
+              "alarmFilterConfig": {
+                "statusList": [
+                  "ACTIVE"
+                ]
+              }
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "autoScale": true,
+            "showLabel": true,
+            "label": "Lịch Cho Cá Ăn",
+            "labelFont": {
+              "family": "Roboto",
+              "size": 13,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "24px"
+            },
+            "labelColor": {
+              "type": "constant",
+              "color": "rgba(0, 0, 0, 0.87)",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "showIcon": true,
+            "iconSize": 20,
+            "iconSizeUnit": "px",
+            "icon": "alarm",
+            "iconColor": {
+              "type": "constant",
+              "color": "#1e88e5",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "valueFont": {
+              "family": "Roboto",
+              "size": 15,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "24px"
+            },
+            "valueColor": {
+              "type": "constant",
+              "color": "#1e88e5",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "background": {
+              "type": "color",
+              "color": "#fff",
+              "overlay": {
+                "enabled": false,
+                "color": "rgba(255,255,255,0.72)",
+                "blur": 3
+              }
+            },
+            "padding": "8px 12px"
+          },
+          "title": "Lịch cho cá ăn",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "units": "",
+          "decimals": 0,
+          "widgetStyle": {},
+          "actions": {
+            "widgetHeaderButton": [
+              {
+                "id": "a1111111-4941-4000-8000-000000000106",
+                "name": "Cho cá AUTO",
+                "icon": "autorenew",
+                "type": "customPretty",
+                "customHtml": "<form (ngSubmit)=\"send()\" class=\"rpc-confirm-form\"><mat-toolbar color=\"primary\" class=\"flex flex-row\"><h2>Feeder AUTO</h2><span class=\"flex-1\"></span><button mat-icon-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\"><mat-icon class=\"material-icons\">close</mat-icon></button></mat-toolbar><div mat-dialog-content class=\"flex flex-col\"><p>Bật lịch cho cá ăn tự động.</p><p class=\"config-error\" *ngIf=\"errorMessage\">{{errorMessage}}</p></div><div mat-dialog-actions class=\"flex flex-row items-center justify-end\"><button mat-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\">Hủy</button><button mat-raised-button color=\"primary\" type=\"submit\" [disabled]=\"isSubmitting\">{{isSubmitting ? \"Đang gửi...\" : \"Xác nhận\"}}</button></div></form>",
+                "customCss": ".rpc-confirm-form{min-width:300px!important;max-width:90vw}.config-error{color:#b91c1c}",
+                "customFunction": "let $injector=widgetContext.$scope.$injector;let customDialog=$injector.get(widgetContext.servicesMap.get('customDialog'));let deviceService=$injector.get(widgetContext.servicesMap.get('deviceService'));customDialog.customDialog(htmlTemplate,Controller).subscribe();function Controller(instance){const vm=instance;vm.errorMessage='';vm.isSubmitting=false;vm.cancel=function(){if(!vm.isSubmitting)vm.dialogRef.close(null);};vm.send=function(){if(vm.isSubmitting)return;if(!entityId||!entityId.id){vm.errorMessage='Không tìm thấy thiết bị đích.';return;}vm.isSubmitting=true;deviceService.sendTwoWayRpcCommand(entityId.id,{method:\"setFeedMode\",params:{\"mode\":\"AUTO\"}}).subscribe(function(response){vm.isSubmitting=false;const body=response&&response.result!==undefined?response.result:response;const result=typeof body==='string'?body:body&&body.result;if(result&&result!=='ACK'){vm.errorMessage=(body&&body.reason)||'Gateway từ chối lệnh.';widgetContext.detectChanges();return;}vm.dialogRef.close(null);widgetContext.showSuccessToast('Gateway đã nhận lệnh; trạng thái sẽ cập nhật sau phản hồi của thiết bị.',3500,'top');},function(error){vm.isSubmitting=false;vm.errorMessage=(error&&(error.error&&error.error.message||error.message))||'Không gửi được lệnh.';widgetContext.detectChanges();});};}",
+                "customResources": []
+              },
+              {
+                "id": "a1111111-4941-4000-8000-000000000107",
+                "name": "Cho cá MANUAL",
+                "icon": "touch_app",
+                "type": "customPretty",
+                "customHtml": "<form (ngSubmit)=\"send()\" class=\"rpc-confirm-form\"><mat-toolbar color=\"primary\" class=\"flex flex-row\"><h2>Feeder MANUAL</h2><span class=\"flex-1\"></span><button mat-icon-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\"><mat-icon class=\"material-icons\">close</mat-icon></button></mat-toolbar><div mat-dialog-content class=\"flex flex-col\"><p>Tạm dừng lịch cho cá ăn.</p><p class=\"config-error\" *ngIf=\"errorMessage\">{{errorMessage}}</p></div><div mat-dialog-actions class=\"flex flex-row items-center justify-end\"><button mat-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\">Hủy</button><button mat-raised-button color=\"primary\" type=\"submit\" [disabled]=\"isSubmitting\">{{isSubmitting ? \"Đang gửi...\" : \"Xác nhận\"}}</button></div></form>",
+                "customCss": ".rpc-confirm-form{min-width:300px!important;max-width:90vw}.config-error{color:#b91c1c}",
+                "customFunction": "let $injector=widgetContext.$scope.$injector;let customDialog=$injector.get(widgetContext.servicesMap.get('customDialog'));let deviceService=$injector.get(widgetContext.servicesMap.get('deviceService'));customDialog.customDialog(htmlTemplate,Controller).subscribe();function Controller(instance){const vm=instance;vm.errorMessage='';vm.isSubmitting=false;vm.cancel=function(){if(!vm.isSubmitting)vm.dialogRef.close(null);};vm.send=function(){if(vm.isSubmitting)return;if(!entityId||!entityId.id){vm.errorMessage='Không tìm thấy thiết bị đích.';return;}vm.isSubmitting=true;deviceService.sendTwoWayRpcCommand(entityId.id,{method:\"setFeedMode\",params:{\"mode\":\"MANUAL\"}}).subscribe(function(response){vm.isSubmitting=false;const body=response&&response.result!==undefined?response.result:response;const result=typeof body==='string'?body:body&&body.result;if(result&&result!=='ACK'){vm.errorMessage=(body&&body.reason)||'Gateway từ chối lệnh.';widgetContext.detectChanges();return;}vm.dialogRef.close(null);widgetContext.showSuccessToast('Gateway đã nhận lệnh; trạng thái sẽ cập nhật sau phản hồi của thiết bị.',3500,'top');},function(error){vm.isSubmitting=false;vm.errorMessage=(error&&(error.error&&error.error.message||error.message))||'Không gửi được lệnh.';widgetContext.detectChanges();});};}",
+                "customResources": []
+              },
+              {
+                "id": "a1111111-4941-4000-8000-000000000108",
+                "name": "Cho cá ăn ngay",
+                "icon": "restaurant",
+                "type": "customPretty",
+                "customHtml": "<form (ngSubmit)=\"send()\" class=\"rpc-confirm-form\"><mat-toolbar color=\"primary\" class=\"flex flex-row\"><h2>Feed now</h2><span class=\"flex-1\"></span><button mat-icon-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\"><mat-icon class=\"material-icons\">close</mat-icon></button></mat-toolbar><div mat-dialog-content class=\"flex flex-col\"><p>Yêu cầu thả một phần thức ăn.</p><p class=\"config-error\" *ngIf=\"errorMessage\">{{errorMessage}}</p></div><div mat-dialog-actions class=\"flex flex-row items-center justify-end\"><button mat-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\">Hủy</button><button mat-raised-button color=\"primary\" type=\"submit\" [disabled]=\"isSubmitting\">{{isSubmitting ? \"Đang gửi...\" : \"Xác nhận\"}}</button></div></form>",
+                "customCss": ".rpc-confirm-form{min-width:300px!important;max-width:90vw}.config-error{color:#b91c1c}",
+                "customFunction": "let $injector=widgetContext.$scope.$injector;let customDialog=$injector.get(widgetContext.servicesMap.get('customDialog'));let deviceService=$injector.get(widgetContext.servicesMap.get('deviceService'));customDialog.customDialog(htmlTemplate,Controller).subscribe();function Controller(instance){const vm=instance;vm.errorMessage='';vm.isSubmitting=false;vm.cancel=function(){if(!vm.isSubmitting)vm.dialogRef.close(null);};vm.send=function(){if(vm.isSubmitting)return;if(!entityId||!entityId.id){vm.errorMessage='Không tìm thấy thiết bị đích.';return;}vm.isSubmitting=true;deviceService.sendTwoWayRpcCommand(entityId.id,{method:\"feedNow\",params:{\"portion\":1}}).subscribe(function(response){vm.isSubmitting=false;const body=response&&response.result!==undefined?response.result:response;const result=typeof body==='string'?body:body&&body.result;if(result&&result!=='ACK'){vm.errorMessage=(body&&body.reason)||'Gateway từ chối lệnh.';widgetContext.detectChanges();return;}vm.dialogRef.close(null);widgetContext.showSuccessToast('Gateway đã nhận lệnh; trạng thái sẽ cập nhật sau phản hồi của thiết bị.',3500,'top');},function(error){vm.isSubmitting=false;vm.errorMessage=(error&&(error.error&&error.error.message||error.message))||'Không gửi được lệnh.';widgetContext.detectChanges();});};}",
+                "customResources": []
+              },
+              {
+                "id": "a1111111-4941-4000-8000-000000000111",
+                "name": "Chỉnh lịch",
+                "icon": "edit",
+                "type": "customPretty",
+                "customHtml": "<form [formGroup]=\"scheduleForm\" (ngSubmit)=\"save()\" class=\"schedule-form\"><mat-toolbar color=\"primary\" class=\"flex flex-row\"><h2>Feeding schedule</h2><span class=\"flex-1\"></span><button mat-icon-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\"><mat-icon class=\"material-icons\">close</mat-icon></button></mat-toolbar><div mat-dialog-content class=\"flex flex-col\"><mat-checkbox formControlName=\"enabled\">Bật lịch</mat-checkbox><mat-form-field appearance=\"outline\"><mat-label>Các mốc giờ (HH:MM, phân cách bằng dấu phẩy)</mat-label><input matInput type=\"text\" formControlName=\"slots\" /></mat-form-field><mat-form-field appearance=\"outline\"><mat-label>Khoảng nghỉ tối thiểu (phút)</mat-label><input matInput type=\"number\" min=\"0\" max=\"1440\" step=\"1\" formControlName=\"minInterval\" /></mat-form-field><div class=\"days-grid\" formArrayName=\"days\"><label *ngFor=\"let day of weekdays; let i=index\"><mat-checkbox [formControlName]=\"i\">{{day}}</mat-checkbox></label></div><p class=\"schedule-help\">Ngày theo giờ Việt Nam; tưới và cho ăn theo lịch cần bật AUTO.</p><p class=\"config-error\" *ngIf=\"errorMessage\">{{errorMessage}}</p></div><div mat-dialog-actions class=\"flex flex-row items-center justify-end\"><button mat-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\">Hủy</button><button mat-raised-button color=\"primary\" type=\"submit\" [disabled]=\"isSubmitting\">{{isSubmitting ? \"Đang lưu...\" : \"Lưu lịch\"}}</button></div></form>",
+                "customCss": ".schedule-form{min-width:320px!important;max-width:90vw}.config-error{color:#b91c1c}.slot-row{display:flex;gap:10px}.slot-row mat-form-field{flex:1}.days-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.schedule-help{color:#64748b;font-size:12px}",
+                "customFunction": "let $injector=widgetContext.$scope.$injector;let customDialog=$injector.get(widgetContext.servicesMap.get('customDialog'));let deviceService=$injector.get(widgetContext.servicesMap.get('deviceService'));function read(key,fallback){const list=widgetContext.$scope.data||[];const item=list.find(function(x){return x.dataKey&&x.dataKey.name===key;});const rows=item&&Array.isArray(item.data)?item.data:[];return rows.length?rows[rows.length-1][1]:fallback;}function parseDays(value){const parsed=String(value||'1,2,3,4,5,6,7').split(',').map(Number).filter(function(x){return Number.isInteger(x)&&x>=1&&x<=7;});return parsed.length?parsed:[1,2,3,4,5,6,7];}const initial={enabled:Boolean(read('feed_schedule_enabled',true)),slots:String(read('feed_slots','08:00,18:00')),days:parseDays(read('feed_schedule_days','1,2,3,4,5,6,7')),minInterval:Number(read('feed_min_interval_min',60))};customDialog.customDialog(htmlTemplate,Controller).subscribe();function Controller(instance){const vm=instance;vm.weekdays=['T2','T3','T4','T5','T6','T7','CN'];vm.errorMessage='';vm.isSubmitting=false;const controls={enabled:[initial.enabled],days:vm.fb.array(vm.weekdays.map(function(_,i){return vm.fb.control(initial.days.includes(i+1));}))};controls.slots=[initial.slots];controls.minInterval=[initial.minInterval];vm.scheduleForm=vm.fb.group(controls);vm.cancel=function(){if(!vm.isSubmitting)vm.dialogRef.close(null);};vm.save=function(){if(vm.isSubmitting||!entityId||!entityId.id){vm.errorMessage='Không tìm thấy thiết bị đích.';return;}const form=vm.scheduleForm.value;const selectedDays=(form.days||[]).map(function(value,index){return value?index+1:null;}).filter(function(day){return day!==null;});if(form.enabled&&!selectedDays.length){vm.errorMessage='Chọn ít nhất một ngày hoặc tắt lịch.';return;}let config;const slots=String(form.slots||'').split(',').map(function(x){return x.trim();});if(!slots.length||slots.some(function(x){return !/^(?:[01]\\d|2[0-3]):[0-5]\\d$/.test(x);})||new Set(slots).size!==slots.length){vm.errorMessage='Các mốc giờ phải đúng HH:MM và không trùng.';return;}config={slots:slots,days:selectedDays};const min=Number(form.minInterval);if(!Number.isInteger(min)||min<0||min>1440){vm.errorMessage=\"Khoảng nghỉ phải từ 0 đến 1440 phút.\";return;}config.min_interval_min=min;vm.isSubmitting=true;vm.errorMessage='';deviceService.sendTwoWayRpcCommand(entityId.id,{method:\"setFeedSchedule\",params:{enabled:Boolean(form.enabled),config:config}}).subscribe(function(response){vm.isSubmitting=false;const body=response&&response.result!==undefined?response.result:response;const result=typeof body==='string'?body:body&&body.result;if(result&&result!=='ACK'){vm.errorMessage=(body&&body.reason)||'Gateway từ chối cập nhật lịch.';widgetContext.detectChanges();return;}vm.dialogRef.close(null);widgetContext.showSuccessToast('Đã lưu lịch và dùng chung với WebServer.',3500,'top');},function(error){vm.isSubmitting=false;vm.errorMessage=(error&&(error.error&&error.error.message||error.message))||'Không cập nhật được lịch.';widgetContext.detectChanges();});};}",
+                "customResources": []
+              }
+            ]
+          },
+          "configMode": "basic",
+          "margin": "0px",
+          "borderRadius": "16px",
+          "widgetCss": "",
+          "pageSize": 1024,
+          "noDataDisplayMessage": "",
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "titleFont": {
+            "size": 12,
+            "sizeUnit": "px",
+            "family": null,
+            "weight": null,
+            "style": null,
+            "lineHeight": "1.6"
+          },
+          "titleIcon": "",
+          "iconColor": "rgba(0, 0, 0, 0.87)",
+          "iconSize": "14px",
+          "timewindowStyle": {
+            "showIcon": true,
+            "iconSize": "14px",
+            "icon": "query_builder",
+            "iconPosition": "left",
+            "font": {
+              "size": 12,
+              "sizeUnit": "px",
+              "family": null,
+              "weight": null,
+              "style": null,
+              "lineHeight": "1"
+            },
+            "color": null
+          },
+          "enableDataExport": false
+        },
+        "row": 0,
+        "col": 0,
+        "id": "33333333-4941-4000-8000-000000000019"
+      },
+      "33333333-4941-4000-8000-000000000020": {
+        "typeFullFqn": "system.label_value_card",
+        "type": "latest",
+        "sizeX": 4.5,
+        "sizeY": 1,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": "",
+              "entityAliasId": "11111111-4941-4000-8000-000000000004",
+              "dataKeys": [
+                {
+                  "name": "last_feed_at",
+                  "type": "attribute",
+                  "label": "Lần cho ăn gần nhất",
+                  "color": "#1e88e5",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                }
+              ],
+              "alarmFilterConfig": {
+                "statusList": [
+                  "ACTIVE"
+                ]
+              }
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "autoScale": true,
+            "showLabel": true,
+            "label": "Cho Ăn Gần Nhất",
+            "labelFont": {
+              "family": "Roboto",
+              "size": 13,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "24px"
+            },
+            "labelColor": {
+              "type": "constant",
+              "color": "rgba(0, 0, 0, 0.87)",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "showIcon": true,
+            "iconSize": 20,
+            "iconSizeUnit": "px",
+            "icon": "history",
+            "iconColor": {
+              "type": "constant",
+              "color": "#1e88e5",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "valueFont": {
+              "family": "Roboto",
+              "size": 15,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "24px"
+            },
+            "valueColor": {
+              "type": "constant",
+              "color": "#1e88e5",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "background": {
+              "type": "color",
+              "color": "#fff",
+              "overlay": {
+                "enabled": false,
+                "color": "rgba(255,255,255,0.72)",
+                "blur": 3
+              }
+            },
+            "padding": "8px 12px"
+          },
+          "title": "Cho Ăn Gần Nhất",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "units": "",
+          "decimals": 0,
+          "widgetStyle": {},
+          "actions": {},
+          "configMode": "basic",
+          "margin": "0px",
+          "borderRadius": "16px",
+          "widgetCss": "",
+          "pageSize": 1024,
+          "noDataDisplayMessage": "",
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "titleFont": {
+            "size": 12,
+            "sizeUnit": "px",
+            "family": null,
+            "weight": null,
+            "style": null,
+            "lineHeight": "1.6"
+          },
+          "titleIcon": "",
+          "iconColor": "rgba(0, 0, 0, 0.87)",
+          "iconSize": "14px",
+          "timewindowStyle": {
+            "showIcon": true,
+            "iconSize": "14px",
+            "icon": "query_builder",
+            "iconPosition": "left",
+            "font": {
+              "size": 12,
+              "sizeUnit": "px",
+              "family": null,
+              "weight": null,
+              "style": null,
+              "lineHeight": "1"
+            },
+            "color": null
+          },
+          "enableDataExport": false
+        },
+        "row": 0,
+        "col": 0,
+        "id": "33333333-4941-4000-8000-000000000020"
+      },
+      "33333333-4941-4000-8000-000000000021": {
+        "typeFullFqn": "system.label_value_card",
+        "type": "latest",
+        "sizeX": 4.5,
+        "sizeY": 1,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": "",
+              "entityAliasId": "11111111-4941-4000-8000-000000000004",
+              "dataKeys": [
+                {
+                  "name": "next_feed_at",
+                  "type": "attribute",
+                  "label": "Lần cho ăn kế tiếp",
+                  "color": "#0288d1",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                }
+              ],
+              "alarmFilterConfig": {
+                "statusList": [
+                  "ACTIVE"
+                ]
+              }
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "autoScale": true,
+            "showLabel": true,
+            "label": "Cho Ăn Kế Tiếp",
+            "labelFont": {
+              "family": "Roboto",
+              "size": 13,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "24px"
+            },
+            "labelColor": {
+              "type": "constant",
+              "color": "rgba(0, 0, 0, 0.87)",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "showIcon": true,
+            "iconSize": 20,
+            "iconSizeUnit": "px",
+            "icon": "update",
+            "iconColor": {
+              "type": "constant",
+              "color": "#0288d1",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "valueFont": {
+              "family": "Roboto",
+              "size": 15,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "24px"
+            },
+            "valueColor": {
+              "type": "constant",
+              "color": "#0288d1",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "background": {
+              "type": "color",
+              "color": "#fff",
+              "overlay": {
+                "enabled": false,
+                "color": "rgba(255,255,255,0.72)",
+                "blur": 3
+              }
+            },
+            "padding": "8px 12px"
+          },
+          "title": "Cho Ăn Kế Tiếp",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "units": "",
+          "decimals": 0,
+          "widgetStyle": {},
+          "actions": {},
+          "configMode": "basic",
+          "margin": "0px",
+          "borderRadius": "16px",
+          "widgetCss": "",
+          "pageSize": 1024,
+          "noDataDisplayMessage": "",
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "titleFont": {
+            "size": 12,
+            "sizeUnit": "px",
+            "family": null,
+            "weight": null,
+            "style": null,
+            "lineHeight": "1.6"
+          },
+          "titleIcon": "",
+          "iconColor": "rgba(0, 0, 0, 0.87)",
+          "iconSize": "14px",
+          "timewindowStyle": {
+            "showIcon": true,
+            "iconSize": "14px",
+            "icon": "query_builder",
+            "iconPosition": "left",
+            "font": {
+              "size": 12,
+              "sizeUnit": "px",
+              "family": null,
+              "weight": null,
+              "style": null,
+              "lineHeight": "1"
+            },
+            "color": null
+          },
+          "enableDataExport": false
+        },
+        "row": 0,
+        "col": 0,
+        "id": "33333333-4941-4000-8000-000000000021"
+      },
+      "33333333-4941-4000-8000-000000000022": {
+        "typeFullFqn": "system.label_value_card",
+        "type": "latest",
+        "sizeX": 4.5,
+        "sizeY": 1,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "name": "",
+              "entityAliasId": "7b902a81-4941-20fb-0874-49ab0c4954ef",
+              "dataKeys": [
+                {
+                  "name": "last_command_result",
+                  "type": "attribute",
+                  "label": "Kết quả lệnh",
+                  "color": "#5e35b1",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                },
+                {
+                  "name": "last_command_id",
+                  "type": "attribute",
+                  "label": "Mã lệnh",
+                  "color": "#546e7a",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                },
+                {
+                  "name": "last_command_source",
+                  "type": "attribute",
+                  "label": "Nguồn lệnh",
+                  "color": "#546e7a",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                },
+                {
+                  "name": "last_command_action",
+                  "type": "attribute",
+                  "label": "Hành động",
+                  "color": "#546e7a",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                },
+                {
+                  "name": "last_command_reason",
+                  "type": "attribute",
+                  "label": "Phản hồi thiết bị",
+                  "color": "#546e7a",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                },
+                {
+                  "name": "last_event_time",
+                  "type": "attribute",
+                  "label": "Thời gian phản hồi",
+                  "color": "#546e7a",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "",
+                  "decimals": null
+                }
+              ],
+              "alarmFilterConfig": {
+                "statusList": [
+                  "ACTIVE"
+                ]
+              }
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "autoScale": true,
+            "showLabel": true,
+            "label": "Kết Quả Lệnh",
+            "labelFont": {
+              "family": "Roboto",
+              "size": 13,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "24px"
+            },
+            "labelColor": {
+              "type": "constant",
+              "color": "rgba(0, 0, 0, 0.87)",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "showIcon": true,
+            "iconSize": 20,
+            "iconSizeUnit": "px",
+            "icon": "check_circle",
+            "iconColor": {
+              "type": "constant",
+              "color": "#5e35b1",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "valueFont": {
+              "family": "Roboto",
+              "size": 15,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "24px"
+            },
+            "valueColor": {
+              "type": "constant",
+              "color": "#5e35b1",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "background": {
+              "type": "color",
+              "color": "#fff",
+              "overlay": {
+                "enabled": false,
+                "color": "rgba(255,255,255,0.72)",
+                "blur": 3
+              }
+            },
+            "padding": "8px 12px"
+          },
+          "title": "Kết quả lệnh gần nhất",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "units": "",
+          "decimals": 0,
+          "widgetStyle": {},
+          "actions": {},
+          "configMode": "basic",
+          "margin": "0px",
+          "borderRadius": "16px",
+          "widgetCss": "",
+          "pageSize": 1024,
+          "noDataDisplayMessage": "",
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "titleFont": {
+            "size": 12,
+            "sizeUnit": "px",
+            "family": null,
+            "weight": null,
+            "style": null,
+            "lineHeight": "1.6"
+          },
+          "titleIcon": "",
+          "iconColor": "rgba(0, 0, 0, 0.87)",
+          "iconSize": "14px",
+          "timewindowStyle": {
+            "showIcon": true,
+            "iconSize": "14px",
+            "icon": "query_builder",
+            "iconPosition": "left",
+            "font": {
+              "size": 12,
+              "sizeUnit": "px",
+              "family": null,
+              "weight": null,
+              "style": null,
+              "lineHeight": "1"
+            },
+            "color": null
+          },
+          "enableDataExport": false
+        },
+        "row": 0,
+        "col": 0,
+        "id": "33333333-4941-4000-8000-000000000022"
+      },
+      "33333333-4941-4000-8000-000000000023": {
+        "typeFullFqn": "system.label_value_card",
+        "type": "latest",
+        "sizeX": 4,
+        "sizeY": 2,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "11111111-4941-4000-8000-000000000003",
+              "dataKeys": [
+                {
+                  "name": "pump_duration_sec",
+                  "type": "attribute",
+                  "label": "Thời lượng tưới cây",
+                  "color": "#2e7d32",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "giây",
+                  "decimals": 0
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "autoScale": true,
+            "showLabel": true,
+            "label": "Thời lượng tưới cây",
+            "labelFont": {
+              "family": "Roboto",
+              "size": 13,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "24px"
+            },
+            "labelColor": {
+              "type": "constant",
+              "color": "rgba(0, 0, 0, 0.87)",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "showIcon": true,
+            "iconSize": 20,
+            "iconSizeUnit": "px",
+            "icon": "timer",
+            "iconColor": {
+              "type": "constant",
+              "color": "#2e7d32"
+            },
+            "valueFont": {
+              "family": "Roboto",
+              "size": 15,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "24px"
+            },
+            "valueColor": {
+              "type": "constant",
+              "color": "#2e7d32"
+            },
+            "background": {
+              "type": "color",
+              "color": "#fff",
+              "overlay": {
+                "enabled": false,
+                "color": "rgba(255,255,255,0.72)",
+                "blur": 3
+              }
+            },
+            "padding": "8px 12px"
+          },
+          "title": "Thời lượng bơm",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "units": "",
+          "decimals": 0,
+          "widgetStyle": {},
+          "actions": {
+            "widgetHeaderButton": [
+              {
+                "name": "Điều chỉnh",
+                "icon": "edit",
+                "type": "customPretty",
+                "customHtml": "<form [formGroup]=\"configForm\" (ngSubmit)=\"save()\" class=\"config-edit-form\">\n  <mat-toolbar color=\"primary\" class=\"flex flex-row\"><h2>Thời lượng tưới cây</h2><span class=\"flex-1\"></span><button mat-icon-button type=\"button\" (click)=\"cancel()\"><mat-icon class=\"material-icons\">close</mat-icon></button></mat-toolbar>\n  <div mat-dialog-content class=\"flex flex-col\"><p>Giá trị hiện tại: <strong>{{currentValue}} giây</strong></p>\n    <mat-form-field appearance=\"outline\"><mat-label>Thời gian (giây)</mat-label><input matInput type=\"number\" formControlName=\"value\" min=\"2\" max=\"15\" step=\"1\" required /></mat-form-field>\n    <p class=\"config-error\" *ngIf=\"errorMessage\">{{errorMessage}}</p>\n  </div>\n  <div mat-dialog-actions class=\"flex flex-row items-center justify-end\"><button mat-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\">Hủy</button><button mat-raised-button color=\"primary\" type=\"submit\" [disabled]=\"isSubmitting\">{{isSubmitting ? \"Đang lưu...\" : \"Lưu\"}}</button></div>\n</form>",
+                "customCss": ".config-edit-form,.schedule-edit-form { min-width: 360px !important; } .config-error { color:#b91c1c; } .slot-row { display:flex; align-items:center; gap:10px; } .slot-row mat-form-field { flex:1; } .schedule-enabled { display:flex; align-items:center; gap:8px; margin:12px 0; } .schedule-help { color:#64748b; font-size:12px; }",
+                "customFunction": "let $injector = widgetContext.$scope.$injector;\nlet customDialog = $injector.get(widgetContext.servicesMap.get('customDialog'));\nlet deviceService = $injector.get(widgetContext.servicesMap.get('deviceService'));\n\nfunction readLatest(key, fallback) {\n  const seriesList = widgetContext.$scope.data || [];\n  const series = seriesList.find(function(item) { return item.dataKey && item.dataKey.name === key; });\n  const points = series && Array.isArray(series.data) ? series.data : [];\n  return points.length ? points[points.length - 1][1] : fallback;\n}\n\nfunction getConfigRpcStatus(response) {\n  const body = response && response.result !== undefined ? response.result : response;\n  return { status: typeof body === 'string' ? body : body && body.result, detail: body };\n}\nconst settingKey = 'pump_duration_sec';\nconst minValue = 2; const maxValue = 15; const fallbackValue = 5;\nconst rawValue = Number(readLatest(settingKey, fallbackValue));\nconst currentValue = Number.isFinite(rawValue) ? rawValue : fallbackValue;\n\ncustomDialog.customDialog(htmlTemplate, ConfigDialogController).subscribe();\nfunction ConfigDialogController(instance) {\n  const vm = instance; vm.currentValue = currentValue;\n  vm.configForm = vm.fb.group({ value: [currentValue] }); vm.errorMessage = \"\"; vm.isSubmitting = false;\n  vm.cancel = function() { if (!vm.isSubmitting) vm.dialogRef.close(null); };\n  vm.save = function() {\n    const value = Number(vm.configForm.value.value);\n    if (!Number.isInteger(value) || value < minValue || value > maxValue) { vm.errorMessage = 'Nhập số nguyên từ ' + minValue + ' đến ' + maxValue + '.'; return; }\n    if (!entityId || !entityId.id || vm.isSubmitting) { vm.errorMessage = \"Không tìm thấy thiết bị hoặc yêu cầu đang gửi.\"; return; }\n    vm.isSubmitting = true; vm.errorMessage = \"\";\n    const params = {}; params[settingKey] = value;\n    deviceService.sendTwoWayRpcCommand(entityId.id, { method: 'updateConfig', params: params }).subscribe(\n      function(response) {\n        vm.isSubmitting = false; const result = getConfigRpcStatus(response);\n        if (result.status && result.status !== 'ACK') { vm.errorMessage = (result.detail && result.detail.reason) || 'Thiết bị từ chối cập nhật.'; widgetContext.detectChanges(); return; }\n        vm.dialogRef.close(null);\n        widgetContext.showSuccessToast('Đã gửi cập nhật cấu hình tới Gateway.', 3500, 'top');\n      },\n      function(error) { vm.isSubmitting = false; vm.errorMessage = (error && (error.error && error.error.message || error.message)) || \"Không cập nhật được cấu hình.\"; widgetContext.detectChanges(); }\n    );\n  };\n}",
+                "customResources": [],
+                "id": "ad12a5a2-68f4-4316-9725-000000000023"
+              }
+            ]
+          },
+          "configMode": "basic",
+          "margin": "0px",
+          "borderRadius": "16px",
+          "widgetCss": "",
+          "pageSize": 1024,
+          "noDataDisplayMessage": "",
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "titleFont": {
+            "size": 12,
+            "sizeUnit": "px",
+            "family": null,
+            "weight": null,
+            "style": null,
+            "lineHeight": "1.6"
+          },
+          "titleIcon": "",
+          "iconColor": "rgba(0, 0, 0, 0.87)",
+          "iconSize": "14px",
+          "timewindowStyle": {
+            "showIcon": true,
+            "iconSize": "14px",
+            "icon": "query_builder",
+            "iconPosition": "left",
+            "font": {
+              "size": 12,
+              "sizeUnit": "px",
+              "family": null,
+              "weight": null,
+              "style": null,
+              "lineHeight": "1"
+            },
+            "color": null
+          },
+          "enableDataExport": false
+        },
+        "row": 17,
+        "col": 0,
+        "id": "33333333-4941-4000-8000-000000000023"
+      },
+      "33333333-4941-4000-8000-000000000024": {
+        "typeFullFqn": "system.label_value_card",
+        "type": "latest",
+        "sizeX": 4,
+        "sizeY": 2,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "11111111-4941-4000-8000-000000000001",
+              "dataKeys": [
+                {
+                  "name": "auto_close_seconds",
+                  "type": "attribute",
+                  "label": "Tự đóng cửa sau",
+                  "color": "#3949ab",
+                  "settings": {},
+                  "aggregationType": null,
+                  "units": "giây",
+                  "decimals": 0
+                }
+              ]
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "autoScale": true,
+            "showLabel": true,
+            "label": "Tự đóng cửa sau",
+            "labelFont": {
+              "family": "Roboto",
+              "size": 13,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "24px"
+            },
+            "labelColor": {
+              "type": "constant",
+              "color": "rgba(0, 0, 0, 0.87)",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "showIcon": true,
+            "iconSize": 20,
+            "iconSizeUnit": "px",
+            "icon": "lock_clock",
+            "iconColor": {
+              "type": "constant",
+              "color": "#3949ab"
+            },
+            "valueFont": {
+              "family": "Roboto",
+              "size": 15,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "24px"
+            },
+            "valueColor": {
+              "type": "constant",
+              "color": "#3949ab"
+            },
+            "background": {
+              "type": "color",
+              "color": "#fff",
+              "overlay": {
+                "enabled": false,
+                "color": "rgba(255,255,255,0.72)",
+                "blur": 3
+              }
+            },
+            "padding": "8px 12px"
+          },
+          "title": "Thời gian tự đóng cửa",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "units": "",
+          "decimals": 0,
+          "widgetStyle": {},
+          "actions": {
+            "widgetHeaderButton": [
+              {
+                "name": "Điều chỉnh",
+                "icon": "edit",
+                "type": "customPretty",
+                "customHtml": "<form [formGroup]=\"configForm\" (ngSubmit)=\"save()\" class=\"config-edit-form\">\n  <mat-toolbar color=\"primary\" class=\"flex flex-row\"><h2>Thời gian tự đóng cửa</h2><span class=\"flex-1\"></span><button mat-icon-button type=\"button\" (click)=\"cancel()\"><mat-icon class=\"material-icons\">close</mat-icon></button></mat-toolbar>\n  <div mat-dialog-content class=\"flex flex-col\"><p>Giá trị hiện tại: <strong>{{currentValue}} giây</strong></p>\n    <mat-form-field appearance=\"outline\"><mat-label>Thời gian (giây)</mat-label><input matInput type=\"number\" formControlName=\"value\" min=\"2\" max=\"20\" step=\"1\" required /></mat-form-field>\n    <p class=\"config-error\" *ngIf=\"errorMessage\">{{errorMessage}}</p>\n  </div>\n  <div mat-dialog-actions class=\"flex flex-row items-center justify-end\"><button mat-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\">Hủy</button><button mat-raised-button color=\"primary\" type=\"submit\" [disabled]=\"isSubmitting\">{{isSubmitting ? \"Đang lưu...\" : \"Lưu\"}}</button></div>\n</form>",
+                "customCss": ".config-edit-form,.schedule-edit-form { min-width: 360px !important; } .config-error { color:#b91c1c; } .slot-row { display:flex; align-items:center; gap:10px; } .slot-row mat-form-field { flex:1; } .schedule-enabled { display:flex; align-items:center; gap:8px; margin:12px 0; } .schedule-help { color:#64748b; font-size:12px; }",
+                "customFunction": "let $injector = widgetContext.$scope.$injector;\nlet customDialog = $injector.get(widgetContext.servicesMap.get('customDialog'));\nlet deviceService = $injector.get(widgetContext.servicesMap.get('deviceService'));\n\nfunction readLatest(key, fallback) {\n  const seriesList = widgetContext.$scope.data || [];\n  const series = seriesList.find(function(item) { return item.dataKey && item.dataKey.name === key; });\n  const points = series && Array.isArray(series.data) ? series.data : [];\n  return points.length ? points[points.length - 1][1] : fallback;\n}\n\nfunction getConfigRpcStatus(response) {\n  const body = response && response.result !== undefined ? response.result : response;\n  return { status: typeof body === 'string' ? body : body && body.result, detail: body };\n}\nconst settingKey = 'auto_close_seconds';\nconst minValue = 2; const maxValue = 20; const fallbackValue = 5;\nconst rawValue = Number(readLatest(settingKey, fallbackValue));\nconst currentValue = Number.isFinite(rawValue) ? rawValue : fallbackValue;\n\ncustomDialog.customDialog(htmlTemplate, ConfigDialogController).subscribe();\nfunction ConfigDialogController(instance) {\n  const vm = instance; vm.currentValue = currentValue;\n  vm.configForm = vm.fb.group({ value: [currentValue] }); vm.errorMessage = \"\"; vm.isSubmitting = false;\n  vm.cancel = function() { if (!vm.isSubmitting) vm.dialogRef.close(null); };\n  vm.save = function() {\n    const value = Number(vm.configForm.value.value);\n    if (!Number.isInteger(value) || value < minValue || value > maxValue) { vm.errorMessage = 'Nhập số nguyên từ ' + minValue + ' đến ' + maxValue + '.'; return; }\n    if (!entityId || !entityId.id || vm.isSubmitting) { vm.errorMessage = \"Không tìm thấy thiết bị hoặc yêu cầu đang gửi.\"; return; }\n    vm.isSubmitting = true; vm.errorMessage = \"\";\n    const params = {}; params[settingKey] = value;\n    deviceService.sendTwoWayRpcCommand(entityId.id, { method: 'updateConfig', params: params }).subscribe(\n      function(response) {\n        vm.isSubmitting = false; const result = getConfigRpcStatus(response);\n        if (result.status && result.status !== 'ACK') { vm.errorMessage = (result.detail && result.detail.reason) || 'Thiết bị từ chối cập nhật.'; widgetContext.detectChanges(); return; }\n        vm.dialogRef.close(null);\n        widgetContext.showSuccessToast('Đã gửi cập nhật cấu hình tới Gateway.', 3500, 'top');\n      },\n      function(error) { vm.isSubmitting = false; vm.errorMessage = (error && (error.error && error.error.message || error.message)) || \"Không cập nhật được cấu hình.\"; widgetContext.detectChanges(); }\n    );\n  };\n}",
+                "customResources": [],
+                "id": "ad12a5a2-68f4-4316-9725-000000000024"
+              }
+            ]
+          },
+          "configMode": "basic",
+          "margin": "0px",
+          "borderRadius": "16px",
+          "widgetCss": "",
+          "pageSize": 1024,
+          "noDataDisplayMessage": "",
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "titleFont": {
+            "size": 12,
+            "sizeUnit": "px",
+            "family": null,
+            "weight": null,
+            "style": null,
+            "lineHeight": "1.6"
+          },
+          "titleIcon": "",
+          "iconColor": "rgba(0, 0, 0, 0.87)",
+          "iconSize": "14px",
+          "timewindowStyle": {
+            "showIcon": true,
+            "iconSize": "14px",
+            "icon": "query_builder",
+            "iconPosition": "left",
+            "font": {
+              "size": 12,
+              "sizeUnit": "px",
+              "family": null,
+              "weight": null,
+              "style": null,
+              "lineHeight": "1"
+            },
+            "color": null
+          },
+          "enableDataExport": false
+        },
+        "row": 17,
+        "col": 4,
+        "id": "33333333-4941-4000-8000-000000000024"
+      },
+      "7aa0d0db-c77d-88fc-477f-dd4ac0b1d125": {
+        "typeFullFqn": "system.label_value_card",
+        "type": "latest",
+        "sizeX": 4,
+        "sizeY": 2,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "11111111-4941-4000-8000-000000000003",
+              "dataKeys": [
+                {
+                  "name": "soil_threshold",
+                  "type": "timeseries",
+                  "label": "soil_threshold",
+                  "color": "#2196f3",
+                  "settings": {}
+                }
+              ],
+              "alarmFilterConfig": {
+                "statusList": [
+                  "ACTIVE"
+                ]
+              }
+            }
+          ],
+          "showTitle": false,
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "0px",
+          "settings": {
+            "autoScale": true,
+            "showLabel": true,
+            "label": "Ngưỡng đất khô",
+            "labelFont": {
+              "family": "Roboto",
+              "size": 13,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "24px"
+            },
+            "labelColor": {
+              "type": "constant",
+              "color": "rgba(0, 0, 0, 0.87)",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "showIcon": true,
+            "iconSize": 20,
+            "iconSizeUnit": "px",
+            "icon": "data_thresholding",
+            "iconColor": {
+              "type": "constant",
+              "color": "#2e7d32"
+            },
+            "valueFont": {
+              "family": "Roboto",
+              "size": 15,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "24px"
+            },
+            "valueColor": {
+              "type": "constant",
+              "color": "#2e7d32"
+            },
+            "background": {
+              "type": "color",
+              "color": "#fff",
+              "overlay": {
+                "enabled": false,
+                "color": "rgba(255,255,255,0.72)",
+                "blur": 3
+              }
+            },
+            "padding": "8px 12px"
+          },
+          "title": "Thời lượng bơm",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "units": "%",
+          "decimals": 0,
+          "widgetStyle": {},
+          "actions": {
+            "widgetHeaderButton": [
+              {
+                "name": "Điều chỉnh",
+                "icon": "edit",
+                "type": "customPretty",
+                "customHtml": "<form [formGroup]=\"configForm\" (ngSubmit)=\"save()\" class=\"config-edit-form\">\n  <mat-toolbar color=\"primary\" class=\"flex flex-row\"><h2>Thời lượng tưới cây</h2><span class=\"flex-1\"></span><button mat-icon-button type=\"button\" (click)=\"cancel()\"><mat-icon class=\"material-icons\">close</mat-icon></button></mat-toolbar>\n  <div mat-dialog-content class=\"flex flex-col\"><p>Giá trị hiện tại: <strong>{{currentValue}} giây</strong></p>\n    <mat-form-field appearance=\"outline\"><mat-label>Thời gian (giây)</mat-label><input matInput type=\"number\" formControlName=\"value\" min=\"2\" max=\"15\" step=\"1\" required /></mat-form-field>\n    <p class=\"config-error\" *ngIf=\"errorMessage\">{{errorMessage}}</p>\n  </div>\n  <div mat-dialog-actions class=\"flex flex-row items-center justify-end\"><button mat-button type=\"button\" (click)=\"cancel()\" [disabled]=\"isSubmitting\">Hủy</button><button mat-raised-button color=\"primary\" type=\"submit\" [disabled]=\"isSubmitting\">{{isSubmitting ? \"Đang lưu...\" : \"Lưu\"}}</button></div>\n</form>",
+                "customCss": ".config-edit-form,.schedule-edit-form { min-width: 360px !important; } .config-error { color:#b91c1c; } .slot-row { display:flex; align-items:center; gap:10px; } .slot-row mat-form-field { flex:1; } .schedule-enabled { display:flex; align-items:center; gap:8px; margin:12px 0; } .schedule-help { color:#64748b; font-size:12px; }",
+                "customFunction": "let $injector = widgetContext.$scope.$injector;\nlet customDialog = $injector.get(widgetContext.servicesMap.get('customDialog'));\nlet deviceService = $injector.get(widgetContext.servicesMap.get('deviceService'));\n\nfunction readLatest(key, fallback) {\n  const seriesList = widgetContext.$scope.data || [];\n  const series = seriesList.find(function(item) { return item.dataKey && item.dataKey.name === key; });\n  const points = series && Array.isArray(series.data) ? series.data : [];\n  return points.length ? points[points.length - 1][1] : fallback;\n}\n\nfunction getConfigRpcStatus(response) {\n  const body = response && response.result !== undefined ? response.result : response;\n  return { status: typeof body === 'string' ? body : body && body.result, detail: body };\n}\nconst settingKey = 'pump_duration_sec';\nconst minValue = 2; const maxValue = 15; const fallbackValue = 5;\nconst rawValue = Number(readLatest(settingKey, fallbackValue));\nconst currentValue = Number.isFinite(rawValue) ? rawValue : fallbackValue;\n\ncustomDialog.customDialog(htmlTemplate, ConfigDialogController).subscribe();\nfunction ConfigDialogController(instance) {\n  const vm = instance; vm.currentValue = currentValue;\n  vm.configForm = vm.fb.group({ value: [currentValue] }); vm.errorMessage = \"\"; vm.isSubmitting = false;\n  vm.cancel = function() { if (!vm.isSubmitting) vm.dialogRef.close(null); };\n  vm.save = function() {\n    const value = Number(vm.configForm.value.value);\n    if (!Number.isInteger(value) || value < minValue || value > maxValue) { vm.errorMessage = 'Nhập số nguyên từ ' + minValue + ' đến ' + maxValue + '.'; return; }\n    if (!entityId || !entityId.id || vm.isSubmitting) { vm.errorMessage = \"Không tìm thấy thiết bị hoặc yêu cầu đang gửi.\"; return; }\n    vm.isSubmitting = true; vm.errorMessage = \"\";\n    const params = {}; params[settingKey] = value;\n    deviceService.sendTwoWayRpcCommand(entityId.id, { method: 'updateConfig', params: params }).subscribe(\n      function(response) {\n        vm.isSubmitting = false; const result = getConfigRpcStatus(response);\n        if (result.status && result.status !== 'ACK') { vm.errorMessage = (result.detail && result.detail.reason) || 'Thiết bị từ chối cập nhật.'; widgetContext.detectChanges(); return; }\n        vm.dialogRef.close(null);\n        widgetContext.showSuccessToast('Đã gửi cập nhật cấu hình tới Gateway.', 3500, 'top');\n      },\n      function(error) { vm.isSubmitting = false; vm.errorMessage = (error && (error.error && error.error.message || error.message)) || \"Không cập nhật được cấu hình.\"; widgetContext.detectChanges(); }\n    );\n  };\n}",
+                "customResources": [],
+                "id": "ad12a5a2-68f4-4316-9725-000000000023"
+              }
+            ]
+          },
+          "configMode": "basic",
+          "margin": "0px",
+          "borderRadius": "16px",
+          "widgetCss": "",
+          "pageSize": 1024,
+          "noDataDisplayMessage": "",
+          "showTitleIcon": false,
+          "titleTooltip": "",
+          "titleFont": {
+            "size": 12,
+            "sizeUnit": "px",
+            "family": null,
+            "weight": null,
+            "style": null,
+            "lineHeight": "1.6"
+          },
+          "titleIcon": "",
+          "iconColor": "rgba(0, 0, 0, 0.87)",
+          "iconSize": "14px",
+          "timewindowStyle": {
+            "showIcon": true,
+            "iconSize": "14px",
+            "icon": "query_builder",
+            "iconPosition": "left",
+            "font": {
+              "size": 12,
+              "sizeUnit": "px",
+              "family": null,
+              "weight": null,
+              "style": null,
+              "lineHeight": "1"
+            },
+            "color": null
+          },
+          "enableDataExport": false
+        },
+        "row": 17,
+        "col": 0,
+        "id": "7aa0d0db-c77d-88fc-477f-dd4ac0b1d125"
+      }
+    },
+    "states": {
+      "default": {
+        "name": "Smart Living IoT",
+        "root": true,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "33333333-4941-4000-8000-000000000001": {
+                "sizeX": 10,
+                "sizeY": 6,
+                "row": 0,
+                "col": 0
+              },
+              "33333333-4941-4000-8000-000000000016": {
+                "sizeX": 9,
+                "sizeY": 6,
+                "row": 0,
+                "col": 10
+              },
+              "33333333-4941-4000-8000-000000000013": {
+                "sizeX": 5,
+                "sizeY": 6,
+                "row": 0,
+                "col": 19
+              },
+              "33333333-4941-4000-8000-000000000006": {
+                "sizeX": 5,
+                "sizeY": 4,
+                "row": 6,
+                "col": 0
+              },
+              "33333333-4941-4000-8000-000000000007": {
+                "sizeX": 5,
+                "sizeY": 4,
+                "row": 6,
+                "col": 5
+              },
+              "33333333-4941-4000-8000-000000000008": {
+                "sizeX": 7,
+                "sizeY": 4,
+                "row": 6,
+                "col": 10
+              },
+              "33333333-4941-4000-8000-000000000009": {
+                "sizeX": 7,
+                "sizeY": 4,
+                "row": 6,
+                "col": 17
+              },
+              "33333333-4941-4000-8000-000000000010": {
+                "sizeX": 4,
+                "sizeY": 5,
+                "row": 10,
+                "col": 0
+              },
+              "33333333-4941-4000-8000-000000000011": {
+                "sizeX": 5,
+                "sizeY": 5,
+                "row": 10,
+                "col": 4
+              },
+              "33333333-4941-4000-8000-000000000012": {
+                "sizeX": 5,
+                "sizeY": 5,
+                "row": 10,
+                "col": 9
+              },
+              "33333333-4941-4000-8000-000000000014": {
+                "sizeX": 10,
+                "sizeY": 7,
+                "row": 10,
+                "col": 14
+              },
+              "33333333-4941-4000-8000-000000000017": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 17,
+                "col": 8
+              },
+              "33333333-4941-4000-8000-000000000018": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 15,
+                "col": 4
+              },
+              "33333333-4941-4000-8000-000000000019": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 17,
+                "col": 12
+              },
+              "33333333-4941-4000-8000-000000000020": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 17,
+                "col": 16
+              },
+              "33333333-4941-4000-8000-000000000021": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 17,
+                "col": 20
+              },
+              "33333333-4941-4000-8000-000000000022": {
+                "sizeX": 6,
+                "sizeY": 2,
+                "row": 15,
+                "col": 8
+              },
+              "33333333-4941-4000-8000-000000000023": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 17,
+                "col": 0
+              },
+              "33333333-4941-4000-8000-000000000024": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 17,
+                "col": 4
+              },
+              "7aa0d0db-c77d-88fc-477f-dd4ac0b1d125": {
+                "sizeX": 4,
+                "sizeY": 2,
+                "row": 15,
+                "col": 0
+              }
+            },
+            "gridSettings": {
+              "backgroundColor": "#eef1f6",
+              "columns": 24,
+              "margin": 8,
+              "outerMargin": true,
+              "backgroundSizeMode": "100%",
+              "autoFillHeight": false,
+              "mobileAutoFillHeight": false,
+              "mobileRowHeight": 70,
+              "layoutType": "default",
+              "minColumns": 24,
+              "viewFormat": "grid",
+              "rowHeight": 70
+            }
+          }
+        }
+      }
+    },
+    "entityAliases": {
+      "7b902a81-4941-20fb-0874-49ab0c4954ef": {
+        "id": "7b902a81-4941-20fb-0874-49ab0c4954ef",
+        "alias": "gateway_n16r8",
+        "filter": {
+          "type": "entityName",
+          "resolveMultiple": false,
+          "entityType": "DEVICE",
+          "entityNameFilter": "SmartLiving_Gateway_N16R8"
+        }
+      },
+      "11111111-4941-4000-8000-000000000001": {
+        "id": "11111111-4941-4000-8000-000000000001",
+        "alias": "child_door_security",
+        "filter": {
+          "type": "entityName",
+          "resolveMultiple": false,
+          "entityType": "DEVICE",
+          "entityNameFilter": "SmartLiving_Door_Security"
+        }
+      },
+      "11111111-4941-4000-8000-000000000002": {
+        "id": "11111111-4941-4000-8000-000000000002",
+        "alias": "child_lighting",
+        "filter": {
+          "type": "entityName",
+          "resolveMultiple": false,
+          "entityType": "DEVICE",
+          "entityNameFilter": "SmartLiving_Lighting"
+        }
+      },
+      "11111111-4941-4000-8000-000000000003": {
+        "id": "11111111-4941-4000-8000-000000000003",
+        "alias": "child_garden",
+        "filter": {
+          "type": "entityName",
+          "resolveMultiple": false,
+          "entityType": "DEVICE",
+          "entityNameFilter": "SmartLiving_Garden"
+        }
+      },
+      "11111111-4941-4000-8000-000000000004": {
+        "id": "11111111-4941-4000-8000-000000000004",
+        "alias": "child_fish_feeder",
+        "filter": {
+          "type": "entityName",
+          "resolveMultiple": false,
+          "entityType": "DEVICE",
+          "entityNameFilter": "SmartLiving_Fish_Feeder"
+        }
+      },
+      "11111111-4941-4000-8000-000000000005": {
+        "id": "11111111-4941-4000-8000-000000000005",
+        "alias": "all_smartliving_devices",
+        "filter": {
+          "type": "entityName",
+          "resolveMultiple": true,
+          "entityType": "DEVICE",
+          "entityNameFilter": "SmartLiving_"
+        }
+      }
+    },
+    "filters": {},
+    "timewindow": {
+      "selectedTab": 0,
+      "realtime": {
+        "realtimeType": 0,
+        "interval": 1000,
+        "timewindowMs": 60000
+      },
+      "aggregation": {
+        "type": "AVG"
+      }
+    },
+    "settings": {
+      "stateControllerId": "entity",
+      "showTitle": false,
+      "showDashboardsSelect": true,
+      "showEntitiesSelect": true,
+      "showDashboardTimewindow": true,
+      "showDashboardExport": true,
+      "toolbarAlwaysOpen": true,
+      "titleColor": "rgba(0,0,0,0.870588)",
+      "showDashboardLogo": false,
+      "hideToolbar": false,
+      "showFilters": true,
+      "showUpdateDashboardImage": true
+    }
+  },
+  "resources": []
+}

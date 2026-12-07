@@ -1,0 +1,91 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: smartliving_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-smart_living_iot}
+      POSTGRES_USER: ${POSTGRES_USER:-iot_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-iot_secret_password_2026}
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-iot_admin} -d ${POSTGRES_DB:-smart_living_iot}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: smartliving_mosquitto
+    restart: unless-stopped
+    ports:
+      - "${MQTT_PORT:-1883}:1883"
+      - "${MQTT_WS_PORT:-9001}:9001"
+    volumes:
+      - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  backend:
+    image: smartliving-iot-backend:latest
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: smartliving_backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+    environment:
+      PORT: 4000
+      DATABASE_URL: postgres://${POSTGRES_USER:-iot_admin}:${POSTGRES_PASSWORD:-iot_secret_password_2026}@postgres:5432/${POSTGRES_DB:-smart_living_iot}
+      LOCAL_MQTT_URL: mqtt://mosquitto:1883
+      COMMAND_TIMEOUT_MS: ${COMMAND_TIMEOUT_MS:-5000}
+      DOOR_REMOTE_PIN: ${DOOR_REMOTE_PIN:-}
+      SIMULATOR_ENABLED: ${SIMULATOR_ENABLED:-true}
+      COREIOT_ENABLED: ${COREIOT_ENABLED:-true}
+      COREIOT_HOST: ${COREIOT_HOST:-app.coreiot.io}
+      COREIOT_PORT: ${COREIOT_PORT:-1883}
+      COREIOT_ACCESS_TOKEN: ${COREIOT_ACCESS_TOKEN:-}
+      COREIOT_GATEWAY_NAME: ${COREIOT_GATEWAY_NAME:-SmartLiving_Gateway_N16R8}
+      COREIOT_CHILD_DOOR: ${COREIOT_CHILD_DOOR:-SmartLiving_Door_Security}
+      COREIOT_CHILD_LIGHT: ${COREIOT_CHILD_LIGHT:-SmartLiving_Lighting}
+      COREIOT_CHILD_GARDEN: ${COREIOT_CHILD_GARDEN:-SmartLiving_Garden}
+      COREIOT_CHILD_FEEDER: ${COREIOT_CHILD_FEEDER:-SmartLiving_Fish_Feeder}
+    ports:
+      - "${BACKEND_PORT:-4000}:4000"
+
+  coreiot-dashboard-bootstrap:
+    image: smartliving-iot-backend:latest
+    container_name: smartliving_coreiot_dashboard_bootstrap
+    restart: "no"
+    depends_on:
+      - backend
+    command: ["node", "src/scripts/bootstrap-coreiot-dashboard.js"]
+    environment:
+      COREIOT_DASHBOARD_AUTO_IMPORT: ${COREIOT_DASHBOARD_AUTO_IMPORT:-true}
+      COREIOT_REST_URL: ${COREIOT_REST_URL:-https://app.coreiot.io}
+      COREIOT_REST_TOKEN: ${COREIOT_REST_TOKEN:-}
+      COREIOT_REST_AUTH_SCHEME: ${COREIOT_REST_AUTH_SCHEME:-Bearer}
+      COREIOT_DASHBOARD_IMPORT_MODE: ${COREIOT_DASHBOARD_IMPORT_MODE:-ensure}
+      COREIOT_DASHBOARD_FILE: /app/coreiot/dashboard.json
+    volumes:
+      - "./coreiot/smart_living_iot_-_gateway_&_child_devices.json:/app/coreiot/dashboard.json:ro"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: smartliving_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+
+volumes:
+  pg_data:
