@@ -1,24 +1,20 @@
-# SMART LIVING IoT — Modular WebServer (Docker) & CORE IoT Dashboard
+## Cấu hình & Tích hợp CORE IoT
 
-## 1. Khởi chạy bằng Docker Compose
-```bash
-cp .env.example .env
-docker compose up -d --build
-```
+Hệ thống kết nối lên CORE IoT theo mô hình **Gateway Device (`SmartLiving_Gateway_N16R8`)** quản lý **4 thiết bị con** thông qua MQTT Gateway API (`v1/gateway/*`). Để đồng bộ đầy đủ dữ liệu, điều khiển RPC 2 chiều và 3 luồng cảnh báo tự động (`Soil Moisture Low`, `Visitor Detected Alert`, `Access Denied Alert`), thực hiện đúng theo 4 bước sau:
 
-Thiết lập tenant CoreIoT và tự nhập dashboard cho thành viên mới: [coreiot/TEAM_SETUP_GUIDE.md](coreiot/TEAM_SETUP_GUIDE.md).
-- **WebServer UI**: http://localhost:8080
-- **Backend API**: http://localhost:4000/api/state
-- **Mosquitto MQTT**: `localhost:1883`
-- **PostgreSQL 16**: `localhost:5433` (host port; container port is 5432)
+### Bước 1: Tạo thiết bị Gateway trên CORE IoT
+1. Đăng nhập vào [CORE IoT](https://app.coreiot.io), vào mục **Entities → Devices** và bấm **+ (Add new device)**.
+2. Nhập tên thiết bị là `SmartLiving_Gateway_N16R8` và **bắt buộc tick chọn `Is gateway`**.
+3. Mở chi tiết thiết bị vừa tạo, chọn **Copy access token**.
 
-## 2. Cấu trúc Module bám sát 5 Use Case (chống phình to)
-- `backend/src/modules/telemetry`: [UC1] Giám sát số đo cảm biến & trạng thái thực tế.
-- `backend/src/modules/command`: [UC2 & UC3] Quản lý `command_id` (`PENDING → ACK/NACK/TIMEOUT`).
-- `backend/src/modules/schedule`: [UC4] Lập lịch tự động lưu vết `last_triggered_slot` chống lặp.
-- `backend/src/modules/security`: [UC5] Quản lý thẻ RFID, nhật ký sự kiện & xuất báo cáo JSON (`/api/export/json`).
-- `backend/src/modules/gateway` & `coreiot`: Cầu nối MQTT 2 chiều xuống ESP32-S3 N16R8 và đồng bộ IoT Gateway + 4 thiết bị con trên CORE IoT (`v1/gateway/connect`, `telemetry`, `attributes`, `rpc`).
+### Bước 2: Nạp `Root Rule Chain`
+1. Vào mục **Rule chains → Root Rule Chain**.
+2. Chọn biểu tượng **Import rule chain** (mũi tên hướng lên) và nạp tệp `docs/coreiot/root_rule_chain.json` từ mã nguồn dự án.
+3. Bấm nút dấu tích xanh **Apply changes** ở góc dưới bên phải để kích hoạt sơ đồ xử lý.
 
-## 3. Chạy với mạch thật
-
-Hướng dẫn cấu hình Wi-Fi/MQTT, tắt simulator, nạp N16R8 và các giới hạn firmware hiện có: [docs/RUN_WITH_REAL_HARDWARE.md](docs/RUN_WITH_REAL_HARDWARE.md).
+### Bước 3: Cấu hình biến môi trường và khởi chạy Backend
+1. Sao chép tệp `.env.example` thành `.env` và dán Access Token ở Bước 1 vào biến `COREIOT_ACCESS_TOKEN`.
+2. Cài đặt thư viện và khởi động server:
+   ```bash
+   npm install
+   npm start
