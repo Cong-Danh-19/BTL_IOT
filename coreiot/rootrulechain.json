@@ -9,7 +9,7 @@
     "additionalInfo": null
   },
   "metadata": {
-    "version": 19,
+    "version": 21,
     "firstNodeIndex": 8,
     "nodes": [
       {
@@ -347,11 +347,11 @@
         "configurationVersion": 0,
         "configuration": {
           "scriptLang": "JS",
-          "jsScript": "var evt = String(msg.event_type || msg.last_event_type || msg.last_event || msg.security_event || \"\").toUpperCase();\nvar cmdRes = String(msg.last_command_result || \"\").toUpperCase();\nvar cmdAct = String(msg.last_command_action || \"\").toUpperCase();\nvar hasAuthDomain = (evt.indexOf(\"KEYPAD\") !== -1 || evt.indexOf(\"PIN\") !== -1 || evt.indexOf(\"RFID\") !== -1 || evt.indexOf(\"ACCESS\") !== -1 || evt.indexOf(\"AUTH\") !== -1);\nvar hasFailFlag = (evt.indexOf(\"FAIL\") !== -1 || evt.indexOf(\"INVALID\") !== -1 || evt.indexOf(\"REJECT\") !== -1 || evt.indexOf(\"DENIED\") !== -1 || evt.indexOf(\"WRONG\") !== -1);\nvar isDoorNack = (cmdAct === \"UNLOCK_DOOR\" && cmdRes === \"NACK\");\nreturn (hasAuthDomain && hasFailFlag) || isDoorNack;",
+          "jsScript": "var isRfidFail = (msg.rfid_fail !== undefined && Number(msg.rfid_fail) === 1);\nvar isKeypadFail = (msg.keypad_fail !== undefined && Number(msg.keypad_fail) === 1);\nvar cmdAct = String(msg.last_command_action || msg.action || \"\").toUpperCase();\nvar cmdRes = String(msg.last_command_result || msg.result || \"\").toUpperCase();\nvar isDoorNack = (cmdAct === \"UNLOCK_DOOR\" && cmdRes === \"NACK\");\nreturn isRfidFail || isKeypadFail || isDoorNack;",
           "tbelScript": "return true;"
         },
         "additionalInfo": {
-          "description": "Bắt mọi sự kiện quẹt thẻ RFID sai, nhập sai PIN Keypad hoặc lệnh mở cửa NACK",
+          "description": "Bắt biến có sẵn rfid_fail == 1, keypad_fail == 1 hoặc lệnh UNLOCK_DOOR trả về NACK",
           "layoutX": 780,
           "layoutY": 960
         }
@@ -365,8 +365,8 @@
         "configurationVersion": 0,
         "configuration": {
           "scriptLang": "TBEL",
-          "alarmDetailsBuildJs": "var details = {};\nif (metadata.prevAlarmDetails) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    delete metadata.prevAlarmDetails;\n}\ndetails.reason = msg.event_message || msg.last_command_reason || msg.event_type || 'Invalid RFID / PIN';\nreturn details;",
-          "alarmDetailsBuildTbel": "var details = {};\nif (metadata.prevAlarmDetails != null) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    metadata.remove('prevAlarmDetails');\n}\ndetails.reason = msg.event_message != null ? msg.event_message : (msg.last_command_reason != null ? msg.last_command_reason : (msg.event_type != null ? msg.event_type : 'Invalid RFID / PIN'));\nreturn details;",
+          "alarmDetailsBuildJs": "var details = {};\nif (metadata.prevAlarmDetails) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    delete metadata.prevAlarmDetails;\n}\nvar reason = 'Từ chối truy cập cửa';\nif (msg.rfid_fail !== undefined && Number(msg.rfid_fail) === 1) {\n    reason = 'Quẹt thẻ RFID không hợp lệ';\n} else if (msg.keypad_fail !== undefined && Number(msg.keypad_fail) === 1) {\n    reason = 'Nhập sai mật khẩu PIN';\n} else if (msg.last_command_reason) {\n    reason = msg.last_command_reason;\n}\ndetails.reason = reason;\nreturn details;",
+          "alarmDetailsBuildTbel": "var details = {};\nif (metadata.prevAlarmDetails != null) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    metadata.remove('prevAlarmDetails');\n}\nvar reason = 'Từ chối truy cập cửa';\nif (msg.rfid_fail != null && msg.rfid_fail == 1) {\n    reason = 'Quẹt thẻ RFID không hợp lệ';\n} else if (msg.keypad_fail != null && msg.keypad_fail == 1) {\n    reason = 'Nhập sai mật khẩu PIN';\n} else if (msg.last_command_reason != null) {\n    reason = msg.last_command_reason;\n}\ndetails.reason = reason;\nreturn details;",
           "useMessageAlarmData": false,
           "overwriteAlarmDetails": true,
           "alarmType": "Access Denied Alert",
@@ -392,11 +392,11 @@
         "configurationVersion": 0,
         "configuration": {
           "scriptLang": "JS",
-          "jsScript": "var evt = String(msg.event_type || msg.last_event_type || msg.last_event || msg.security_event || \"\").toUpperCase();\nvar cmdRes = String(msg.last_command_result || \"\").toUpperCase();\nvar cmdAct = String(msg.last_command_action || \"\").toUpperCase();\nvar isValidEvent = (evt === \"DOOR_UNLOCKED\" || evt === \"ACCESS_GRANTED\" || evt === \"RFID_VALID\" || evt === \"KEYPAD_VALID\" || evt === \"PIN_VALID\");\nvar isDoorAck = (cmdAct === \"UNLOCK_DOOR\" && cmdRes === \"ACK\");\nreturn isValidEvent || isDoorAck;",
+          "jsScript": "var cmdAct = String(msg.last_command_action || msg.action || \"\").toUpperCase();\nvar cmdRes = String(msg.last_command_result || msg.result || \"\").toUpperCase();\nvar isDoorAck = (cmdAct === \"UNLOCK_DOOR\" && cmdRes === \"ACK\");\nvar isDoorOpened = (msg.door_open !== undefined && (Number(msg.door_open) === 1 || msg.door_open === true))\n  || (String(msg.door_state || \"\").toUpperCase() === \"OPEN\");\nreturn isDoorAck || isDoorOpened;",
           "tbelScript": "return true;"
         },
         "additionalInfo": {
-          "description": "Tự xóa cảnh báo từ chối truy cập khi nhập đúng PIN/RFID hoặc mở cửa thành công",
+          "description": "Tự xóa cảnh báo từ chối truy cập khi mở cửa thành công (door_open = 1 hoặc ACK)",
           "layoutX": 1060,
           "layoutY": 1010
         }
