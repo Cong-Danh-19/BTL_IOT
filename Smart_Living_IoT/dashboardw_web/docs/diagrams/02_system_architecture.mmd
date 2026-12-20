@@ -1,0 +1,39 @@
+flowchart TB
+    subgraph Field_Layer ["1. Tầng Thiết bị Vật lý (Models & Sensors)"]
+        Yolo["YoloUNO ESP32-S3<br/>(RFID, Keypad, HC-SR04, 3 LED, Bơm, Servo)"]
+        N16R8["ESP32-S3 N16R8 + TFT ILI9341<br/>(Local UI + ESP-NOW Gateway)"]
+        Yolo <-->|ESP-NOW 2 chiều| N16R8
+    end
+
+    subgraph Docker_Stack ["2. Tầng WebServer Đóng gói Docker Compose"]
+        MQTT["Mosquitto MQTT Broker<br/>(Port 1883 / 9001)"]
+        subgraph Backend_Modules ["Node.js Backend (Modular Architecture)"]
+            M_GW["gateway/n16r8.mqtt.js"]
+            M_CMD["command/command.manager.js<br/>(command_id + Timeout)"]
+            M_TEL["telemetry/telemetry.service.js"]
+            M_SCH["schedule/schedule.service.js"]
+            M_SEC["security/security.service.js"]
+            M_SIM["simulator/simulator.service.js"]
+            M_CORE["coreiot/coreiot.bridge.js"]
+        end
+        PG[("PostgreSQL 16<br/>(6 bảng chuẩn hóa)")]
+        FE["React + Nginx Frontend<br/>(Port 8080)"]
+    end
+
+    subgraph Cloud_Layer ["3. Tầng Giám sát Từ xa (CoreIOT Gateway + Child Devices)"]
+        CORE["CORE IoT Platform<br/>(Gateway N16R8 + 4 Child Devices + Two-way Gateway RPC)"]
+    end
+
+    N16R8 <-->|Wi-Fi Local MQTT| MQTT
+    MQTT <--> M_GW
+    M_GW <--> M_CMD
+    M_GW --> M_TEL
+    M_GW --> M_SEC
+    M_SCH --> M_CMD
+    M_SIM <-.->|Test T01-T10| MQTT
+    M_TEL <--> PG
+    M_CMD <--> PG
+    M_SCH <--> PG
+    M_SEC <--> PG
+    FE <-->|REST API + Socket.IO| Backend_Modules
+    M_CORE <-->|MQTT v1/gateway/* & v1/devices/me/*| CORE

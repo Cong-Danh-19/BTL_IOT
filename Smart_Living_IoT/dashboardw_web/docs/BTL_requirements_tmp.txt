@@ -1,0 +1,310 @@
+                                                                          SMART LIVING IoT | BẢN ĐẶC TẢ TÍNH NĂNG NHÓM
+
+
+                          ĐỀ XUẤT BÀI TẬP LỚN MÔN INTERNET OF THINGS
+
+                                         SMART LIVING IoT
+                     NHÀ THÔNG MINH · TƯỚI CÂY TỰ ĐỘNG · CHO CÁ ĂN
+                     BẢN ĐẶC TẢ TÍNH NĂNG V2 — DÙNG ĐỂ NHÓM THỐNG NHẤT PHẠM VI
+
+
+
+
+                    Ảnh mô phỏng bố cục, không phải sơ đồ đấu dây; số lượng cảm biến thực tế theo bảng yêu cầu.
+
+
+Ý tưởng tổng thể
+Mô hình nhà carton có cửa thông minh, đèn 3 LED, cảm biến phát hiện khách, một bộ tưới cây dựa trên độ ẩm đất
+và bộ thả thức ăn cho cá dùng chai + đĩa quay gắn servo. YoloUNO thực thi chức năng vật lý; N16R8 gắn TFT
+ngay trước cửa nhà làm bảng điều khiển. WebServer và CORE IoT hỗ trợ giám sát, điều khiển và lập lịch.
+  Khối vận hành               Điểm nổi bật                                                    Kênh tương tác
+  Nhà thông minh              RFID, keypad, ultrasonic, buzzer, servo cửa, 3 LED              RFID / Keypad / Touch
+  Sân vườn & hồ cá            Một cảm biến độ ẩm đất + bơm; servo thả hạt                     AUTO / MANUAL / Lịch
+  Điều khiển và kết nối       ESP-NOW 2 chiều, TFT, WebServer, CORE IoT                       TFT / Trình duyệt / Điện thoại
+
+
+Nguyên tắc chính: mô hình hoạt động thật, nhiều cách điều khiển và mọi giao diện phản ánh kết quả thực thi thực
+tế.
+
+
+
+
+                                                Bản cập nhật 11/11/2026 · Trang 1
+                                                                  SMART LIVING IoT | BẢN ĐẶC TẢ TÍNH NĂNG NHÓM
+
+
+01 Kiến trúc và phân chia hai board
+
+
+
+
+    Board / nền tảng               Trách nhiệm
+                                   RFID; keypad cảm ứng; ultrasonic; touch vật lý; 1 cảm biến độ ẩm đất; buzzer;
+    YoloUNO ESP32-S3               servo cửa; 3 LED; bơm nước; servo thả thức ăn. Đảm nhiệm logic, hành động và
+                                   thông báo kết quả.
+                                   Gắn TFT cảm ứng bên trái hoặc bên phải cửa trước. Nhận số đo/sự kiện từ
+    ESP32-S3 N16R8 + TFT           YoloUNO bằng ESP-NOW; hiển thị thời gian, menu, trạng thái; gửi lệnh và cấu
+                                   hình trở lại YoloUNO.
+                                   Trang điều khiển mở bằng trình duyệt, chạy qua Wi-Fi nội bộ trên N16R8. Cho
+    WebServer
+                                   xem trạng thái, thao tác thủ công và cài chế độ/lịch.
+                                   Dashboard qua mạng, nhận telemetry/sự kiện và lệnh điều khiển hai chiều. Tính
+    CORE IoT
+                                   năng lập lịch trên CORE IoT phải kiểm tra khả năng thực tế trước khi triển khai.
+
+
+Luồng dữ liệu và điều khiển
+    YoloUNO → ESP-NOW → N16R8 → TFT, WebServer, CORE IoT: số đo, sự kiện, tình trạng thiết bị và xác
+     nhận thực thi.
+    TFT / WebServer / CORE IoT → N16R8 → ESP-NOW → YoloUNO: bật/tắt, tưới, cho cá ăn, chọn
+     AUTO/MANUAL, cập nhật lịch/ngưỡng.
+    YoloUNO vẫn nhận RFID, keypad, touch và thực hiện luật cảm biến tại chỗ nếu Wi-Fi/CORE IoT tạm ngắt.
+Lưu ý: ESP-NOW và Wi-Fi trên N16R8 cần cấu hình kênh tương thích; WebServer nội bộ không đồng nghĩa
+truy cập Internet công khai.
+
+
+
+
+                                         Bản cập nhật 11/11/2026 · Trang 2
+                                                                        SMART LIVING IoT | BẢN ĐẶC TẢ TÍNH NĂNG NHÓM
+
+
+02 Tính năng trong nhà và quy tắc buzzer
+A. Cửa thông minh: RFID + keypad + servo
+    Quẹt RFID: mỗi lần đưa thẻ vào vùng đọc, buzzer kêu 1 tiếng dài 1 giây; sau đó hệ thống phân loại thẻ hợp
+     lệ/không hợp lệ.
+    Keypad cảm ứng: mỗi lần chạm một phím hợp lệ, buzzer kêu 1 tiếng ngắn; thời lượng tiếng ngắn sẽ chốt khi
+     lập trình.
+    RFID hợp lệ hoặc nhập đúng mật khẩu: servo mở cửa; buzzer kêu kéo dài 3 giây báo mở thành công; cửa tự
+     đóng sau khoảng thời gian cấu hình.
+    Sai thẻ hoặc sai mật khẩu: không mở servo; TFT, WebServer và CORE IoT hiển thị thất bại. Có thể thêm khóa
+     tạm sau nhiều lần nhập sai.
+
+B. HC-SR04 trước cửa: phát hiện vật thể đến gần
+Ultrasonic mô phỏng phát hiện người lạ bằng việc đo khoảng cách đến vật thể. Khi phát hiện vật thể trong ngưỡng
+đã cài và được xác nhận sau nhiều phép đo, buzzer kêu 5 tiếng. Sau đó cập nhật sự kiện “Có vật thể trước cửa” lên
+các giao diện. Cần chống kích hoạt liên tục cho một vật thể đứng yên.
+
+C. Ba đèn LED trong nhà
+Ba LED được điều khiển chung như một nhóm đèn. Chạm cảm biến touch vật lý một lần: nếu nhóm đang OFF thì
+bật cả 3 LED, nếu đang ON thì tắt cả 3 LED. TFT, WebServer, CORE IoT đều có thể bật/tắt nhóm này và phải
+nhận được trạng thái thực tế sau khi YoloUNO xử lý.
+
+D. Bảng âm báo thống nhất
+    Sự kiện                              Mẫu tiếng buzzer                    Ghi chú vận hành
+                                                                             Một chuỗi khi sự kiện mới xuất hiện; có chống
+    Phát hiện vật thể gần cửa            5 tiếng
+                                                                             báo lặp.
+    Quẹt thẻ RFID                        1 tiếng, dài 1 giây                 Mỗi lần quẹt; sau đó xử lý kết quả hợp lệ/sai.
+    Chạm một phím keypad                 1 tiếng ngắn                        Mỗi lần nhấn đã được chống dội.
+                                                                             Servo mở theo cấu hình, không đợi âm báo
+    Mở cửa thành công                    1 tiếng liên tục, dài 3 giây
+                                                                             mới điều khiển.
+    Bắt đầu một đợt tưới                 3 tiếng                             Áp dụng khi bơm thực sự bắt đầu chạy.
+    Kết thúc một đợt tưới                2 tiếng                             Bơm đã tắt, ghi nhận hoàn tất hoặc lỗi riêng.
+                                                                             Khi lệnh thả thức ăn được chấp nhận và thực
+    Thả thức ăn cho cá                   4 tiếng
+                                                                             thi.
+
+
+Buzzer dùng chung: phải có hàng đợi/độ ưu tiên âm báo và bộ định thời không chặn (không dùng delay dài khiến
+bỏ lỡ cảm biến, lệnh mạng).
+
+
+
+
+                                          Bản cập nhật 11/11/2026 · Trang 3
+                                                                     SMART LIVING IoT | BẢN ĐẶC TẢ TÍNH NĂNG NHÓM
+
+
+03 Khu cây, bộ cho cá ăn và lịch tự động
+A. Tưới cây tự động — bản demo tối giản
+Sử dụng 1 cảm biến độ ẩm đất, 1 bơm mini, ống nước và bình chứa. Có thể đặt hai chậu để minh họa đất khô/đất
+ẩm, nhưng chỉ chậu gắn cảm biến mới được giám sát liên tục. Nếu chuyển cảm biến giữa hai chậu thì chỉ đo luân
+phiên.
+  Chế độ                 Kịch bản
+                         Nếu giá trị đã hiệu chuẩn thấp hơn ngưỡng đất khô, bơm chạy trong đợt ngắn; tắt bơm, chờ
+  AUTO theo độ ẩm
+                         nước thấm rồi đo lại; giới hạn tổng lượng/thời gian tưới.
+                         Từ TFT / WebServer / CORE IoT nhấn “Tưới ngay” để yêu cầu chạy bơm một đợt có giới hạn.
+  MANUAL
+                         Bắt đầu: 3 tiếng buzzer; hoàn tất: 2 tiếng.
+                         Chọn các mốc giờ/ngày được phép tưới, hoặc chạy theo lịch với giới hạn an toàn. Quy tắc thời
+  Lập lịch
+                         gian và cảm biến cần thống nhất để tránh tưới quá mức.
+
+
+B. Bộ cho cá ăn bằng chai và đĩa tròn servo
+Dùng một chai/hộp đựng hạt, tạo cửa xả bằng miếng tròn gắn trục servo. Khi nhận lệnh hợp lệ hoặc đến giờ, servo
+quay mở lỗ trong thời gian ngắn, sau đó trở về vị trí đóng; buzzer kêu 4 tiếng. TFT, WebServer và CORE IoT hiển
+thị lần cho ăn gần nhất, lần kế tiếp và kết quả lệnh.
+  Chế độ                 Đặc điểm
+  MANUAL                 Người dùng nhấn “Cho ăn ngay”; giới hạn số lần và khoảng nghỉ để tránh thao tác lặp.
+  AUTO / Lịch            Đặt giờ và ngày lặp; hệ thống chỉ thực hiện một lần cho mỗi kỳ lịch, kể cả khi khởi động lại.
+
+
+C. Nguyên tắc cấu hình lịch cho từng thiết bị
+  Thiết bị              Điều khiển thủ công                        Tự động / thời gian
+  3 LED                 Touch vật lý / TFT / Web / CORE IoT        Đặt giờ bật, giờ tắt và ngày áp dụng.
+  Bơm tưới              Tưới ngay (thời lượng giới hạn)            Ngưỡng đất khô và/hoặc cửa sổ thời gian tưới.
+  Servo cho cá          Cho ăn ngay                                Lịch giờ + ngày; khoảng cách tối thiểu giữa các lần.
+                        RFID hoặc keypad; điều khiển từ xa nếu     Tự đóng sau số giây định trước; không mở theo lịch
+  Servo cửa
+                        nhóm quyết định thêm xác thực              mặc định.
+
+
+Khi có lịch, cần đồng bộ giờ qua Wi-Fi/NTP và lưu cấu hình; mất Internet vẫn cần duy trì các chức năng vật lý,
+tránh chạy nhầm lịch khi giờ chưa hợp lệ.
+
+
+
+
+                                           Bản cập nhật 11/11/2026 · Trang 4
+                                                                      SMART LIVING IoT | BẢN ĐẶC TẢ TÍNH NĂNG NHÓM
+
+
+04 Giao diện TFT, WebServer, CORE IoT
+Màn hình TFT ILI9341 cảm ứng đặt trên mặt tiền nhà, bên trái hoặc bên phải cửa ra vào. TFT KHÔNG chỉ bật/tắt
+đèn: đây là bảng điều khiển mọi nhóm thiết bị, tương đương các thao tác thủ công và cấu hình có sẵn trên
+WebServer/CORE IoT khi đã tích hợp được.
+    Tab TFT                     Nội dung & thao tác
+                                Giờ, ngày, trạng thái kết nối; đèn ON/OFF; cửa; độ ẩm đất; bơm; lần cho cá ăn gần nhất và
+    Home / Tổng quan
+                                lần tiếp theo; cảnh báo mới.
+                                Trạng thái cửa, lần xác thực RFID/keypad gần nhất, cảnh báo phát hiện vật thể, thời gian cửa
+    Door / Security
+                                tự đóng.
+    Lights                      Bật/tắt đồng bộ cả 3 LED; hiển thị trạng thái thực tế và lịch sáng/tắt.
+                                Giá trị đất khô/ẩm đã hiệu chuẩn; bơm ON/OFF; AUTO/MANUAL; “Tưới ngay”; ngưỡng và
+    Garden
+                                lịch tưới.
+    Fish Feeder                 “Cho ăn ngay”, AUTO/MANUAL, lịch, thời điểm cho ăn gần nhất và lần kế tiếp.
+                                Xem/sửa lịch; thời lượng bơm, khoảng cách cho ăn, thời gian đóng cửa; tình trạng ESP-
+    Schedule / Settings
+                                NOW/Wi-Fi/CORE IoT.
+
+
+WebServer và CORE IoT
+    WebServer: giao diện responsive trên điện thoại/laptop trong mạng Wi-Fi; hiển thị trạng thái, nút lệnh, cấu
+     hình AUTO/MANUAL và lịch. Muốn truy cập từ Internet cần giải pháp riêng, không mở cổng không bảo vệ.
+    CORE IoT: nhận số đo, trạng thái, kết quả lệnh và hiển thị dashboard từ xa. Có thể phát lệnh về N16R8 để
+     điều khiển YoloUNO. Khả năng lưu lịch, gửi push notification và cập nhật dashboard tùy tính năng thật của
+     nền tảng.
+    Touch vật lý luôn là đường bật/tắt đèn tại chỗ, kể cả khi không vào WebServer hoặc TFT; trạng thái mới phải
+     phát lại các kênh sau khi đèn đổi.
+
+Quy tắc phản hồi thành công / thất bại
+Mỗi lệnh gắn mã yêu cầu (command_id). N16R8 hiển thị “Đang xử lý” và chuyển tới YoloUNO. YoloUNO kiểm
+tra điều kiện, điều khiển phần cứng, trả ACK/NACK kèm trạng thái thực tế. N16R8 phát kết quả lên TFT,
+WebServer và CORE IoT. Lệnh lỗi hoặc quá hạn sẽ báo thất bại/mất kết nối, không báo thành công giả.
+Mục tiêu là trạng thái nhất quán và phản hồi gần thời gian thực, không thể bảo đảm mọi giao diện hiển thị đúng
+cùng một mili-giây. Độ trễ thực tế phải được đo khi demo.
+
+
+
+
+                                            Bản cập nhật 11/11/2026 · Trang 5
+                                                                         SMART LIVING IoT | BẢN ĐẶC TẢ TÍNH NĂNG NHÓM
+
+
+05 Kịch bản demo và kiểm thử chấp nhận
+  ID           Thao tác demo                                  Kết quả cần quan sát
+               Đưa vật thể đến gần HC-SR04; giữ yên rồi       Buzzer 5 tiếng cho một sự kiện; không kêu mãi; các màn hình có
+  T01
+               rút ra.                                        cảnh báo.
+                                                              Buzzer 1 tiếng 1s khi quẹt, servo mở và báo 3s, sau đó tự đóng;
+  T02          Quẹt RFID hợp lệ.
+                                                              trạng thái cập nhật.
+                                                              Không mở cửa; có âm nhận thao tác đúng quy định; các giao diện
+  T03          Quẹt RFID sai; nhập mật khẩu sai.
+                                                              báo từ chối.
+                                                              Mỗi phím 1 tiếng ngắn; mật khẩu đúng → mở cửa và buzzer báo
+  T04          Nhập đúng mật khẩu từng phím.
+                                                              3s.
+               Bật/tắt đèn qua touch, TFT, Web và CORE        Cả 3 LED cùng ON/OFF; cuối cùng các giao diện hiển thị cùng
+  T05
+               IoT.                                           trạng thái.
+               Đưa sensor vào đất khô, bật AUTO; thử          Bơm chạy theo điều kiện/lệnh; 3 tiếng đầu và 2 tiếng cuối; ghi
+  T06
+               MANUAL.                                        log.
+  T07          Nhấn cho cá ăn ở TFT/Web/CORE IoT.             Servo mở/đóng cơ cấu; buzzer 4 tiếng; cập nhật lần cho ăn.
+  T08          Lập lịch cho đèn, tưới, cho cá ăn.             Thiết bị chạy đúng thời điểm đã cấu hình; không lặp vô ý.
+                                                              Thấy “Đang xử lý” rồi thất bại/timeout; không hiện thành công
+  T09          Thử lệnh sai/mất kết nối ESP-NOW.
+                                                              giả.
+                                                              Điều khiển vật lý vẫn hoạt động; N16R8 báo kết nối; đồng bộ lại
+  T10          Tắt Wi-Fi/Internet.
+                                                              khi phục hồi.
+
+
+Dữ liệu/biến đề xuất dùng chung
+  Nhóm                        Trường dữ liệu gợi ý
+  Trạng thái                  door_state, light_state, pump_state, feeder_state, visitor_alert, system_status
+  Cảm biến                    soil_raw, soil_percent (sau hiệu chuẩn), distance_cm, temperature_c (nếu dùng DHT20)
+                              light_schedule, watering_mode, watering_schedule, soil_threshold, feed_schedule,
+  Lịch & chế độ
+                              auto_close_seconds
+  Phản hồi & log              command_id, source, action, result, reason, event_time, last_feed_at, next_feed_at
+
+
+Khi báo cáo kỹ thuật, cần có ảnh các trạng thái thực tế, log PASS/FAIL và minh chứng lệnh được xác nhận sau
+khi thiết bị hoạt động.
+
+
+
+
+                                               Bản cập nhật 11/11/2026 · Trang 6
+                                                                        SMART LIVING IoT | BẢN ĐẶC TẢ TÍNH NĂNG NHÓM
+
+
+06 Linh kiện, an toàn và kế hoạch nhóm
+    Khối               Linh kiện / vật tư                                                  Lưu ý
+    Điều khiển         YoloUNO ESP32-S3; ESP32-S3 N16R8; TFT ILI9341 + XPT2046             Đối chiếu chân thực tế.
+                                                                                           Keypad nhiều ngõ ra có thể
+    Cửa & khách        RC522 RFID; keypad cảm ứng; servo cửa; HC-SR04; buzzer
+                                                                                           thiếu GPIO.
+                                                                                           Chỉ một nhóm ON/OFF đồng
+    Đèn                3 LED + điện trở; 1 touch mini
+                                                                                           bộ.
+                       1 cảm biến độ ẩm đất điện dung; 1 bơm 5V; MOSFET + diode phù        Cảm biến cần hiệu chuẩn; bơm
+    Tưới cây
+                       hợp; ống; bình                                                      có nguồn đủ dòng.
+    Cho cá ăn          1 servo; chai/hộp; đĩa tròn; hạt thử                                Kiểm soát lượng mỗi lần xả.
+                                                                                           Cách ly vùng nước khỏi nguồn
+    Mô hình            Carton; khay nhựa; chậu mini; hồ mô phỏng; keo; dây
+                                                                                           và board.
+
+
+Những rủi ro kỹ thuật phải kiểm tra
+    GPIO YoloUNO: RFID SPI, keypad nhiều phím, servo, ADC, ultrasonic, touch, buzzer và 3 LED có thể
+     không đủ chân; cân nhắc IC mở rộng GPIO hoặc thay đổi phân chia thiết bị.
+    HC-SR04 loại phổ biến có ECHO 5V: cần hạ mức xuống 3,3V trước khi đưa vào GPIO ESP32-S3.
+    Bơm và servo không cấp trực tiếp từ GPIO; dùng mạch điều khiển, nguồn phù hợp, nối mass chung theo thiết
+     kế và chống sụt áp.
+    ESP-NOW/Wi-Fi đồng thời: cố định kênh tương thích; xác nhận gói lệnh; chống lệnh bị gửi lại, trùng hoặc
+     đến muộn.
+    CORE IoT cần thử trước các khả năng nhận lệnh hai chiều, sửa lịch và cảnh báo; khi không có sẵn, lịch được
+     xử lý ở firmware/WebServer.
+
+Đề xuất phân chia công việc
+    Hạng mục                                Sản phẩm bàn giao
+    Mô hình + cơ khí                        Nhà carton, cửa và servo, vị trí TFT, chậu/bình/ống, bộ cho cá ăn.
+                                            Code cho RFID/keypad/ultrasonic/3 LED/touch/buzzer/bơm/servo; bảng pin và
+    YoloUNO + điện
+                                            kiểm thử từng khối.
+    N16R8 + TFT + ESP-NOW                   Menu TFT đa tab, bộ nhận/truyền lệnh có xác nhận, xử lý trạng thái.
+    WebServer + CORE IoT                    Dashboard, lệnh từ xa, cấu hình lịch/ngưỡng, luồng dữ liệu, demo đồng bộ.
+
+
+Các quyết định còn cần nhóm chốt
+Mật khẩu và sơ đồ keypad thực tế; thời gian tự đóng cửa; ngưỡng và khoảng cách ultrasonic; thời gian ngắn cho
+tiếng buzzer; số giây tưới mỗi đợt; lượng thức ăn mỗi lượt; liệu có lắp DHT20 để hiển thị nhiệt độ/độ ẩm không
+khí; quyền mở cửa từ xa có cần thiết hay không.
+Đây là bản đặc tả chức năng để nhóm thống nhất trước khi mua linh kiện và code; không phải cam kết mọi tính
+năng CORE IoT đều có sẵn.
+
+
+
+
+                                               Bản cập nhật 11/11/2026 · Trang 7
+

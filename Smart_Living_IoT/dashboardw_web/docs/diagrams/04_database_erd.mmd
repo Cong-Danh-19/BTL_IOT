@@ -1,0 +1,60 @@
+erDiagram
+    DEVICE_STATE {
+        int id PK
+        varchar door_state
+        varchar light_state
+        varchar pump_state
+        varchar feeder_state
+        varchar visitor_alert
+        varchar watering_mode
+        int soil_raw
+        int soil_percent
+        int soil_threshold
+        int pump_duration_sec
+        numeric distance_cm
+        numeric temperature_c
+        numeric humidity_c
+        int auto_close_seconds
+        timestamptz last_feed_at
+        timestamptz next_feed_at
+    }
+    SCHEDULES {
+        varchar device_key PK
+        boolean enabled
+        jsonb config
+        varchar last_triggered_slot
+        timestamptz updated_at
+    }
+    TELEMETRY_HISTORY {
+        bigint id PK
+        int soil_raw
+        int soil_percent
+        numeric distance_cm
+        numeric temperature_c
+        numeric humidity_c
+        timestamptz recorded_at
+    }
+    COMMAND_LOGS {
+        varchar command_id PK
+        varchar source
+        varchar action
+        jsonb payload
+        varchar result
+        text reason
+        int latency_ms
+        timestamptz created_at
+    }
+    EVENT_LOGS {
+        bigint id PK
+        varchar event_type
+        varchar severity
+        text message
+        varchar buzzer_pattern
+        timestamptz created_at
+    }
+    RFID_CARDS {
+        varchar uid PK
+        varchar owner_name
+        boolean is_active
+        timestamptz created_at
+    }

@@ -1,0 +1,458 @@
+services:
+
+  # ====================================================
+  # POSTGRESQL DATABASE
+  # ====================================================
+
+  postgres:
+    image: postgres:16-alpine
+
+    container_name: smartliving_postgres
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-smart_living_iot}
+
+      POSTGRES_USER: ${POSTGRES_USER:-iot_admin}
+
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+
+      TZ: Asia/Ho_Chi_Minh
+
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+    networks:
+      - database_net
+
+
+  # ====================================================
+  # DATABASE MIGRATION
+  # ====================================================
+
+  database-migrate:
+    image: postgres:16-alpine
+
+    container_name: smartliving_database_migrate
+
+    restart: "no"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    environment:
+      PGHOST: postgres
+
+      PGPORT: 5432
+
+      PGDATABASE: ${POSTGRES_DB:-smart_living_iot}
+
+      PGUSER: ${POSTGRES_USER:-iot_admin}
+
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+
+    volumes:
+      - ./database/migrations:/migrations:ro
+
+    entrypoint:
+      - /bin/sh
+      - -ec
+
+    command:
+      - |
+        migrated="$$(psql -At -v ON_ERROR_STOP=1 -c "
+          SELECT COUNT(*)
+          FROM information_schema.columns
+          WHERE table_schema = 'public'
+          AND (
+            (table_name = 'device_state'
+              AND column_name IN (
+                'data_origin',
+                'data_stale',
+                'last_gateway_at',
+                'last_state_at',
+                'last_telemetry_at'
+              ))
+            OR
+            (table_name = 'telemetry_history'
+              AND column_name = 'data_origin')
+            OR
+            (table_name = 'command_logs'
+              AND column_name = 'data_origin')
+          );
+        ")"
+
+        if [ "$$migrated" = "7" ]; then
+          echo "[MIGRATION] Hardware schema present"
+        else
+          echo "[MIGRATION] Applying 001_hardware_sync.sql"
+
+          psql \
+            -v ON_ERROR_STOP=1 \
+            -f /migrations/001_hardware_sync.sql
+
+          echo "[MIGRATION] Completed"
+        fi
+
+    networks:
+      - database_net
+
+
+  # ====================================================
+  # LOCAL MQTT BROKER
+  # ====================================================
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+
+    container_name: smartliving_mosquitto
+
+    restart: unless-stopped
+
+    environment:
+      LOCAL_MQTT_USERNAME: ${LOCAL_MQTT_USERNAME:-smartliving_backend}
+
+      LOCAL_MQTT_PASSWORD: ${LOCAL_MQTT_PASSWORD:?Set LOCAL_MQTT_PASSWORD}
+
+      N16R8_MQTT_USERNAME: ${N16R8_MQTT_USERNAME:-smartliving_n16r8}
+
+      N16R8_MQTT_PASSWORD: ${N16R8_MQTT_PASSWORD:?Set N16R8_MQTT_PASSWORD}
+
+    ports:
+      - "${MQTT_BIND_IP:-0.0.0.0}:${MQTT_PORT:-1883}:1883"
+
+    volumes:
+      - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+      - mqtt_data:/mosquitto/data
+
+    tmpfs:
+      - /mosquitto/auth
+
+    entrypoint:
+      - /bin/sh
+      - -ec
+
+    command:
+      - |
+        case "$$LOCAL_MQTT_USERNAME" in
+          ""|*[!a-zA-Z0-9_-]*)
+            echo "Invalid backend MQTT username"
+            exit 1
+            ;;
+        esac
+
+        case "$$N16R8_MQTT_USERNAME" in
+          ""|*[!a-zA-Z0-9_-]*)
+            echo "Invalid N16R8 MQTT username"
+            exit 1
+            ;;
+        esac
+
+        if [ "$$LOCAL_MQTT_USERNAME" = "$$N16R8_MQTT_USERNAME" ]; then
+          echo "MQTT users must be different"
+          exit 1
+        fi
+
+        if [ "$$LOCAL_MQTT_PASSWORD" = "$$N16R8_MQTT_PASSWORD" ]; then
+          echo "MQTT passwords must be different"
+          exit 1
+        fi
+
+        for password in "$$LOCAL_MQTT_PASSWORD" "$$N16R8_MQTT_PASSWORD"; do
+          case "$$password" in
+            REPLACE_*|"")
+              echo "Replace sample MQTT passwords"
+              exit 1
+              ;;
+          esac
+
+          if [ "$${#password}" -lt 16 ]; then
+            echo "MQTT password must be at least 16 characters"
+            exit 1
+          fi
+        done
+
+        mkdir -p /mosquitto/auth
+
+        mosquitto_passwd \
+          -b -c \
+          /mosquitto/auth/passwords \
+          "$$LOCAL_MQTT_USERNAME" \
+          "$$LOCAL_MQTT_PASSWORD"
+
+        mosquitto_passwd \
+          -b \
+          /mosquitto/auth/passwords \
+          "$$N16R8_MQTT_USERNAME" \
+          "$$N16R8_MQTT_PASSWORD"
+
+        cat > /mosquitto/auth/acl <<EOF
+        user $$LOCAL_MQTT_USERNAME
+        topic read smartliving/n16r8/status
+        topic read smartliving/n16r8/state
+        topic read smartliving/n16r8/telemetry
+        topic read smartliving/n16r8/event
+        topic read smartliving/n16r8/ack
+        topic write smartliving/n16r8/command
+        topic readwrite smartliving/simulator/#
+
+        user $$N16R8_MQTT_USERNAME
+        topic write smartliving/n16r8/status
+        topic write smartliving/n16r8/state
+        topic write smartliving/n16r8/telemetry
+        topic write smartliving/n16r8/event
+        topic write smartliving/n16r8/ack
+        topic read smartliving/n16r8/command
+        EOF
+
+        chown -R mosquitto:mosquitto /mosquitto/auth
+
+        chmod 700 /mosquitto/auth
+
+        chmod 600 /mosquitto/auth/passwords
+
+        chmod 600 /mosquitto/auth/acl
+
+        exec mosquitto -c /mosquitto/config/mosquitto.conf
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >
+          mosquitto_pub
+          -h 127.0.0.1
+          -p 1883
+          -u "$${LOCAL_MQTT_USERNAME}"
+          -P "$${LOCAL_MQTT_PASSWORD}"
+          -t smartliving/simulator/healthcheck
+          -m alive
+          -q 1
+
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+    networks:
+      - iot_net
+
+
+  # ====================================================
+  # NODE.JS BACKEND
+  # ====================================================
+
+  backend:
+    image: smartliving-iot-backend:latest
+
+    build:
+      context: ./backend
+
+      dockerfile: Dockerfile
+
+    container_name: smartliving_backend
+
+    restart: unless-stopped
+
+    depends_on:
+      database-migrate:
+        condition: service_completed_successfully
+
+      mosquitto:
+        condition: service_healthy
+
+    environment:
+      NODE_ENV: production
+
+      TZ: Asia/Ho_Chi_Minh
+
+      PORT: 4000
+
+      DATABASE_URL: postgres://${POSTGRES_USER:-iot_admin}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-smart_living_iot}
+
+      IOT_MODE: ${IOT_MODE:-HARDWARE}
+
+      SIMULATOR_ENABLED: ${SIMULATOR_ENABLED:-false}
+
+      API_ACCESS_TOKEN: ${API_ACCESS_TOKEN:?Set API_ACCESS_TOKEN}
+
+      # UI cũ không gửi token -> tắt xác thực API.
+      # Chỉ an toàn khi frontend/backend mở trên 127.0.0.1.
+      API_AUTH_DISABLED: ${API_AUTH_DISABLED:-true}
+
+      API_ALLOWED_ORIGINS: ${API_ALLOWED_ORIGINS:-http://localhost:8080}
+
+      LOCAL_MQTT_URL: mqtt://mosquitto:1883
+
+      LOCAL_MQTT_USERNAME: ${LOCAL_MQTT_USERNAME:-smartliving_backend}
+
+      LOCAL_MQTT_PASSWORD: ${LOCAL_MQTT_PASSWORD:?Set LOCAL_MQTT_PASSWORD}
+
+      GATEWAY_HEARTBEAT_TIMEOUT_MS: ${GATEWAY_HEARTBEAT_TIMEOUT_MS:-10000}
+
+      STATE_STALE_MS: ${STATE_STALE_MS:-10000}
+
+      TELEMETRY_STALE_MS: ${TELEMETRY_STALE_MS:-30000}
+
+      COMMAND_TIMEOUT_MS: ${COMMAND_TIMEOUT_MS:-5000}
+
+      MAX_PENDING_COMMANDS: ${MAX_PENDING_COMMANDS:-16}
+
+      COREIOT_ENABLED: ${COREIOT_ENABLED:-false}
+
+      COREIOT_HOST: ${COREIOT_HOST:-app.coreiot.io}
+
+      COREIOT_MQTT_PROTOCOL: ${COREIOT_MQTT_PROTOCOL:-mqtts}
+
+      COREIOT_PORT: ${COREIOT_PORT:-8883}
+
+      COREIOT_ALLOW_INSECURE: ${COREIOT_ALLOW_INSECURE:-false}
+
+      COREIOT_ACCESS_TOKEN: ${COREIOT_ACCESS_TOKEN:-}
+
+      COREIOT_GATEWAY_NAME: ${COREIOT_GATEWAY_NAME:-SmartLiving_Gateway_N16R8}
+
+      COREIOT_CHILD_DOOR: ${COREIOT_CHILD_DOOR:-SmartLiving_Door_Security}
+
+      COREIOT_CHILD_LIGHT: ${COREIOT_CHILD_LIGHT:-SmartLiving_Lighting}
+
+      COREIOT_CHILD_GARDEN: ${COREIOT_CHILD_GARDEN:-SmartLiving_Garden}
+
+      COREIOT_CHILD_FEEDER: ${COREIOT_CHILD_FEEDER:-SmartLiving_Fish_Feeder}
+
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-4000}:4000"
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:4000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+    stop_grace_period: 20s
+
+    networks:
+      - database_net
+
+      - iot_net
+
+
+  # ====================================================
+  # FRONTEND + NGINX
+  # ====================================================
+
+  frontend:
+    # Giao diện chính: bản build sẵn trong ./frontend_old.
+    image: smartliving-iot-frontend-old:latest
+
+    build:
+      context: ./frontend_old
+
+      dockerfile: Dockerfile
+
+    container_name: smartliving_frontend
+
+    restart: unless-stopped
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    ports:
+      - "${FRONTEND_BIND_IP:-127.0.0.1}:${FRONTEND_PORT:-8080}:80"
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -q -O /dev/null http://127.0.0.1/healthz
+
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+    networks:
+      - iot_net
+
+
+  # ====================================================
+  # OPTIONAL COREIOT DASHBOARD BOOTSTRAP
+  # ====================================================
+
+  coreiot-dashboard-bootstrap:
+    image: smartliving-iot-backend:latest
+
+    container_name: smartliving_coreiot_dashboard_bootstrap
+
+    restart: "no"
+
+    profiles:
+      - coreiot-admin
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    command:
+      - node
+      - src/scripts/bootstrap-coreiot-dashboard.js
+
+    environment:
+      COREIOT_DASHBOARD_AUTO_IMPORT: ${COREIOT_DASHBOARD_AUTO_IMPORT:-false}
+
+      COREIOT_DASHBOARD_REVIEWED: ${COREIOT_DASHBOARD_REVIEWED:-false}
+
+      COREIOT_REST_URL: ${COREIOT_REST_URL:-https://app.coreiot.io}
+
+      COREIOT_REST_TOKEN: ${COREIOT_REST_TOKEN:-}
+
+      COREIOT_REST_AUTH_SCHEME: ${COREIOT_REST_AUTH_SCHEME:-Bearer}
+
+      COREIOT_DASHBOARD_FILE: /app/coreiot/dashboard.json
+
+    volumes:
+      - "./coreiot/smart_living_iot_-_gateway_&_child_devices.json:/app/coreiot/dashboard.json:ro"
+
+    networks:
+      - iot_net
+
+
+# ======================================================
+# PERSISTENT VOLUMES
+# ======================================================
+
+volumes:
+  pg_data:
+
+  mqtt_data:
+
+
+# ======================================================
+# NETWORKS
+# ======================================================
+
+networks:
+  database_net:
+    driver: bridge
+
+    internal: true
+
+  iot_net:
+    driver: bridge

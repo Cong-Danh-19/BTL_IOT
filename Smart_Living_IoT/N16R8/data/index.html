@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Garden Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20"></path>
+          <path d="M5 9c0-2 1.7-3.5 3.8-3.5 1.7 0 2.8 1.1 3.2 2.4"></path>
+          <path d="M19 15c0 2-1.7 3.5-3.8 3.5-1.7 0-2.8-1.1-3.2-2.4"></path>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>Smart Garden</h1>
+        <span>Control Panel</span>
+      </div>
+    </div>
+
+    <nav class="nav-menu">
+      <div class="nav-item active" data-target="page-dashboard"><span>Tong quan</span></div>
+      <div class="nav-item" data-target="page-devices"><span>Thiet bi</span></div>
+      <div class="nav-item" data-target="page-settings"><span>Cau hinh</span></div>
+      <div class="nav-item" data-target="page-info"><span>Tac gia</span></div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="dot"></span>
+      <span id="env-state">Dang ket noi...</span>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <section id="page-dashboard" class="page active">
+      <header class="top-header">
+        <h1>Giam sat moi truong</h1>
+      </header>
+
+      <div class="stats-grid">
+        <article class="metric-card">
+          <p>Nhiet do</p>
+          <h2><span id="temp-value">--</span><small>C</small></h2>
+        </article>
+
+        <article class="metric-card">
+          <p>Do am khong khi</p>
+          <h2><span id="humi-value">--</span><small>%</small></h2>
+        </article>
+
+        <article class="metric-card">
+          <p>Do am dat</p>
+          <h2><span id="soil-value">--</span><small>%</small></h2>
+        </article>
+      </div>
+    </section>
+
+    <section id="page-devices" class="page">
+      <header class="top-header">
+        <h1>Dieu khien thiet bi</h1>
+      </header>
+
+      <div class="card">
+        <h3>LED</h3>
+        <div class="device-items" id="device-container-hook">
+          <div class="loader">Dang tai thiet bi...</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h3>May bom</h3>
+        <div class="pump-actions">
+          <button class="btn primary" type="button" onclick="startPumpPreset(3)">Tuoi 3 phut</button>
+          <button class="btn primary" type="button" onclick="startPumpPreset(5)">Tuoi 5 phut</button>
+          <button class="btn primary" type="button" onclick="startPumpPreset(7)">Tuoi 7 phut</button>
+          <button class="btn danger" type="button" onclick="forcePumpOff()">TAT</button>
+          <button class="btn primary" type="button" onclick="restorePumpAuto()">Khoi phuc AUTO</button>
+        </div>
+        <p id="pump-state" class="state-note">Bom dang TAT</p>
+      </div>
+    </section>
+
+    <section id="page-settings" class="page">
+      <header class="top-header">
+        <h1>Cau hinh he thong</h1>
+      </header>
+
+      <div class="card settings-card">
+        <form id="settings-form" class="form-stack">
+          <label>WiFi SSID</label>
+          <input type="text" id="wifi-ssid" placeholder="Nhap SSID" />
+
+          <label>WiFi Password</label>
+          <input type="password" id="wifi-pass" placeholder="Nhap mat khau" />
+
+          <label>Token</label>
+          <input type="text" id="core-token" placeholder="Core token" />
+
+          <label>Server</label>
+          <input type="text" id="core-server" placeholder="IP/Domain" />
+
+          <label>Port</label>
+          <input type="number" id="core-port" placeholder="1883" />
+
+          <button class="btn primary" type="submit">Luu cau hinh</button>
+          <p id="settings-msg" class="state-note"></p>
+          <p id="conn-status" class="state-note">Dang kiem tra ket noi...</p>
+        </form>
+
+        <div class="divider"></div>
+        <button class="btn danger" type="button" onclick="confirmFactoryReset()">Factory Reset</button>
+      </div>
+    </section>
+
+    <section id="page-info" class="page">
+      <header class="top-header">
+        <h1>Thong tin tac gia</h1>
+      </header>
+
+      <div class="card author-card">
+        <h2>Bui Duc Duy</h2>
+        <p class="mssv">2310445</p>
+        <p>Ky thuat May tinh</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+flowchart LR
+    User(["👤 Chủ nhà / Người dùng"])
+    N16R8(["🔌 ESP32-S3 N16R8 Gateway"])
+    CoreIoT(["☁️ CORE IoT Cloud"])
+    Cron(["⏰ Internal Cron Scheduler"])
+
+    subgraph WebServer_Scope ["PHẠM VI KHÓA CỨNG CỦA WEBSERVER (CHỐNG PHÌNH TO)"]
+        direction TB
+        UC1(("UC1: Giám sát số đo & trạng thái thực tế"))
+        UC2(("UC2: Điều khiển 2 chiều (Đèn, Bơm, Cá ăn, Cửa)"))
+        UC3(("UC3: Cấu hình ngưỡng đất khô, thời lượng, PIN"))
+        UC4(("UC4: Lập lịch tự động chống chạy lặp"))
+        UC5(("UC5: Quản lý thẻ RFID, Log ACK/NACK & Xuất JSON"))
+    end
+
+    subgraph Out_Of_Scope ["NGOÀI PHẠM VI WEBSERVER (XỬ LÝ TẠI FIRMWARE)"]
+        HW1["YoloUNO: Quét RFID/Keypad, HC-SR04, Buzzer queue, Touch vật lý"]
+        HW2["N16R8: Giao diện TFT ILI9341 cục bộ & ESP-NOW"]
+    end
+
+    User --> UC1
+    User --> UC2
+    User --> UC3
+    User --> UC4
+    User --> UC5
+
+    CoreIoT <--> UC1
+    CoreIoT <--> UC2
+    Cron --> UC4
+    UC4 -.->|include| UC2
+    UC2 <-->|command_id + ACK/NACK| N16R8
+    N16R8 -->|Telemetry & Event| UC1
+    N16R8 -->|RFID / Visitor Event| UC5
+    N16R8 <-.-> HW2
+    HW2 <-.-> HW1

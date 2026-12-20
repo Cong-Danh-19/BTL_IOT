@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    actor User as Người dùng (Web / CORE IoT)
+    participant API as Backend (CommandManager)
+    participant DB as PostgreSQL
+    participant MQTT as Mosquitto Broker
+    participant GW as ESP32-S3 N16R8
+    participant MCU as YoloUNO ESP32-S3
+
+    User->>API: Bấm lệnh (VD: WATER_NOW / SET_LIGHT)
+    API->>DB: INSERT command_logs (status = PENDING, command_id)
+    API-->>User: Hiển thị trạng thái "Đang xử lý..."
+    API->>MQTT: Publish smartliving/n16r8/command {command_id, action}
+    MQTT->>GW: Chuyển tiếp gói lệnh
+    GW->>MCU: Gửi gói ESP-NOW (command_id)
+    alt Thực thi thành công
+        MCU->>MCU: Điều khiển phần cứng + Buzzer quy chuẩn
+        MCU-->>GW: Trả ACK + actual_state
+        GW-->>MQTT: Publish smartliving/n16r8/ack (ACK)
+        MQTT-->>API: Nhận ACK
+        API->>DB: UPDATE command_logs = ACK & device_state
+        API-->>User: Cập nhật UI đồng bộ & báo Thành công
+    else Lỗi điều kiện hoặc Mất kết nối ESP-NOW
+        MCU-->>GW: Trả NACK (hoặc quá hạn 5000ms)
+        API->>DB: UPDATE command_logs = NACK / TIMEOUT
+        API-->>User: Báo Thất bại / Timeout (Không báo thành công giả)
+    end
