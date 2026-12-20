@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Living IoT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">⌂</div>
+      <div>
+        <h1>Smart Living IoT</h1>
+        <span>N16R8 Gateway</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-target="page-home">Tổng quan</button>
+      <button class="nav-item" data-target="page-control">Điều khiển</button>
+      <button class="nav-item" data-target="page-schedule">Lịch &amp; chế độ</button>
+      <button class="nav-item" data-target="page-log">Nhật ký</button>
+      <button class="nav-item" data-target="page-network">Mạng</button>
+      <button class="nav-item" data-target="page-info">Tác giả</button>
+    </nav>
+
+    <div class="links">
+      <div class="link-row"><span class="dot" id="dot-ws"></span>Trình duyệt ↔ N16R8</div>
+      <div class="link-row"><span class="dot" id="dot-now"></span>ESP-NOW ↔ YoloUNO</div>
+      <div class="link-row"><span class="dot" id="dot-wifi"></span>Wi-Fi router</div>
+      <div class="link-row"><span class="dot" id="dot-core"></span>CORE IoT</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div id="alert-bar" class="alert-bar hidden">
+      <span id="alert-text"></span>
+      <button class="btn small" onclick="cmd('clear_alert')">Xóa cảnh báo</button>
+    </div>
+
+    <!-- ============================ TỔNG QUAN ============================ -->
+    <section id="page-home" class="page active">
+      <h2 class="title">Tổng quan</h2>
+      <p class="muted" id="offline-note">Đang chờ dữ liệu từ YoloUNO...</p>
+
+      <div class="grid">
+        <article class="tile"><p>Đèn (nhóm LED)</p><h3 id="t-light">--</h3><small id="t-light-mode"></small></article>
+        <article class="tile"><p>Cửa</p><h3 id="t-door">--</h3><small id="t-door-sub"></small></article>
+        <article class="tile"><p>Độ ẩm đất</p><h3 id="t-soil">--</h3><small id="t-soil-sub"></small></article>
+        <article class="tile"><p>Bơm</p><h3 id="t-pump">--</h3><small id="t-pump-sub"></small></article>
+        <article class="tile"><p>Nhiệt độ</p><h3 id="t-temp">--</h3><small>DHT20</small></article>
+        <article class="tile"><p>Độ ẩm không khí</p><h3 id="t-humi">--</h3><small>DHT20</small></article>
+        <article class="tile"><p>Trước cửa</p><h3 id="t-visitor">--</h3><small id="t-dist"></small></article>
+        <article class="tile"><p>Cho cá ăn</p><h3 id="t-feed">--</h3><small id="t-feed-sub"></small></article>
+      </div>
+
+      <div class="card">
+        <h3>Xác thực gần nhất</h3>
+        <p id="last-auth" class="mono">--</p>
+      </div>
+    </section>
+
+    <!-- ============================ ĐIỀU KHIỂN =========================== -->
+    <section id="page-control" class="page">
+      <h2 class="title">Điều khiển</h2>
+      <div class="grid2">
+        <div class="card">
+          <h3>Đèn</h3>
+          <p>Trạng thái: <b id="c-light">--</b></p>
+          <div class="row">
+            <button class="btn primary" onclick="cmd('light_set', 1)">Bật</button>
+            <button class="btn" onclick="cmd('light_set', 0)">Tắt</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Cửa</h3>
+          <p>Trạng thái: <b id="c-door">--</b></p>
+          <p class="muted">Chỉ mở bằng RFID hoặc keypad. Cửa tự đóng sau <span class="fx-close">5</span> s.</p>
+          <div class="row">
+            <button class="btn" onclick="cmd('door_close')">Đóng cửa</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Tưới cây</h3>
+          <p>Bơm: <b id="c-pump">--</b> · Chế độ: <b id="c-wmode">--</b></p>
+          <p class="muted">AUTO: đất khô (độ ẩm &lt; <span class="fx-dry">10</span>%) thì bơm <span class="fx-pauto">3</span> s.
+            "Tưới ngay" bơm <span class="fx-pman">5</span> s.</p>
+          <div class="row">
+            <button class="btn primary" onclick="cmd('water_now')">Tưới ngay</button>
+            <button class="btn danger" onclick="cmd('pump_stop')">Dừng bơm</button>
+          </div>
+          <div class="row seg">
+            <button class="btn" id="w-auto" onclick="cmd('water_mode', 'auto')">AUTO</button>
+            <button class="btn" id="w-manual" onclick="cmd('water_mode', 'manual')">MANUAL</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Cho cá ăn</h3>
+          <p>Servo: <b id="c-feed">--</b> · Chế độ: <b id="c-fmode">--</b></p>
+          <p class="muted">AUTO: cứ <span class="fx-fint">30</span> s xả một lần, mỗi lần mở <span class="fx-fdur">3</span> s.</p>
+          <div class="row">
+            <button class="btn primary" onclick="cmd('feed_now')">Cho ăn ngay</button>
+          </div>
+          <div class="row seg">
+            <button class="btn" id="f-auto" onclick="cmd('feed_mode', 'auto')">AUTO</button>
+            <button class="btn" id="f-manual" onclick="cmd('feed_mode', 'manual')">MANUAL</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== LỊCH & CHẾ ĐỘ ========================= -->
+    <section id="page-schedule" class="page">
+      <h2 class="title">Lịch &amp; chế độ</h2>
+      <form id="sched-form" class="card form">
+        <h3>Lịch đèn</h3>
+        <label>Chế độ đèn</label>
+        <select id="s-light-mode">
+          <option value="manual">MANUAL (touch / TFT / Web / CORE IoT)</option>
+          <option value="schedule">THEO LỊCH</option>
+        </select>
+        <div class="row">
+          <div><label>Giờ bật</label><input type="time" id="s-on" required /></div>
+          <div><label>Giờ tắt</label><input type="time" id="s-off" required /></div>
+        </div>
+        <label>Ngày áp dụng</label>
+        <div class="days" id="s-days"></div>
+
+        <h3>Chế độ thiết bị</h3>
+        <div class="row">
+          <div>
+            <label>Tưới cây</label>
+            <select id="s-water-mode">
+              <option value="auto">AUTO (theo độ ẩm đất)</option>
+              <option value="manual">MANUAL</option>
+            </select>
+          </div>
+          <div>
+            <label>Cho cá ăn</label>
+            <select id="s-feed-mode">
+              <option value="auto">AUTO (định kỳ)</option>
+              <option value="manual">MANUAL</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn primary" type="submit">Lưu xuống YoloUNO</button>
+          <button class="btn" type="button" onclick="reloadSchedule()">Tải lại</button>
+        </div>
+        <p class="muted" id="sched-note">Chỉ báo lưu thành công sau khi YoloUNO xác nhận.</p>
+      </form>
+
+      <div class="card">
+        <h3>Thông số cố định trên YoloUNO</h3>
+        <table class="kv" id="fixed-table"></table>
+      </div>
+    </section>
+
+    <!-- ============================== NHẬT KÝ ============================ -->
+    <section id="page-log" class="page">
+      <h2 class="title">Nhật ký sự kiện</h2>
+      <div class="card">
+        <ul id="log-list" class="log"></ul>
+      </div>
+    </section>
+
+    <!-- ================================ MẠNG ============================== -->
+    <section id="page-network" class="page">
+      <h2 class="title">Cấu hình mạng</h2>
+      <form id="settings-form" class="card form">
+        <label>Wi-Fi SSID</label>
+        <input type="text" id="wifi-ssid" placeholder="Tên Wi-Fi router" />
+        <label>Wi-Fi password</label>
+        <input type="password" id="wifi-pass" placeholder="Để trống = giữ mật khẩu cũ" />
+        <label>CORE IoT token</label>
+        <input type="text" id="core-token" placeholder="Access token" />
+        <div class="row">
+          <div><label>Server</label><input type="text" id="core-server" placeholder="app.coreiot.io" /></div>
+          <div><label>Port</label><input type="number" id="core-port" placeholder="1883" /></div>
+        </div>
+        <button class="btn primary" type="submit">Lưu và khởi động lại N16R8</button>
+        <p class="muted" id="net-info"></p>
+      </form>
+      <div class="card">
+        <button class="btn danger" type="button" onclick="confirmFactoryReset()">Xóa cấu hình mạng (factory reset)</button>
+      </div>
+    </section>
+
+    <!-- =============================== TÁC GIẢ ============================ -->
+    <section id="page-info" class="page">
+      <h2 class="title">Tác giả</h2>
+      <div class="card">
+        <h3>Bui Duc Duy</h3>
+        <p class="mono">2310445</p>
+        <p>Kỹ thuật Máy tính</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

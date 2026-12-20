@@ -1,0 +1,2049 @@
+#include "global.h"
+#include "coreiot.h"
+#include "espnow_gateway.h"
+#include "yolo_profile.h"
+
+#include <atomic>
+#include <strings.h>
+#include <string.h>
+
+// =====================================================
+// MQTT CONFIGURATION
+// =====================================================
+
+static constexpr uint32_t MQTT_RETRY_MS =
+    5000UL;
+
+static constexpr uint32_t TELEMETRY_MIN_MS =
+    500UL;
+
+static constexpr uint32_t TELEMETRY_PERIOD_MS =
+    5000UL;
+
+static constexpr uint32_t RPC_TIMEOUT_MS =
+    8000UL;
+
+static constexpr uint32_t RPC_CACHE_MS =
+    30000UL;
+
+static constexpr uint16_t MQTT_BUFFER_SIZE =
+    3072;
+
+static const char TOPIC_TELEMETRY[] =
+    "v1/devices/me/telemetry";
+
+static const char TOPIC_ATTRIBUTES[] =
+    "v1/devices/me/attributes";
+
+static const char TOPIC_RPC_SUBSCRIBE[] =
+    "v1/devices/me/rpc/request/+";
+
+static const char TOPIC_RPC_REQUEST[] =
+    "v1/devices/me/rpc/request/";
+
+static const char TOPIC_RPC_RESPONSE[] =
+    "v1/devices/me/rpc/response/";
+
+// =====================================================
+// MQTT CLIENT
+// Only coreiot_task accesses these objects.
+// =====================================================
+
+static WiFiClient espClient;
+
+static PubSubClient client(espClient);
+
+static std::atomic<bool> sConnected{false};
+
+static std::atomic<bool> sDirty{true};
+
+static std::atomic<uint32_t> droppedEvents{0};
+
+// =====================================================
+// EVENT QUEUE
+// =====================================================
+
+struct EventMessage
+{
+    char payload[512];
+};
+
+static QueueHandle_t xEventQueue =
+    xQueueCreate(
+        12,
+        sizeof(EventMessage)
+    );
+
+// =====================================================
+// RPC TRACKING
+// =====================================================
+
+static constexpr uint8_t RPC_SLOTS = 12;
+
+static constexpr size_t RPC_PAYLOAD_SIZE =
+    1536;
+
+struct RpcSlot
+{
+    bool used;
+    bool ready;
+    bool sent;
+
+    uint32_t createdAt;
+    uint32_t completedAt;
+
+    char requestId[32];
+
+    char token[24];
+
+    char reply[RPC_PAYLOAD_SIZE];
+};
+
+static RpcSlot rpcSlots[RPC_SLOTS] = {};
+
+static SemaphoreHandle_t xRpcMutex =
+    xSemaphoreCreateMutex();
+
+static uint32_t rpcSequence = 0;
+
+// =====================================================
+// PUBLIC STATUS API
+// =====================================================
+
+bool coreiot_connected()
+{
+    return sConnected.load();
+}
+
+void coreiot_mark_dirty()
+{
+    sDirty.store(true);
+}
+
+// =====================================================
+// STRING UTILITIES
+// =====================================================
+
+static void copyText(
+    char *dst,
+    size_t size,
+    const char *src
+)
+{
+    if (!dst || size == 0)
+        return;
+
+    snprintf(
+        dst,
+        size,
+        "%s",
+        src ? src : ""
+    );
+}
+
+static bool equalText(
+    const char *a,
+    const char *b
+)
+{
+    return
+        a &&
+        b &&
+        strcmp(a, b) == 0;
+}
+
+// =====================================================
+// EVENT TELEMETRY QUEUE
+// =====================================================
+
+static void enqueueEvent(
+    JsonDocument &doc
+)
+{
+    if (!xEventQueue)
+        return;
+
+    if (!sConnected.load())
+        return;
+
+    EventMessage msg = {};
+
+    if (
+        doc.overflowed() ||
+        measureJson(doc) >=
+            sizeof(msg.payload)
+    )
+    {
+        droppedEvents.fetch_add(1);
+
+        return;
+    }
+
+    serializeJson(
+        doc,
+        msg.payload,
+        sizeof(msg.payload)
+    );
+
+    if (
+        xQueueSend(
+            xEventQueue,
+            &msg,
+            0
+        ) != pdTRUE
+    )
+    {
+        droppedEvents.fetch_add(1);
+    }
+}
+
+// =====================================================
+// RPC ID VALIDATION
+// =====================================================
+
+static bool extractRequestId(
+    const char *topic,
+    char *requestId,
+    size_t capacity
+)
+{
+    if (!topic)
+        return false;
+
+    size_t prefixLength =
+        strlen(TOPIC_RPC_REQUEST);
+
+    if (
+        strncmp(
+            topic,
+            TOPIC_RPC_REQUEST,
+            prefixLength
+        ) != 0
+    )
+    {
+        return false;
+    }
+
+    const char *id =
+        topic + prefixLength;
+
+    size_t length =
+        strlen(id);
+
+    if (
+        length == 0 ||
+        length >= capacity
+    )
+    {
+        return false;
+    }
+
+    for (
+        size_t i = 0;
+        i < length;
+        i++
+    )
+    {
+        char c = id[i];
+
+        bool allowed =
+            (c >= '0' && c <= '9') ||
+            (c >= 'a' && c <= 'z') ||
+            (c >= 'A' && c <= 'Z') ||
+            c == '-' ||
+            c == '_';
+
+        if (!allowed)
+            return false;
+    }
+
+    copyText(
+        requestId,
+        capacity,
+        id
+    );
+
+    return true;
+}
+
+// =====================================================
+// RPC SLOT ALLOCATION
+// =====================================================
+
+enum RpcReserveResult
+{
+    RPC_RESERVED,
+    RPC_DUPLICATE,
+    RPC_FULL
+};
+
+static RpcReserveResult reserveRpc(
+    const char *requestId,
+    char *token,
+    size_t tokenCapacity
+)
+{
+    if (!xRpcMutex)
+        return RPC_FULL;
+
+    xSemaphoreTake(
+        xRpcMutex,
+        portMAX_DELAY
+    );
+
+    uint32_t now = millis();
+
+    // Expire old RPC records.
+    for (auto &slot : rpcSlots)
+    {
+        if (
+            slot.used &&
+            now - slot.createdAt >=
+                RPC_CACHE_MS
+        )
+        {
+            slot = {};
+        }
+    }
+
+    // Avoid executing the same RPC again
+    // while the request remains in the cache.
+    for (auto &slot : rpcSlots)
+    {
+        if (
+            slot.used &&
+            equalText(
+                slot.requestId,
+                requestId
+            )
+        )
+        {
+            if (slot.ready)
+            {
+                // Replay the cached response only.
+                slot.sent = false;
+            }
+
+            xSemaphoreGive(xRpcMutex);
+
+            return RPC_DUPLICATE;
+        }
+    }
+
+    int freeIndex = -1;
+
+    for (
+        uint8_t i = 0;
+        i < RPC_SLOTS;
+        i++
+    )
+    {
+        if (!rpcSlots[i].used)
+        {
+            freeIndex = i;
+            break;
+        }
+    }
+
+    // If needed, reuse the oldest completed
+    // and already transmitted record.
+    if (freeIndex < 0)
+    {
+        uint32_t oldestAge = 0;
+
+        for (
+            uint8_t i = 0;
+            i < RPC_SLOTS;
+            i++
+        )
+        {
+            RpcSlot &slot = rpcSlots[i];
+
+            if (!slot.ready || !slot.sent)
+                continue;
+
+            uint32_t age =
+                now - slot.completedAt;
+
+            if (
+                freeIndex < 0 ||
+                age > oldestAge
+            )
+            {
+                oldestAge = age;
+                freeIndex = i;
+            }
+        }
+    }
+
+    if (freeIndex < 0)
+    {
+        xSemaphoreGive(xRpcMutex);
+
+        return RPC_FULL;
+    }
+
+    RpcSlot &slot =
+        rpcSlots[freeIndex];
+
+    slot = {};
+
+    slot.used = true;
+
+    slot.createdAt = now;
+
+    copyText(
+        slot.requestId,
+        sizeof(slot.requestId),
+        requestId
+    );
+
+    // Internal token is independent of
+    // the CoreIoT MQTT request ID.
+    rpcSequence++;
+
+    snprintf(
+        slot.token,
+        sizeof(slot.token),
+        "RPC-%08lX",
+        static_cast<unsigned long>(
+            rpcSequence
+        )
+    );
+
+    copyText(
+        token,
+        tokenCapacity,
+        slot.token
+    );
+
+    xSemaphoreGive(xRpcMutex);
+
+    return RPC_RESERVED;
+}
+
+// =====================================================
+// STORE RPC RESPONSE
+// =====================================================
+
+static void completeRpc(
+    const char *token,
+    JsonDocument &doc
+)
+{
+    if (
+        !xRpcMutex ||
+        !token ||
+        token[0] == '\0'
+    )
+    {
+        return;
+    }
+
+    xSemaphoreTake(
+        xRpcMutex,
+        portMAX_DELAY
+    );
+
+    for (auto &slot : rpcSlots)
+    {
+        if (
+            slot.used &&
+            !slot.ready &&
+            equalText(
+                slot.token,
+                token
+            )
+        )
+        {
+            if (
+                doc.overflowed() ||
+                measureJson(doc) >=
+                    sizeof(slot.reply)
+            )
+            {
+                copyText(
+                    slot.reply,
+                    sizeof(slot.reply),
+                    "{\"success\":false,"
+                    "\"reason\":\"response too large\"}"
+                );
+            }
+            else
+            {
+                serializeJson(
+                    doc,
+                    slot.reply,
+                    sizeof(slot.reply)
+                );
+            }
+
+            slot.ready = true;
+
+            slot.sent = false;
+
+            slot.completedAt =
+                millis();
+
+            break;
+        }
+    }
+
+    xSemaphoreGive(xRpcMutex);
+}
+
+static void completeRpcError(
+    const char *token,
+    const char *reason
+)
+{
+    StaticJsonDocument<256> doc;
+
+    doc["success"] = false;
+
+    doc["reason"] = reason;
+
+    completeRpc(
+        token,
+        doc
+    );
+}
+
+// =====================================================
+// RPC TIMEOUT
+// =====================================================
+
+static void serviceRpcTimeout()
+{
+    if (!xRpcMutex)
+        return;
+
+    xSemaphoreTake(
+        xRpcMutex,
+        portMAX_DELAY
+    );
+
+    uint32_t now =
+        millis();
+
+    for (auto &slot : rpcSlots)
+    {
+        if (!slot.used)
+            continue;
+
+        if (
+            now - slot.createdAt >=
+            RPC_CACHE_MS
+        )
+        {
+            slot = {};
+
+            continue;
+        }
+
+        if (
+            !slot.ready &&
+            now - slot.createdAt >=
+                RPC_TIMEOUT_MS
+        )
+        {
+            copyText(
+                slot.reply,
+                sizeof(slot.reply),
+                "{\"success\":false,"
+                "\"reason\":\"RPC timeout;"
+                " execution not confirmed\"}"
+            );
+
+            slot.ready = true;
+
+            slot.sent = false;
+
+            slot.completedAt =
+                now;
+        }
+    }
+
+    xSemaphoreGive(xRpcMutex);
+}
+
+// =====================================================
+// PUBLISH RPC RESPONSES
+// MQTT task only.
+// =====================================================
+
+static bool publishRpcResponses()
+{
+    if (!xRpcMutex)
+        return false;
+
+    if (!client.connected())
+        return false;
+
+    for (
+        uint8_t i = 0;
+        i < RPC_SLOTS;
+        i++
+    )
+    {
+        char requestId[32] = {};
+
+        char token[24] = {};
+
+        char payload[RPC_PAYLOAD_SIZE] = {};
+
+        xSemaphoreTake(
+            xRpcMutex,
+            portMAX_DELAY
+        );
+
+        RpcSlot &slot =
+            rpcSlots[i];
+
+        bool pending =
+            slot.used &&
+            slot.ready &&
+            !slot.sent;
+
+        if (pending)
+        {
+            copyText(
+                requestId,
+                sizeof(requestId),
+                slot.requestId
+            );
+
+            copyText(
+                token,
+                sizeof(token),
+                slot.token
+            );
+
+            copyText(
+                payload,
+                sizeof(payload),
+                slot.reply
+            );
+        }
+
+        xSemaphoreGive(xRpcMutex);
+
+        if (!pending)
+            continue;
+
+        char topic[80];
+
+        snprintf(
+            topic,
+            sizeof(topic),
+            "%s%s",
+            TOPIC_RPC_RESPONSE,
+            requestId
+        );
+
+        if (
+            !client.publish(
+                topic,
+                payload
+            )
+        )
+        {
+            Serial.println(
+                "[MQTT] RPC publish failed"
+            );
+
+            // Keep the reply for retry.
+            return false;
+        }
+
+        xSemaphoreTake(
+            xRpcMutex,
+            portMAX_DELAY
+        );
+
+        if (
+            rpcSlots[i].used &&
+            equalText(
+                rpcSlots[i].token,
+                token
+            )
+        )
+        {
+            rpcSlots[i].sent = true;
+        }
+
+        xSemaphoreGive(xRpcMutex);
+
+        Serial.printf(
+            "[RPC] Response sent: %s\n",
+            requestId
+        );
+    }
+
+    return true;
+}
+
+// =====================================================
+// COMMAND RESULT FROM ESP-NOW
+// =====================================================
+
+void coreiot_on_cmd_result(
+    uint32_t commandId,
+    const char *source,
+    const char *action,
+    bool ok,
+    const char *reason,
+    const char *rpcId
+)
+{
+    // Complete RPC first.
+    if (rpcId && rpcId[0])
+    {
+        StaticJsonDocument<384> reply;
+
+        reply["success"] = ok;
+
+        reply["command_id"] =
+            commandId;
+
+        reply["action"] =
+            action ? action : "";
+
+        reply["reason"] =
+            reason ? reason : "";
+
+        completeRpc(
+            rpcId,
+            reply
+        );
+    }
+
+    // Publish separate result telemetry.
+    StaticJsonDocument<384> doc;
+
+    doc["command_id"] =
+        commandId;
+
+    doc["source"] =
+        source ? source : "";
+
+    doc["action"] =
+        action ? action : "";
+
+    doc["result"] =
+        ok ? "success" : "fail";
+
+    doc["reason"] =
+        reason ? reason : "";
+
+    enqueueEvent(doc);
+
+    coreiot_mark_dirty();
+}
+
+// =====================================================
+// EVENT FROM YOLOUNO
+// =====================================================
+
+void coreiot_on_event(
+    const char *event,
+    const char *source,
+    const char *text,
+    uint32_t epoch
+)
+{
+    StaticJsonDocument<384> doc;
+
+    doc["event"] =
+        event ? event : "";
+
+    doc["event_source"] =
+        source ? source : "";
+
+    // Do not publish raw RFID UID.
+    if (equalText(event, "rfid_ok"))
+    {
+        doc["event_text"] =
+            "RFID access granted";
+
+        doc["rfid_result"] =
+            "granted";
+    }
+    else if (equalText(event, "rfid_fail"))
+    {
+        doc["event_text"] =
+            "RFID access denied";
+
+        doc["rfid_result"] =
+            "denied";
+    }
+    else
+    {
+        doc["event_text"] =
+            text ? text : "";
+    }
+
+    if (epoch > 1700000000)
+    {
+        doc["event_time"] =
+            epoch;
+    }
+
+    enqueueEvent(doc);
+
+    coreiot_mark_dirty();
+}
+
+// =====================================================
+// RPC PARAMETER PARSING
+// =====================================================
+
+static bool parseBool(
+    JsonVariantConst param,
+    bool &value
+)
+{
+    // Support widgets using {"value": true}.
+    if (param.is<JsonObjectConst>())
+    {
+        param = param["value"];
+    }
+
+    if (param.is<bool>())
+    {
+        value = param.as<bool>();
+
+        return true;
+    }
+
+    if (param.is<int>())
+    {
+        int number =
+            param.as<int>();
+
+        if (
+            number != 0 &&
+            number != 1
+        )
+        {
+            return false;
+        }
+
+        value = number == 1;
+
+        return true;
+    }
+
+    const char *text =
+        param.as<const char *>();
+
+    if (!text)
+        return false;
+
+    if (
+        !strcasecmp(text, "true") ||
+        !strcasecmp(text, "on") ||
+        !strcmp(text, "1")
+    )
+    {
+        value = true;
+
+        return true;
+    }
+
+    if (
+        !strcasecmp(text, "false") ||
+        !strcasecmp(text, "off") ||
+        !strcmp(text, "0")
+    )
+    {
+        value = false;
+
+        return true;
+    }
+
+    return false;
+}
+
+static bool parseMode(
+    JsonVariantConst param,
+    bool lightMode,
+    SpMode &mode
+)
+{
+    if (param.is<JsonObjectConst>())
+    {
+        param = param["mode"];
+    }
+
+    const char *text =
+        param.as<const char *>();
+
+    mode = gateway_mode_from_name(
+        text,
+        static_cast<SpMode>(0xFF)
+    );
+
+    if (lightMode)
+    {
+        return
+            mode == MODE_MANUAL ||
+            mode == MODE_SCHEDULE;
+    }
+
+    return
+        mode == MODE_MANUAL ||
+        mode == MODE_AUTO;
+}
+
+static bool validWaterParam(
+    JsonVariantConst param
+)
+{
+    // No param = default 5-second command.
+    if (param.isNull())
+        return true;
+
+    if (param.is<JsonObjectConst>())
+    {
+        param = param["seconds"];
+
+        if (param.isNull())
+            return false;
+    }
+
+    // Button widget may send true.
+    if (param.is<bool>())
+    {
+        return param.as<bool>();
+    }
+
+    if (param.is<int>())
+    {
+        int seconds =
+            param.as<int>();
+
+        return
+            seconds == 0 ||
+            seconds == YP_PUMP_MANUAL_S;
+    }
+
+    return false;
+}
+
+// =====================================================
+// CLOUD STATE JSON
+// =====================================================
+
+static void buildCloudState(JsonObject v)
+{
+    // The gateway is the source of truth.
+    gateway_state_to_json(v);
+
+    bool fresh =
+        v["has_state"] | false;
+
+    v["data_valid"] = fresh;
+
+    v["keypad_enabled"] =
+        static_cast<bool>(
+            YP_KEYPAD_ENABLED
+        );
+
+    v["rgb_led_count"] =
+        YP_RGB_LED_COUNT;
+
+    v["allow_remote_door"] =
+        false;
+
+    v["pump_auto_policy"] =
+        "moisture_based";
+
+    v["pump_manual_s"] =
+        YP_PUMP_MANUAL_S;
+
+    // Explicit validity flags when offline.
+    if (!fresh)
+    {
+        v["soil_valid"] = false;
+
+        v["dht_valid"] = false;
+
+        v["distance_valid"] = false;
+
+        v["node_time_valid"] = false;
+    }
+
+    // Convert last RFID event to a status
+    // without exposing the raw UID.
+    const char *auth =
+        v["last_auth"] | "";
+
+    if (
+        strncmp(auth, "OK ", 3) == 0
+    )
+    {
+        v["rfid_result"] =
+            "granted";
+
+        v["last_auth"] =
+            "RFID access granted";
+    }
+    else if (
+        strncmp(auth, "TU CHOI", 7) == 0
+    )
+    {
+        v["rfid_result"] =
+            "denied";
+
+        v["last_auth"] =
+            "RFID access denied";
+    }
+    else
+    {
+        v.remove("last_auth");
+    }
+
+    const char *alert =
+        v["last_alert"] | "";
+
+    if (strstr(alert, "UID"))
+    {
+        v["last_alert"] =
+            "RFID access denied";
+    }
+}
+
+// =====================================================
+// CONFIGURATION RPC VALIDATION
+// Only accept editable configuration keys.
+// =====================================================
+
+static bool validConfigObject(
+    JsonObjectConst obj
+)
+{
+    if (
+        obj.isNull() ||
+        obj.size() == 0
+    )
+    {
+        return false;
+    }
+
+    for (JsonPairConst pair : obj)
+    {
+        const char *key =
+            pair.key().c_str();
+
+        bool supported =
+            equalText(key, "light_mode") ||
+            equalText(key, "light_on") ||
+            equalText(key, "light_off") ||
+            equalText(key, "watering_mode") ||
+            equalText(key, "feed_mode");
+
+        if (!supported)
+            return false;
+    }
+
+    return true;
+}
+
+// =====================================================
+// RPC DISPATCH
+// =====================================================
+
+static void dispatchRpc(
+    const char *method,
+    JsonVariantConst params,
+    const char *token
+)
+{
+    // ================= SMART LIVING =================
+
+    if (
+        equalText(method, "setLight") ||
+        equalText(method, "setLed01")
+    )
+    {
+        bool on;
+
+        if (!parseBool(params, on))
+        {
+            completeRpcError(
+                token,
+                "invalid light parameter"
+            );
+
+            return;
+        }
+
+        gateway_send_cmd(
+            SRC_COREIOT,
+            ACT_LIGHT_SET,
+            on ? 1 : 0,
+            nullptr,
+            token
+        );
+
+        return;
+    }
+
+    if (equalText(method, "toggleLight"))
+    {
+        gateway_send_cmd(
+            SRC_COREIOT,
+            ACT_LIGHT_TOGGLE,
+            0,
+            nullptr,
+            token
+        );
+
+        return;
+    }
+
+    // ================= SMART GARDEN =================
+
+    if (equalText(method, "waterNow"))
+    {
+        if (!validWaterParam(params))
+        {
+            completeRpcError(
+                token,
+                "waterNow supports 5 seconds only"
+            );
+
+            return;
+        }
+
+        gateway_send_cmd(
+            SRC_COREIOT,
+            ACT_WATER_NOW,
+            YP_PUMP_MANUAL_S,
+            nullptr,
+            token
+        );
+
+        return;
+    }
+
+    if (equalText(method, "stopPump"))
+    {
+        gateway_send_cmd(
+            SRC_COREIOT,
+            ACT_PUMP_STOP,
+            0,
+            nullptr,
+            token
+        );
+
+        return;
+    }
+
+    // ================= SMART AQUARIUM ===============
+
+    if (equalText(method, "feedNow"))
+    {
+        gateway_send_cmd(
+            SRC_COREIOT,
+            ACT_FEED_NOW,
+            0,
+            nullptr,
+            token
+        );
+
+        return;
+    }
+
+    // ================= MODE CONTROL =================
+
+    bool lightMode =
+        equalText(
+            method,
+            "setLightMode"
+        );
+
+    bool waterMode =
+        equalText(
+            method,
+            "setWateringMode"
+        );
+
+    bool feedMode =
+        equalText(
+            method,
+            "setFeedMode"
+        );
+
+    if (
+        lightMode ||
+        waterMode ||
+        feedMode
+    )
+    {
+        SpMode mode;
+
+        if (
+            !parseMode(
+                params,
+                lightMode,
+                mode
+            )
+        )
+        {
+            completeRpcError(
+                token,
+                "invalid mode"
+            );
+
+            return;
+        }
+
+        SpAction action =
+            lightMode
+                ? ACT_LIGHT_MODE
+                : waterMode
+                    ? ACT_WATER_MODE
+                    : ACT_FEED_MODE;
+
+        gateway_send_cmd(
+            SRC_COREIOT,
+            action,
+            static_cast<int32_t>(mode),
+            nullptr,
+            token
+        );
+
+        return;
+    }
+
+    // ================= SMART SECURITY ===============
+
+    if (equalText(method, "openDoor"))
+    {
+        // C1 gateway rejects ACT_DOOR_OPEN.
+        // No PIN is forwarded.
+        gateway_send_cmd(
+            SRC_COREIOT,
+            ACT_DOOR_OPEN,
+            0,
+            nullptr,
+            token
+        );
+
+        return;
+    }
+
+    if (equalText(method, "closeDoor"))
+    {
+        gateway_send_cmd(
+            SRC_COREIOT,
+            ACT_DOOR_CLOSE,
+            0,
+            nullptr,
+            token
+        );
+
+        return;
+    }
+
+    if (equalText(method, "clearAlert"))
+    {
+        gateway_send_cmd(
+            SRC_COREIOT,
+            ACT_CLEAR_ALERT,
+            0,
+            nullptr,
+            token
+        );
+
+        return;
+    }
+
+    // ================= READ STATE ===================
+
+    if (equalText(method, "getState"))
+    {
+        DynamicJsonDocument doc(2048);
+
+        JsonObject v =
+            doc.to<JsonObject>();
+
+        buildCloudState(v);
+
+        completeRpc(
+            token,
+            doc
+        );
+
+        return;
+    }
+
+    // ================= READ CONFIG ==================
+
+    if (equalText(method, "getConfig"))
+    {
+        DynamicJsonDocument doc(2048);
+
+        gateway_config_to_json(
+            doc.to<JsonObject>()
+        );
+
+        completeRpc(
+            token,
+            doc
+        );
+
+        return;
+    }
+
+    // ================= UPDATE CONFIG ================
+
+    if (equalText(method, "setConfig"))
+    {
+        GwState snapshot =
+            gateway_get_snapshot();
+
+        if (
+            !snapshot.linked ||
+            !snapshot.hasCfg ||
+            !gateway_has_fresh_state()
+        )
+        {
+            completeRpcError(
+                token,
+                "YoloUNO config not available"
+            );
+
+            return;
+        }
+
+        JsonObjectConst object =
+            params.as<JsonObjectConst>();
+
+        if (!validConfigObject(object))
+        {
+            completeRpcError(
+                token,
+                "unsupported configuration field"
+            );
+
+            return;
+        }
+
+        SpConfig cfg =
+            snapshot.cfg;
+
+        if (
+            !gateway_config_from_json(
+                object,
+                cfg
+            )
+        )
+        {
+            completeRpcError(
+                token,
+                "invalid configuration"
+            );
+
+            return;
+        }
+
+        // IMPORTANT:
+        // Do not send success here.
+        // C1 gateway completes the RPC through
+        // coreiot_on_cmd_result after CONFIG_REP.
+        gateway_send_config(
+            cfg,
+            SRC_COREIOT,
+            token
+        );
+
+        return;
+    }
+
+    // ================= UNKNOWN METHOD ===============
+
+    completeRpcError(
+        token,
+        "unknown RPC method"
+    );
+}
+
+// =====================================================
+// MQTT RPC CALLBACK
+// Runs only within coreiot_task / client.loop().
+// =====================================================
+
+static void mqttCallback(
+    char *topic,
+    uint8_t *payload,
+    unsigned int length
+)
+{
+    char requestId[32];
+
+    if (
+        !extractRequestId(
+            topic,
+            requestId,
+            sizeof(requestId)
+        )
+    )
+    {
+        return;
+    }
+
+    char token[24];
+
+    RpcReserveResult result =
+        reserveRpc(
+            requestId,
+            token,
+            sizeof(token)
+        );
+
+    if (result == RPC_DUPLICATE)
+    {
+        Serial.printf(
+            "[RPC] Duplicate: %s\n",
+            requestId
+        );
+
+        return;
+    }
+
+    if (result == RPC_FULL)
+    {
+        // Emergency response when all slots
+        // are occupied.
+        char responseTopic[80];
+
+        snprintf(
+            responseTopic,
+            sizeof(responseTopic),
+            "%s%s",
+            TOPIC_RPC_RESPONSE,
+            requestId
+        );
+
+        if (
+            !client.publish(
+                responseTopic,
+                "{\"success\":false,"
+                "\"reason\":\"gateway busy\"}"
+            )
+        )
+        {
+            Serial.println(
+                "[RPC] Busy reply failed"
+            );
+        }
+
+        return;
+    }
+
+    if (
+        !payload ||
+        length == 0 ||
+        length > 2048
+    )
+    {
+        completeRpcError(
+            token,
+            "invalid MQTT payload length"
+        );
+
+        return;
+    }
+
+    DynamicJsonDocument doc(2048);
+
+    DeserializationError error =
+        deserializeJson(
+            doc,
+            reinterpret_cast<const char *>(
+                payload
+            ),
+            length
+        );
+
+    if (
+        error ||
+        !doc.is<JsonObject>()
+    )
+    {
+        completeRpcError(
+            token,
+            "invalid JSON"
+        );
+
+        return;
+    }
+
+    const char *method =
+        doc["method"];
+
+    if (!method || !method[0])
+    {
+        completeRpcError(
+            token,
+            "missing RPC method"
+        );
+
+        return;
+    }
+
+    Serial.printf(
+        "[RPC] %s: %s\n",
+        requestId,
+        method
+    );
+
+    JsonVariantConst params =
+        doc["params"];
+
+    dispatchRpc(
+        method,
+        params,
+        token
+    );
+}
+
+// =====================================================
+// PUBLISH JSON TO MQTT
+// =====================================================
+
+static bool publishJson(
+    const char *topic,
+    JsonDocument &doc
+)
+{
+    if (!client.connected())
+        return false;
+
+    if (
+        doc.overflowed() ||
+        measureJson(doc) + strlen(topic) + 16 >
+            MQTT_BUFFER_SIZE
+    )
+    {
+        Serial.println(
+            "[MQTT] JSON buffer overflow"
+        );
+
+        return false;
+    }
+
+    String payload;
+
+    serializeJson(
+        doc,
+        payload
+    );
+
+    if (
+        !client.publish(
+            topic,
+            payload.c_str()
+        )
+    )
+    {
+        Serial.printf(
+            "[MQTT] Publish failed: %s\n",
+            topic
+        );
+
+        return false;
+    }
+
+    return true;
+}
+
+// =====================================================
+// PUBLISH DEVICE ATTRIBUTES
+// =====================================================
+
+static bool publishAttributes(
+    JsonObjectConst v
+)
+{
+    DynamicJsonDocument doc(1536);
+
+    bool fresh =
+        v["has_state"] | false;
+
+    doc["system_status"] =
+        v["system_status"];
+
+    doc["has_state"] = fresh;
+
+    doc["data_valid"] = fresh;
+
+    doc["state_stale"] =
+        v["state_stale"];
+
+    doc["espnow"] =
+        v["espnow"];
+
+    doc["wifi"] =
+        v["wifi"];
+
+    doc["coreiot"] =
+        v["coreiot"];
+
+    doc["allow_remote_door"] =
+        false;
+
+    doc["keypad_enabled"] =
+        static_cast<bool>(
+            YP_KEYPAD_ENABLED
+        );
+
+    doc["rgb_led_count"] =
+        YP_RGB_LED_COUNT;
+
+    doc["soil_valid"] =
+        v["soil_valid"];
+
+    doc["dht_valid"] =
+        v["dht_valid"];
+
+    doc["distance_valid"] =
+        v["distance_valid"];
+
+    // Report actuator state only when fresh.
+    if (fresh)
+    {
+        doc["light_state"] =
+            v["light_state"];
+
+        doc["door_state"] =
+            v["door_state"];
+
+        doc["pump_state"] =
+            v["pump_state"];
+
+        doc["feeder_state"] =
+            v["feeder_state"];
+
+        doc["light_mode"] =
+            v["light_mode"];
+
+        doc["watering_mode"] =
+            v["watering_mode"];
+
+        doc["feed_mode"] =
+            v["feed_mode"];
+
+        doc["visitor_alert"] =
+            v["visitor_alert"];
+    }
+
+    return publishJson(
+        TOPIC_ATTRIBUTES,
+        doc
+    );
+}
+
+// =====================================================
+// PUBLISH STATE TELEMETRY
+// =====================================================
+
+static bool publishTelemetry()
+{
+    DynamicJsonDocument doc(2048);
+
+    JsonObject v =
+        doc.to<JsonObject>();
+
+    buildCloudState(v);
+
+    v["mqtt_dropped_events"] =
+        droppedEvents.load();
+
+    bool telemetryOK =
+        publishJson(
+            TOPIC_TELEMETRY,
+            doc
+        );
+
+    bool attributesOK =
+        publishAttributes(v);
+
+    return
+        telemetryOK &&
+        attributesOK;
+}
+
+// =====================================================
+// PUBLISH EVENT QUEUE
+// =====================================================
+
+static void serviceEventQueue()
+{
+    if (!xEventQueue)
+        return;
+
+    // Bound work per loop.
+    for (int i = 0; i < 4; i++)
+    {
+        if (!client.connected())
+            return;
+
+        EventMessage message;
+
+        if (
+            xQueuePeek(
+                xEventQueue,
+                &message,
+                0
+            ) != pdTRUE
+        )
+        {
+            return;
+        }
+
+        if (
+            !client.publish(
+                TOPIC_TELEMETRY,
+                message.payload
+            )
+        )
+        {
+            return;
+        }
+
+        // Remove only after publish succeeds.
+        xQueueReceive(
+            xEventQueue,
+            &message,
+            0
+        );
+    }
+}
+
+// =====================================================
+// MQTT DEVICE INFORMATION
+// =====================================================
+
+static void publishDeviceInfo()
+{
+    StaticJsonDocument<384> doc;
+
+    doc["localIp"] =
+        WiFi.localIP().toString();
+
+    doc["macAddress"] =
+        WiFi.macAddress();
+
+    doc["gateway"] =
+        "ESP32-S3 N16R8";
+
+    doc["protocol"] =
+        "SmartProto V1";
+
+    doc["firmware_stage"] =
+        "cluster_2";
+
+    publishJson(
+        TOPIC_ATTRIBUTES,
+        doc
+    );
+}
+
+// =====================================================
+// MQTT CONNECTION
+// =====================================================
+
+static bool mqttConnect()
+{
+    if (
+        WiFi.status() != WL_CONNECTED ||
+        CORE_IOT_TOKEN.isEmpty() ||
+        CORE_IOT_SERVER.isEmpty()
+    )
+    {
+        return false;
+    }
+
+    long port =
+        CORE_IOT_PORT.toInt();
+
+    if (
+        port <= 0 ||
+        port > 65535
+    )
+    {
+        Serial.println(
+            "[MQTT] Invalid server port"
+        );
+
+        return false;
+    }
+
+    client.setServer(
+        CORE_IOT_SERVER.c_str(),
+        static_cast<uint16_t>(port)
+    );
+
+    String mac =
+        WiFi.macAddress();
+
+    mac.replace(":", "");
+
+    String clientId =
+        "N16R8-" + mac;
+
+    Serial.printf(
+        "[MQTT] Connecting to %s\n",
+        CORE_IOT_SERVER.c_str()
+    );
+
+    if (
+        !client.connect(
+            clientId.c_str(),
+            CORE_IOT_TOKEN.c_str(),
+            nullptr
+        )
+    )
+    {
+        Serial.printf(
+            "[MQTT] Connect FAILED - rc=%d\n",
+            client.state()
+        );
+
+        return false;
+    }
+
+    if (
+        !client.subscribe(
+            TOPIC_RPC_SUBSCRIBE
+        )
+    )
+    {
+        Serial.println(
+            "[MQTT] RPC subscription failed"
+        );
+
+        client.disconnect();
+
+        return false;
+    }
+
+    sConnected.store(true);
+
+    sDirty.store(true);
+
+    Serial.println(
+        "[MQTT] CoreIoT CONNECTED"
+    );
+
+    publishDeviceInfo();
+
+    return true;
+}
+
+// =====================================================
+// HANDLE MQTT OFFLINE
+// =====================================================
+
+static void mqttOffline()
+{
+    bool wasConnected =
+        sConnected.exchange(false);
+
+    if (wasConnected)
+    {
+        Serial.println(
+            "[MQTT] CoreIoT OFFLINE"
+        );
+
+        // Do not replay old event telemetry
+        // as new events after reconnection.
+        if (xEventQueue)
+        {
+            xQueueReset(
+                xEventQueue
+            );
+        }
+    }
+
+    sDirty.store(true);
+}
+
+// =====================================================
+// CORE IOT FREERTOS TASK
+// =====================================================
+
+void coreiot_task(void *pvParameters)
+{
+    (void)pvParameters;
+
+    if (
+        !xRpcMutex ||
+        !xEventQueue
+    )
+    {
+        Serial.println(
+            "[COREIOT] Resource allocation FAILED"
+        );
+
+        vTaskDelete(nullptr);
+
+        return;
+    }
+
+    if (
+        !client.setBufferSize(
+            MQTT_BUFFER_SIZE
+        )
+    )
+    {
+        Serial.println(
+            "[MQTT] Buffer allocation FAILED"
+        );
+
+        vTaskDelete(nullptr);
+
+        return;
+    }
+
+    client.setKeepAlive(30);
+
+    client.setSocketTimeout(4);
+
+    client.setCallback(
+        mqttCallback
+    );
+
+    Serial.println(
+        "[COREIOT] Task READY"
+    );
+
+    uint32_t lastConnectAttempt =
+        0;
+
+    uint32_t lastTelemetry =
+        0;
+
+    bool attempted =
+        false;
+
+    for (;;)
+    {
+        serviceRpcTimeout();
+
+        if (
+            WiFi.status() != WL_CONNECTED ||
+            CORE_IOT_TOKEN.isEmpty()
+        )
+        {
+            mqttOffline();
+
+            if (client.connected())
+            {
+                client.disconnect();
+            }
+
+            espClient.stop();
+
+            attempted = false;
+
+            vTaskDelay(
+                pdMS_TO_TICKS(500)
+            );
+
+            continue;
+        }
+
+        if (!client.connected())
+        {
+            mqttOffline();
+
+            uint32_t now =
+                millis();
+
+            if (
+                !attempted ||
+                now - lastConnectAttempt >=
+                    MQTT_RETRY_MS
+            )
+            {
+                attempted =
+                    true;
+
+                lastConnectAttempt =
+                    now;
+
+                if (mqttConnect())
+                {
+                    lastTelemetry = 0;
+                }
+            }
+
+            if (!client.connected())
+            {
+                vTaskDelay(
+                    pdMS_TO_TICKS(100)
+                );
+
+                continue;
+            }
+        }
+
+        if (!client.loop())
+        {
+            mqttOffline();
+
+            vTaskDelay(
+                pdMS_TO_TICKS(100)
+            );
+
+            continue;
+        }
+
+        // Highest MQTT priority:
+        // deliver command / config RPC responses.
+        if (!publishRpcResponses())
+        {
+            vTaskDelay(
+                pdMS_TO_TICKS(100)
+            );
+
+            continue;
+        }
+
+        serviceEventQueue();
+
+        uint32_t now =
+            millis();
+
+        uint32_t elapsed =
+            now - lastTelemetry;
+
+        if (
+            elapsed >= TELEMETRY_MIN_MS &&
+            (
+                sDirty.load() ||
+                elapsed >= TELEMETRY_PERIOD_MS
+            )
+        )
+        {
+            sDirty.exchange(false);
+
+            lastTelemetry = now;
+
+            if (!publishTelemetry())
+            {
+                // Retry on the next interval.
+                sDirty.store(true);
+            }
+        }
+
+        vTaskDelay(
+            pdMS_TO_TICKS(10)
+        );
+    }
+}

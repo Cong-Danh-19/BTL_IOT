@@ -1,0 +1,66 @@
+#include "global.h"
+#include <math.h>
+
+// =====================================================
+// LEGACY SENSOR VARIABLES
+// =====================================================
+
+// These variables are retained for compatibility.
+//
+// Actual sensor data must come from the
+// validated ESP-NOW Gateway snapshot.
+//
+// NAN and -1 indicate unavailable local data.
+
+float glob_temperature = NAN;
+
+float glob_humidity = NAN;
+
+float glob_soil_moisture = NAN;
+
+int glob_soil_moisture_raw = -1;
+
+// =====================================================
+// WI-FI STATION CONFIGURATION
+// =====================================================
+
+// Loaded from LittleFS during system initialization.
+
+String WIFI_SSID = "ACLAB"; // TEMP default
+
+String WIFI_PASS = "ACLAB2023"; // TEMP default
+
+// =====================================================
+// CORE IOT CONFIGURATION
+// =====================================================
+
+// No preconfigured fake access token.
+
+String CORE_IOT_TOKEN = "23VMA1n0KUoapszYXJNV"; // TEMP default
+
+String CORE_IOT_SERVER = "app.coreiot.io";
+
+String CORE_IOT_PORT = "1883";
+
+// =====================================================
+// LOCAL ACCESS POINT
+// =====================================================
+
+// Keep the configuration defined in platformio.ini.
+
+String ssid = SSID_AP;
+
+String password = PASS_AP;
+
+// =====================================================
+// CONNECTION STATE
+// =====================================================
+
+bool isWifiConnected = false;
+
+// =====================================================
+// FREERTOS SYNCHRONIZATION
+// =====================================================
+
+SemaphoreHandle_t xBinarySemaphoreInternet =
+    xSemaphoreCreateBinary();

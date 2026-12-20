@@ -1,0 +1,23 @@
+# File môi trường
+.env
+.env.*
+*.env
+!.env.example
+
+# Video
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wmv
+*.flv
+*.webm
+*.m4v
+*.mpeg
+*.mpg
+*.3gp
+
+# Tài liệu Word & PDF
+*.docx
+*.doc
+*.pdf
